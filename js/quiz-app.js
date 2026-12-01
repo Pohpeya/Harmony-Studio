@@ -910,7 +910,7 @@
     return out;
   }
 
-  // 12. MODULATION (12 คีย์, 10 ข้อ)
+  // 12. MODULATION (12 คีย์, 10 ข้อ — ครอบคลุมครบทุกหมวดตามแนวทาง Modulation)
   function genModulationQuiz(count) {
     const keys = shuffle(ALL_12_MAJOR_KEYS);
     const out = [];
@@ -920,9 +920,71 @@
       const domKey = ALL_12_MAJOR_KEYS.find(x => x.root === scale[4].step && x.alter === (scale[4].alter || 0)) || ALL_12_MAJOR_KEYS[1];
       const subKey = ALL_12_MAJOR_KEYS.find(x => x.root === scale[3].step && x.alter === (scale[3].alter || 0)) || ALL_12_MAJOR_KEYS[11];
       const relMin = ALL_12_MINOR_KEYS.find(x => x.root === scale[5].step && x.alter === (scale[5].alter || 0)) || ALL_12_MINOR_KEYS[0];
-      const qMode = i % 3;
+      const qMode = i % 10;
 
       if (qMode === 0) {
+        // หมวด 1: Closely Related Keys
+        const chords = [buildSATBChord(scale, 0, { roman: k.label }), buildSATBChord(scale, 4, { roman: domKey.label })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 1: Closely Related Keys',
+          title: `ข้อที่ ${i + 1}: ข้อใดคือคำนิยามของ Closely Related Keys ของคีย์ ${k.label}?`,
+          subMobile: `หมวด 1 | ความสัมพันธ์ของคีย์ (${k.label})`,
+          desc: 'ทบทวนหลักการนับ Key Signature ของ Closely Related Keys',
+          chords,
+          answer: 'Key Sig ต่างกันไม่เกิน 1 ตัว (มี 5 คีย์เสมอ)',
+          options: shuffle([
+            { key: 'Key Sig ต่างกันไม่เกิน 1 ตัว (มี 5 คีย์เสมอ)', label: 'Key Sig ต่างกันไม่เกิน 1 ตัว (มี 5 คีย์เสมอ)' },
+            { key: 'Key Sig เหมือนกันทุกประการ (มี 2 คีย์)', label: 'Key Sig เหมือนกันทุกประการ (มี 2 คีย์)' },
+            { key: 'Tonic เดียวกัน เปลี่ยน Major เป็น Minor', label: 'Tonic เดียวกัน เปลี่ยน Major เป็น Minor' },
+            { key: 'Root ห่างกันคู่ 3 (มี 4 คีย์เสมอ)', label: 'Root ห่างกันคู่ 3 (มี 4 คีย์เสมอ)' }
+          ]),
+          explain: 'Closely Related Keys คือคีย์ที่มี Key Signature ต่างกันไม่เกิน 1 ตัว (เพิ่ม/ลด 1♯ หรือ 1♭) มีทั้งหมด 5 คีย์เสมอ'
+        });
+      } else if (qMode === 1) {
+        // หมวด 1: Change of Mode (Parallel Keys)
+        const parMin = `${formatNote(scale[0], false)} minor`;
+        const chords = [
+          buildSATBChord(scale, 0, { roman: k.label }),
+          buildSATBChord(spellFromRoot(k.root, k.alter, 4, [0,2,3,5,7,8,10], [0,1,2,3,4,5,6]), 0, { roman: parMin })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${parMin}`,
+          badge: 'หมวด 1: Parallel Keys',
+          title: `ข้อที่ ${i + 1}: การเปลี่ยนจาก ${k.label} ไปเป็น ${parMin} (Tonic เดียวกัน) เรียกว่าอะไร?`,
+          subMobile: `${k.label} ➔ ${parMin} (Parallel Keys)`,
+          desc: 'คีย์ที่มี Tonic ตัวเดียวกันแต่เปลี่ยนคุณภาพระหว่าง Major และ Minor',
+          chords,
+          answer: 'Change of Mode (Parallel Keys)',
+          options: shuffle([
+            { key: 'Change of Mode (Parallel Keys)', label: 'Change of Mode (Parallel Keys)' },
+            { key: 'Enharmonic Modulation', label: 'Enharmonic Modulation' },
+            { key: 'Chromatic Mediant Modulation', label: 'Chromatic Mediant Modulation' },
+            { key: 'Sequential Modulation', label: 'Sequential Modulation' }
+          ]),
+          explain: `${k.label} และ ${parMin} เป็น Parallel Keys (Tonic ตัวเดียวกัน) การเปลี่ยนลักษณะนี้เรียกว่า Change of Mode`
+        });
+      } else if (qMode === 2) {
+        // หมวด 1: Enharmonic Equivalent
+        const chords = [buildSATBChord(scale, 0, { roman: 'C♯ = D♭' })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: 'Enharmonic Keys',
+          badge: 'หมวด 1: Enharmonic Keys',
+          title: `ข้อที่ ${i + 1}: เหตุใดการเปลี่ยนจาก C♯ Major ไปเป็น D♭ Major จึง "ไม่ถือว่าเป็นการ Modulation"?`,
+          subMobile: 'C♯ Major กับ D♭ Major',
+          desc: 'วิเคราะห์ความหมายของคีย์ Enharmonically Equivalent',
+          chords,
+          answer: 'เสียงเหมือนกันเป๊ะ Keynote ไม่ได้เปลี่ยน',
+          options: shuffle([
+            { key: 'เสียงเหมือนกันเป๊ะ Keynote ไม่ได้เปลี่ยน', label: 'เสียงเหมือนกันเป๊ะ Keynote ไม่ได้เปลี่ยน' },
+            { key: 'เป็น Foreign Keys ที่ห่างกันเกินไป', label: 'เป็น Foreign Keys ที่ห่างกันเกินไป' },
+            { key: 'ไม่มีคอร์ดร่วม (Common Chord)', label: 'ไม่มีคอร์ดร่วม (Common Chord)' },
+            { key: 'ไม่ได้เกิดตรงรอยต่อของวลี (Phrase)', label: 'ไม่ได้เกิดตรงรอยต่อของวลี (Phrase)' }
+          ]),
+          explain: 'C♯ Major และ D♭ Major เป็น Enharmonically Equivalent เสียงเหมือนกันทุกตัวและ Keynote ไม่ได้เปลี่ยน จึงไม่ใช่ Modulation'
+        });
+      } else if (qMode === 3) {
+        // หมวด 2: Diatonic Common-Chord Pivot (I -> Dominant)
         const pivotName = `${formatNote(scale[5], false)}m`;
         const chords = [
           buildSATBChord(scale, 0, { roman: 'I' }),
@@ -932,7 +994,7 @@
         ];
         out.push({
           kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${domKey.label}`,
-          badge: 'Pivot Modulation (12 คีย์)',
+          badge: 'หมวด 2: Diatonic Pivot',
           title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${domKey.label} คอร์ด ${pivotName} ทำหน้าที่ Pivot Chord อย่างไร?`,
           subMobile: `${k.label} → ${domKey.label} | Pivot ${pivotName}`,
           desc: `วิเคราะห์หน้าที่ของคอร์ด ${pivotName} ในคีย์เดิม (${k.label}) และคีย์ใหม่ (${domKey.label})`,
@@ -944,60 +1006,157 @@
             { key: `IV ใน ${k.label} = V ใน ${domKey.label}`, label: `IV ใน ${k.label} = V ใน ${domKey.label}` },
             { key: `iii ใน ${k.label} = I ใน ${domKey.label}`, label: `iii ใน ${k.label} = I ใน ${domKey.label}` }
           ]),
-          explain: `${pivotName} เป็นคอร์ด vi ในคีย์ ${k.label} และเป็น ii ในคีย์ ${domKey.label} จากนั้นส่งเข้า V → I เพื่อยืนยันคีย์ใหม่`
+          explain: `${pivotName} เป็นคอร์ด vi ในคีย์ ${k.label} และเป็น ii ในคีย์ ${domKey.label} ส่งเข้า V → I เพื่อยืนยันคีย์ใหม่`
         });
-      } else if (qMode === 1) {
-        const pivotName = `${formatNote(scale[1], false)}m`;
+      } else if (qMode === 4) {
+        // หมวด 2: Altered Chords as Common Chords (V7/V -> V7)
+        const altName = `${formatNote(scale[1], false)}7`;
         const chords = [
           buildSATBChord(scale, 0, { roman: 'I' }),
-          buildSATBChord(scale, 1, { roman: 'ii = vi' }),
-          buildSATBChord(scale, 0, { roman: 'V⁷ (ใหม่)', is7th: true }),
-          buildSATBChord(scale, 3, { roman: 'I (ใหม่)' })
+          buildSATBChord(scale, 1, { roman: 'V⁷/V = V⁷', raiseThird: true, is7th: true }),
+          buildSATBChord(scale, 4, { roman: 'I (ใหม่)' })
         ];
         out.push({
-          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${subKey.label}`,
-          badge: 'Subdominant Modulation',
-          title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${subKey.label} คอร์ด ${pivotName} ทำหน้าที่ Pivot Chord อย่างไร?`,
-          subMobile: `${k.label} → ${subKey.label} | Pivot ${pivotName}`,
-          desc: `วิเคราะห์หน้าที่ของคอร์ด ${pivotName} ในการเปลี่ยนคีย์ไปยัง Subdominant`,
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${domKey.label}`,
+          badge: 'หมวด 2: Altered Common Chord',
+          title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${domKey.label} โดยใช้คอร์ด ${altName} เชื่อม คอร์ด ${altName} ทำหน้าที่อย่างไร?`,
+          subMobile: `${k.label} → ${domKey.label} | คอร์ด ${altName}`,
+          desc: `วิเคราะห์บทบาทของคอร์ดแปลงเสียง ${altName} ในทั้ง 2 คีย์`,
           chords,
-          answer: `ii ใน ${k.label} = vi ใน ${subKey.label}`,
+          answer: `V⁷/V ใน ${k.label} = V⁷ ใน ${domKey.label}`,
           options: shuffle([
-            { key: `ii ใน ${k.label} = vi ใน ${subKey.label}`, label: `ii ใน ${k.label} = vi ใน ${subKey.label}` },
-            { key: `vi ใน ${k.label} = ii ใน ${subKey.label}`, label: `vi ใน ${k.label} = ii ใน ${subKey.label}` },
-            { key: `V ใน ${k.label} = IV ใน ${subKey.label}`, label: `V ใน ${k.label} = IV ใน ${subKey.label}` },
-            { key: `I ใน ${k.label} = ii ใน ${subKey.label}`, label: `I ใน ${k.label} = ii ใน ${subKey.label}` }
+            { key: `V⁷/V ใน ${k.label} = V⁷ ใน ${domKey.label}`, label: `V⁷/V ใน ${k.label} = V⁷ ใน ${domKey.label}` },
+            { key: `ii⁷ ใน ${k.label} = IV⁷ ใน ${domKey.label}`, label: `ii⁷ ใน ${k.label} = IV⁷ ใน ${domKey.label}` },
+            { key: `V⁷ ใน ${k.label} = V⁷/V ใน ${domKey.label}`, label: `V⁷ ใน ${k.label} = V⁷/V ใน ${domKey.label}` },
+            { key: 'Diminished 7th ในทั้งสองคีย์', label: 'Diminished 7th ในทั้งสองคีย์' }
           ]),
-          explain: `${pivotName} เป็น ii ในคีย์ ${k.label} และเป็น vi ในคีย์ ${subKey.label}`
+          explain: `${altName} เป็น Altered Chord ที่ทำหน้าที่เป็น V⁷/V (Secondary Dominant) ใน ${k.label} และเป็น V⁷ แท้ส่งเข้า I ใน ${domKey.label}`
+        });
+      } else if (qMode === 5) {
+        // เจาะลึก: Chromatic Mediant (กฎ 2 ข้อ)
+        const cm3 = spellFromRoot(k.root, k.alter, 4, [4], [2])[0];
+        const cmScale = spellFromRoot(cm3.step, cm3.alter, 4, [0,2,4,5,7,9,11], [0,1,2,3,4,5,6]);
+        const cmName = `${formatNote(cm3, false)} Major`;
+        const chords = [
+          buildSATBChord(scale, 0, { roman: k.label }),
+          buildSATBChord(cmScale, 0, { roman: cmName })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${cmName}`,
+          badge: 'เจาะลึก: Chromatic Mediant',
+          title: `ข้อที่ ${i + 1}: คู่คอร์ด ${k.label} ➔ ${cmName} เป็น Chromatic Mediant เพราะเข้ากฎ 2 ข้อใด?`,
+          subMobile: `${k.label} ➔ ${cmName}`,
+          desc: 'ทบทวนกฎ 2 ข้อของความสัมพันธ์แบบ Chromatic Mediant',
+          chords,
+          answer: 'Root ห่างคู่ 3 และคุณภาพคอร์ดเหมือนกัน',
+          options: shuffle([
+            { key: 'Root ห่างคู่ 3 และคุณภาพคอร์ดเหมือนกัน', label: 'Root ห่างคู่ 3 และคุณภาพคอร์ดเหมือนกัน' },
+            { key: 'Root ห่างคู่ 5 และเปลี่ยนจาก Major เป็น Minor', label: 'Root ห่างคู่ 5 และเปลี่ยนจาก Major เป็น Minor' },
+            { key: 'Root ห่างคู่ 2 และเชื่อมด้วย V⁷ เสมอ', label: 'Root ห่างคู่ 2 และเชื่อมด้วย V⁷ เสมอ' },
+            { key: 'Key Signature ต่างกันไม่เกิน 1 ตัวเท่านั้น', label: 'Key Signature ต่างกันไม่เกิน 1 ตัวเท่านั้น' }
+          ]),
+          explain: 'กฎ 2 ข้อของ Chromatic Mediant คือ 1) Root ห่างกันเป็นคู่ 3 (M3/m3) และ 2) ประเภทคอร์ดเหมือนกัน (Major→Major หรือ Minor→Minor)'
+        });
+      } else if (qMode === 6) {
+        // Common Tone Modulation (Brahms / Chromatic Mediant)
+        const cm3 = spellFromRoot(k.root, k.alter, 4, [4], [2])[0];
+        const cmScale = spellFromRoot(cm3.step, cm3.alter, 4, [0,2,4,5,7,9,11], [0,1,2,3,4,5,6]);
+        const cmName = `${formatNote(cm3, false)} Major`;
+        const commonNote = formatNote(scale[2], false);
+        const chords = [
+          buildSATBChord(scale, 0, { roman: k.label }),
+          buildSATBChord(cmScale, 0, { roman: cmName })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${cmName}`,
+          badge: 'หมวด 2: Common Tone',
+          title: `ข้อที่ ${i + 1}: การเปลี่ยนจาก ${k.label} ไป ${cmName} ด้วย Common Tone Modulation ใช้โน้ตใดเป็นสะพานเชื่อม?`,
+          subMobile: `${k.label} ➔ ${cmName} (Common Tone)`,
+          desc: `หาโน้ตร่วม 1 ตัวที่แยกออกมาลากยาวเชื่อมระหว่าง ${k.label} และ ${cmName}`,
+          chords,
+          answer: `โน้ต ${commonNote} (3rd ของ ${k.label} = Root ของ ${cmName})`,
+          options: shuffle([
+            { key: `โน้ต ${commonNote} (3rd ของ ${k.label} = Root ของ ${cmName})`, label: `โน้ต ${commonNote} (3rd ของ ${k.label} = Root ของ ${cmName})` },
+            { key: `โน้ต ${formatNote(scale[0], false)}`, label: `โน้ต ${formatNote(scale[0], false)}` },
+            { key: `โน้ต ${formatNote(scale[4], false)}`, label: `โน้ต ${formatNote(scale[4], false)}` },
+            { key: `โน้ต ${formatNote(scale[3], false)}`, label: `โน้ต ${formatNote(scale[3], false)}` }
+          ]),
+          explain: `${k.label} และ ${cmName} มีโน้ต ${commonNote} ร่วมกัน จึงแยกโน้ต ${commonNote} ออกมาลากยาวแล้วเข้าสู่ ${cmName} ทันที (แบบ Brahms Sym. No. 4)`
+        });
+      } else if (qMode === 7) {
+        // หมวด 3: Sequential Modulation
+        const chords = [
+          buildSATBChord(scale, 1, { roman: 'ii (V/V)', raiseThird: true, is7th: true }),
+          buildSATBChord(scale, 4, { roman: 'V⁷', is7th: true }),
+          buildSATBChord(scale, 0, { roman: 'I' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 3: Sequential Modulation',
+          title: `ข้อที่ ${i + 1}: การทำซ้ำรูปแบบคอร์ด/ทำนองในระดับเสียงที่เปลี่ยนไปเรื่อยๆ เช่น ไล่วงล้อคู่ 5 (Circle of Fifths) เรียกว่าอะไร?`,
+          subMobile: 'หมวด 3.1 | Pattern & Sequence',
+          desc: 'รูปแบบการเปลี่ยนคีย์โดยการก๊อปปี้แล้ววางรูปแบบเดิมในระดับเสียงใหม่',
+          chords,
+          answer: 'Sequential Modulation',
+          options: shuffle([
+            { key: 'Sequential Modulation', label: 'Sequential Modulation' },
+            { key: 'Direct / Phrase Modulation', label: 'Direct / Phrase Modulation' },
+            { key: 'Monophonic Modulation', label: 'Monophonic Modulation' },
+            { key: 'Change of Mode', label: 'Change of Mode' }
+          ]),
+          explain: 'Sequential Modulation คือการทำซ้ำรูปแบบทำนองหรือคอร์ด (เช่น Circle of Fifths: B → E7 → A7 → D7 → G7 → C) เพื่อย้ายศูนย์กลางเสียง'
+        });
+      } else if (qMode === 8) {
+        // หมวด 3: Monophonic Modulation
+        const n4Raised = { step: scale[3].step, alter: (scale[3].alter || 0) + 1, octave: 5 };
+        const notes = [
+          { ...scale[0], octave: 5 }, { ...scale[2], octave: 5 }, { ...scale[4], octave: 5 },
+          { ...scale[1], octave: 5 }, { ...scale[2], octave: 5 }, n4Raised, { ...scale[4], octave: 5 }
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'scale', keyLabel: `${k.label} → ${domKey.label}`,
+          badge: 'หมวด 3: Monophonic Modulation',
+          title: `ข้อที่ ${i + 1}: แนวทำนองเดี่ยวไม่มีคอร์ดรองรับในคีย์ ${k.label} เล่นโน้ต ${formatNote(n4Raised, false)} เพื่อดึงเข้าสู่ ${domKey.label} เรียกว่าอะไร?`,
+          subMobile: `ทำนองเดี่ยวมีโน้ต ${formatNote(n4Raised, false)}`,
+          desc: 'การเปลี่ยนคีย์เมื่อดนตรีเหลือแนวทำนองเพียงไลน์เดียว',
+          notes,
+          halfSteps: [],
+          answer: 'Monophonic Modulation',
+          options: shuffle([
+            { key: 'Monophonic Modulation', label: 'Monophonic Modulation' },
+            { key: 'Diatonic Common-Chord Modulation', label: 'Diatonic Common-Chord Modulation' },
+            { key: 'Chromatic Mediant Modulation', label: 'Chromatic Mediant Modulation' },
+            { key: 'Direct / Phrase Modulation', label: 'Direct / Phrase Modulation' }
+          ]),
+          explain: `Monophonic Modulation ใช้โน้ตเอกลักษณ์ของคีย์ใหม่ (${formatNote(n4Raised, false)}) ในแนวทำนองเดี่ยวเพื่อพาหูผู้ฟังเข้าสู่คีย์ ${domKey.label}`
         });
       } else {
+        // หมวด 4 & ขั้นตอนการวิเคราะห์ 3 ขั้นตอน: Direct / Phrase Modulation
         const minScale = buildMinorScale(relMin, 4, true);
-        const ltName = formatNote(minScale[6], false);
         const chords = [
-          buildSATBChord(scale, 0, { roman: 'I' }),
-          buildSATBChord(scale, 1, { roman: 'ii = iv' }),
-          buildSATBChord(minScale, 4, { roman: 'V (ใหม่)' }),
-          buildSATBChord(minScale, 0, { roman: 'i (ใหม่)' })
+          buildSATBChord(minScale, 4, { roman: 'V' }),
+          buildSATBChord(minScale, 0, { roman: `i (${relMin.label})` }),
+          buildSATBChord(scale, 0, { roman: `I (${k.label})` })
         ];
         out.push({
-          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${relMin.label}`,
-          badge: 'Relative Minor Modulation',
-          title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${relMin.label} โน้ตใดเป็น Leading Tone ยืนยันคีย์ ${relMin.label}?`,
-          subMobile: `${k.label} → ${relMin.label}`,
-          desc: `สังเกตเครื่องหมายแปลงเสียงที่ปรากฏขึ้นในคอร์ด V ของ ${relMin.label}`,
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${relMin.label} ➔ ${k.label}`,
+          badge: 'หมวด 4 & ขั้นตอนการวิเคราะห์',
+          title: `ข้อที่ ${i + 1}: เมื่อหาคอร์ดแรกของคีย์ใหม่แล้วถอยหลัง 1 คอร์ด พบว่าไม่มีตัวเชื่อมและเกิดตรงรอยต่อวลี (Phrase) คือแบบใด?`,
+          subMobile: `${relMin.label} จบวลี || ขึ้น ${k.label} ทันที`,
+          desc: 'วิเคราะห์ตามขั้นตอนที่ 3 ของ Analysis Procedure',
           chords,
-          answer: `${ltName} (Leading Tone ของ ${relMin.label})`,
+          answer: 'Direct / Phrase Modulation',
           options: shuffle([
-            { key: `${ltName} (Leading Tone ของ ${relMin.label})`, label: `${ltName} (Leading Tone ของ ${relMin.label})` },
-            { key: `${formatNote(scale[6], false)} (ขั้นที่ 7 ของ ${k.label})`, label: `${formatNote(scale[6], false)} (ขั้นที่ 7 ของ ${k.label})` },
-            { key: `${formatNote(scale[3], false)} (ขั้นที่ 4 ของ ${k.label})`, label: `${formatNote(scale[3], false)} (ขั้นที่ 4 ของ ${k.label})` },
-            { key: `${formatNote(scale[0], false)} (Tonic เดิม)`, label: `${formatNote(scale[0], false)} (Tonic เดิม)` }
+            { key: 'Direct / Phrase Modulation', label: 'Direct / Phrase Modulation' },
+            { key: 'Diatonic Common-Chord Modulation', label: 'Diatonic Common-Chord Modulation' },
+            { key: 'Sequential Modulation', label: 'Sequential Modulation' },
+            { key: 'Common Tone Modulation', label: 'Common Tone Modulation' }
           ]),
-          explain: `โน้ต ${ltName} เป็น Leading Tone (ขั้นที่ 7 ยกเสียง) ในคอร์ด V ของ ${relMin.label} เพื่อยืนยันคีย์ใหม่`
+          explain: 'ตามขั้นตอนการวิเคราะห์ข้อที่ 3 หากจบประโยคหนึ่งแล้วขึ้นประโยคใหม่ในคีย์ใหม่ทันทีโดยไม่มีตัวเชื่อม คือ Direct / Phrase Modulation'
         });
       }
     }
-    return out;
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
   function generateQuestionsForTopic(topic, count = 10) {

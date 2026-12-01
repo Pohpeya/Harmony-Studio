@@ -1428,6 +1428,272 @@ const AdvancedTheoryPages = {
       ];
       ChordLabRenderer.renderLessonExamples('mod-cm-staff', this.lessonModPivotCache, 'window.advancedTheoryPages.playModCmStaff', 'treble');
     }
+
+    this.renderModulationDemoStaves();
+  },
+
+  renderModulationDemoStaves() {
+    if (typeof Vex === 'undefined' || !Vex.Flow) return;
+    const VF = Vex.Flow;
+
+    const makeResponsiveSvg = (container, width, height) => {
+      const svg = container.querySelector('svg');
+      if (svg) {
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.style.width = '100%';
+        svg.style.maxWidth = `${width}px`;
+        svg.style.height = 'auto';
+        svg.style.display = 'block';
+        svg.style.margin = '0 auto';
+      }
+    };
+
+    // 1) 3.1 Sequential Modulation (B -> E7 -> A7 -> D7 -> G7 -> C)
+    const seqContainer = document.getElementById('mod-staff-seq');
+    if (seqContainer) {
+      seqContainer.innerHTML = '';
+      const W = 640, H = 170;
+      const renderer = new VF.Renderer(seqContainer, VF.Renderer.Backends.SVG);
+      renderer.resize(W, H);
+      const ctx = renderer.getContext();
+
+      const stave1 = new VF.Stave(15, 32, 305);
+      stave1.addClef('treble').addTimeSignature('4/4');
+      stave1.setContext(ctx).draw();
+
+      const stave2 = new VF.Stave(320, 32, 305);
+      stave2.setEndBarType(VF.Barline.type.END);
+      stave2.setContext(ctx).draw();
+
+      const nB = new VF.StaveNote({ clef: 'treble', keys: ['f#/4', 'b/4', 'd#/5'], duration: 'q' });
+      nB.addModifier(new VF.Accidental('#'), 0).addModifier(new VF.Accidental('#'), 2);
+      const nE7 = new VF.StaveNote({ clef: 'treble', keys: ['e/4', 'g#/4', 'b/4', 'd/5'], duration: 'q' });
+      nE7.addModifier(new VF.Accidental('#'), 1);
+      const nA7 = new VF.StaveNote({ clef: 'treble', keys: ['e/4', 'g/4', 'a/4', 'c#/5'], duration: 'q' });
+      nA7.addModifier(new VF.Accidental('#'), 3);
+      const nD7 = new VF.StaveNote({ clef: 'treble', keys: ['d/4', 'f#/4', 'a/4', 'c/5'], duration: 'q' });
+      nD7.addModifier(new VF.Accidental('#'), 1);
+      const nG7 = new VF.StaveNote({ clef: 'treble', keys: ['d/4', 'f/4', 'g/4', 'b/4'], duration: 'h' });
+      const nC = new VF.StaveNote({ clef: 'treble', keys: ['e/4', 'g/4', 'c/5'], duration: 'h' });
+      nC.setStyle({ fillStyle: '#059669', strokeStyle: '#059669' });
+
+      const notes1 = [nB, nE7, nA7, nD7];
+      const notes2 = [nG7, nC];
+      VF.Formatter.FormatAndDraw(ctx, stave1, notes1);
+      VF.Formatter.FormatAndDraw(ctx, stave2, notes2);
+
+      const svg = seqContainer.querySelector('svg');
+      if (svg) {
+        const labels1 = ['B', 'E7', 'A7', 'D7'];
+        notes1.forEach((n, idx) => {
+          svg.appendChild(StaffRenderer.createSvgEl('text', { x: n.getAbsoluteX() + 8, y: 22, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': '13', 'font-weight': '700', fill: '#1e293b' }, labels1[idx]));
+        });
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: nG7.getAbsoluteX() + 8, y: 22, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': '13', 'font-weight': '700', fill: '#1e293b' }, 'G7 (V7)'));
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: nC.getAbsoluteX() + 8, y: 22, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': '13', 'font-weight': '700', fill: '#059669' }, 'C (I)'));
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: 175, y: 152, 'text-anchor': 'middle', 'font-family': 'Prompt, sans-serif', 'font-size': '12', 'font-weight': '700', fill: '#4338ca' }, 'Key of B Major ➔ ไล่ลำดับคู่ 5 (Sequence)'));
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: 470, y: 152, 'text-anchor': 'middle', 'font-family': 'Prompt, sans-serif', 'font-size': '12', 'font-weight': '700', fill: '#059669' }, 'เข้าสู่ Key of C Major'));
+      }
+      makeResponsiveSvg(seqContainer, W, H);
+    }
+
+    // 2) 3.2 Monophonic Modulation (C Major -> G Major via F#)
+    const monoContainer = document.getElementById('mod-staff-mono');
+    if (monoContainer) {
+      monoContainer.innerHTML = '';
+      const W = 640, H = 160;
+      const renderer = new VF.Renderer(monoContainer, VF.Renderer.Backends.SVG);
+      renderer.resize(W, H);
+      const ctx = renderer.getContext();
+
+      const stave1 = new VF.Stave(15, 24, 305);
+      stave1.addClef('treble').addTimeSignature('4/4');
+      stave1.setContext(ctx).draw();
+
+      const stave2 = new VF.Stave(320, 24, 305);
+      stave2.setEndBarType(VF.Barline.type.END);
+      stave2.setContext(ctx).draw();
+
+      const m1 = [
+        new VF.StaveNote({ clef: 'treble', keys: ['c/5'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'treble', keys: ['e/5'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'treble', keys: ['g/5'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'treble', keys: ['d/5'], duration: 'q' })
+      ];
+      const nE = new VF.StaveNote({ clef: 'treble', keys: ['e/5'], duration: 'q' });
+      const nFs = new VF.StaveNote({ clef: 'treble', keys: ['f#/5'], duration: 'q' });
+      nFs.addModifier(new VF.Accidental('#'), 0);
+      nFs.setStyle({ fillStyle: '#d97706', strokeStyle: '#d97706' });
+      const nG = new VF.StaveNote({ clef: 'treble', keys: ['g/5'], duration: 'h' });
+      nG.setStyle({ fillStyle: '#059669', strokeStyle: '#059669' });
+
+      VF.Formatter.FormatAndDraw(ctx, stave1, m1);
+      VF.Formatter.FormatAndDraw(ctx, stave2, [nE, nFs, nG]);
+
+      const svg = monoContainer.querySelector('svg');
+      if (svg) {
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: 175, y: 142, 'text-anchor': 'middle', 'font-family': 'Prompt, sans-serif', 'font-size': '12', 'font-weight': '700', fill: '#4338ca' }, 'แนวทำนองอยู่ใน C Major (0♯, 0♭)'));
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: 470, y: 142, 'text-anchor': 'middle', 'font-family': 'Prompt, sans-serif', 'font-size': '12', 'font-weight': '700', fill: '#d97706' }, 'F♯ ดึงทิศทางเข้าสู่ G Major'));
+      }
+      makeResponsiveSvg(monoContainer, W, H);
+    }
+
+    // 3) 4.1 Direct / Phrase Modulation (gm || Bb Major)
+    const directContainer = document.getElementById('mod-staff-direct');
+    if (directContainer) {
+      directContainer.innerHTML = '';
+      const W = 640, H = 250;
+      const renderer = new VF.Renderer(directContainer, VF.Renderer.Backends.SVG);
+      renderer.resize(W, H);
+      const ctx = renderer.getContext();
+
+      const t1 = new VF.Stave(30, 22, 295);
+      t1.addClef('treble').addKeySignature('Bb').addTimeSignature('4/4');
+      t1.setEndBarType(VF.Barline.type.DOUBLE);
+      t1.setContext(ctx).draw();
+
+      const b1 = new VF.Stave(30, 122, 295);
+      b1.addClef('bass').addKeySignature('Bb').addTimeSignature('4/4');
+      b1.setEndBarType(VF.Barline.type.DOUBLE);
+      b1.setContext(ctx).draw();
+
+      const t2 = new VF.Stave(325, 22, 295);
+      t2.setEndBarType(VF.Barline.type.END);
+      t2.setContext(ctx).draw();
+
+      const b2 = new VF.Stave(325, 122, 295);
+      b2.setEndBarType(VF.Barline.type.END);
+      b2.setContext(ctx).draw();
+
+      new VF.StaveConnector(t1, b1).setType(VF.StaveConnector.type.BRACE).setContext(ctx).draw();
+      new VF.StaveConnector(t1, b1).setType(VF.StaveConnector.type.SINGLE_LEFT).setContext(ctx).draw();
+      new VF.StaveConnector(t2, b2).setType(VF.StaveConnector.type.BOLD_DOUBLE_RIGHT).setContext(ctx).draw();
+
+      const t1Notes = [
+        new VF.StaveNote({ clef: 'treble', keys: ['g/4', 'bb/4', 'd/5'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'treble', keys: ['f#/4', 'a/4', 'c/5', 'd/5'], duration: 'q' }).addModifier(new VF.Accidental('#'), 0),
+        new VF.StaveNote({ clef: 'treble', keys: ['g/4', 'bb/4', 'd/5'], duration: 'h' }).addModifier(new VF.Articulation('a@a').setPosition(VF.Modifier.Position.ABOVE), 0)
+      ];
+      const b1Notes = [
+        new VF.StaveNote({ clef: 'bass', keys: ['g/2', 'g/3'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'bass', keys: ['d/2', 'd/3'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'bass', keys: ['g/2', 'g/3'], duration: 'h' }).addModifier(new VF.Articulation('a@u').setPosition(VF.Modifier.Position.BELOW), 0)
+      ];
+
+      const t2First = new VF.StaveNote({ clef: 'treble', keys: ['f/4', 'bb/4', 'd/5'], duration: 'q' });
+      t2First.setStyle({ fillStyle: '#e11d48', strokeStyle: '#e11d48' });
+      const b2First = new VF.StaveNote({ clef: 'bass', keys: ['bb/2', 'bb/3'], duration: 'q' });
+      b2First.setStyle({ fillStyle: '#e11d48', strokeStyle: '#e11d48' });
+
+      const t2Notes = [
+        t2First,
+        new VF.StaveNote({ clef: 'treble', keys: ['f/4', 'a/4', 'c/5', 'eb/5'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'treble', keys: ['f/4', 'bb/4', 'd/5'], duration: 'h' })
+      ];
+      const b2Notes = [
+        b2First,
+        new VF.StaveNote({ clef: 'bass', keys: ['f/2', 'f/3'], duration: 'q' }),
+        new VF.StaveNote({ clef: 'bass', keys: ['bb/2', 'bb/3'], duration: 'h' })
+      ];
+
+      const vT1 = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(t1Notes);
+      const vB1 = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(b1Notes);
+      new VF.Formatter().joinVoices([vT1]).joinVoices([vB1]).format([vT1, vB1], 195);
+      vT1.draw(ctx, t1);
+      vB1.draw(ctx, b1);
+
+      const vT2 = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(t2Notes);
+      const vB2 = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(b2Notes);
+      new VF.Formatter().joinVoices([vT2]).joinVoices([vB2]).format([vT2, vB2], 235);
+      vT2.draw(ctx, t2);
+      vB2.draw(ctx, b2);
+
+      const svg = directContainer.querySelector('svg');
+      if (svg) {
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: 185, y: 236, 'text-anchor': 'middle', 'font-family': 'Prompt, sans-serif', 'font-size': '12', 'font-weight': '700', fill: '#4338ca' }, 'วลีที่ 1: จบคอร์ด gm (i) สมบูรณ์'));
+        svg.appendChild(StaffRenderer.createSvgEl('text', { x: 475, y: 236, 'text-anchor': 'middle', 'font-family': 'Prompt, sans-serif', 'font-size': '12', 'font-weight': '700', fill: '#e11d48' }, 'วลีที่ 2: ขึ้นคอร์ด B♭ (I) ทันทีโดยไม่เชื่อม'));
+      }
+      makeResponsiveSvg(directContainer, W, H);
+    }
+  },
+
+  playModDemo(type) {
+    const playSteps = (steps) => {
+      try {
+        if (!this._modAudioCtx) this._modAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = this._modAudioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        steps.forEach(step => {
+          const now = ctx.currentTime + step.time;
+          step.notes.forEach(midi => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440 * Math.pow(2, (midi - 69) / 12), now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + step.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + step.dur + 0.05);
+          });
+        });
+      } catch (e) {}
+    };
+
+    const demos = {
+      commonChord: [
+        { notes: [58, 62, 65], time: 0.0, dur: 0.75 },
+        { notes: [55, 58, 62], time: 0.8, dur: 0.85 },
+        { notes: [60, 64, 67, 70], time: 1.7, dur: 0.75 },
+        { notes: [53, 60, 65, 69], time: 2.5, dur: 1.2 }
+      ],
+      alteredChord: [
+        { notes: [55, 59, 62], time: 0.0, dur: 0.7 },
+        { notes: [57, 60, 64], time: 0.75, dur: 0.7 },
+        { notes: [57, 61, 64, 67], time: 1.5, dur: 0.85 },
+        { notes: [50, 57, 62, 66], time: 2.4, dur: 1.2 }
+      ],
+      commonTone: [
+        { notes: [48, 60, 64, 67], time: 0.0, dur: 0.85 },
+        { notes: [64], time: 0.9, dur: 0.95 },
+        { notes: [52, 59, 64, 68], time: 1.9, dur: 1.3 }
+      ],
+      diatonicMediant: [
+        { notes: [48, 60, 64, 67], time: 0.0, dur: 0.85 },
+        { notes: [52, 59, 64, 67], time: 0.9, dur: 1.2 }
+      ],
+      chromaticMediant: [
+        { notes: [48, 60, 64, 67], time: 0.0, dur: 0.85 },
+        { notes: [52, 59, 64, 68], time: 0.9, dur: 1.2 }
+      ],
+      seqMod: [
+        { notes: [47, 54, 59, 63], time: 0.0, dur: 0.55 },
+        { notes: [52, 56, 59, 62], time: 0.6, dur: 0.55 },
+        { notes: [45, 55, 57, 61], time: 1.2, dur: 0.55 },
+        { notes: [50, 54, 57, 60], time: 1.8, dur: 0.55 },
+        { notes: [43, 53, 55, 59], time: 2.4, dur: 0.65 },
+        { notes: [48, 52, 55, 60], time: 3.1, dur: 1.2 }
+      ],
+      monoMod: [
+        { notes: [72], time: 0.0, dur: 0.38 },
+        { notes: [76], time: 0.4, dur: 0.38 },
+        { notes: [79], time: 0.8, dur: 0.38 },
+        { notes: [74], time: 1.2, dur: 0.38 },
+        { notes: [76], time: 1.65, dur: 0.38 },
+        { notes: [78], time: 2.05, dur: 0.45 },
+        { notes: [79], time: 2.55, dur: 1.0 }
+      ],
+      directMod: [
+        { notes: [43, 55, 58, 62], time: 0.0, dur: 0.55 },
+        { notes: [50, 54, 57, 60], time: 0.6, dur: 0.55 },
+        { notes: [43, 55, 58, 62], time: 1.2, dur: 1.05 },
+        { notes: [46, 53, 58, 62], time: 2.5, dur: 0.55 },
+        { notes: [53, 57, 60, 63], time: 3.1, dur: 0.55 },
+        { notes: [46, 53, 58, 62], time: 3.7, dur: 1.15 }
+      ]
+    };
+    if (demos[type]) playSteps(demos[type]);
   },
 
   playModCmPair(idx) {

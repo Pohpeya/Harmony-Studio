@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261201c">
+  <link rel="stylesheet" href="css/style.css?v=20261201d">
 </head>
 <body class="is-home">
 
@@ -1596,9 +1596,10 @@
   <!-- ===================================================================== -->
   <section id="view-modulation" class="view-section">
     <div class="lab-container">
+      <!-- หมวดที่ 1 & 2: ความสัมพันธ์ของคีย์ + การเปลี่ยนคีย์ด้วยตัวเชื่อม -->
       <div class="card" style="margin-bottom: 20px;">
         <div class="card-title" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-          <span>🔀 Modulation (การเปลี่ยนคีย์และความสัมพันธ์ของคีย์)</span>
+          <span>🔀 หมวดที่ 1–2: ความสัมพันธ์ของคีย์ &amp; การเปลี่ยนคีย์ด้วยตัวเชื่อม</span>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:100%;">
             <label for="mod-lesson-key" style="font-size:0.85rem; color:#0f766e; font-weight:700;">วิเคราะห์คีย์ตั้งต้น:</label>
             <select id="mod-lesson-key" class="quiz-filter-select" onchange="window.advancedTheoryPages.renderModulationPage()"></select>
@@ -1606,26 +1607,146 @@
         </div>
 
         <div id="mod-closely-summary" style="margin-bottom: 16px;"></div>
-        <div id="mod-types-flowchart"></div>
+        <div id="mod-types-flowchart" style="margin-bottom: 14px;"></div>
 
-        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:14px;">
-          <strong style="color:#9f1239;">✨ เจาะลึก: Chromatic Mediant (กฎ 2 ข้อ + โน้ตร่วม 1 ตัว)</strong>
-          <p style="font-size:0.86rem; color:#334155; margin:6px 0 10px; line-height:1.6;">
-            <strong>กฎ 2 ข้อ:</strong> ① Root ทั้งสองคอร์ดห่างกัน <strong>คู่ 3 (Major 3rd หรือ Minor 3rd ทั้งขึ้นและลง)</strong> ② คุณภาพคอร์ด <strong>เหมือนกัน (Major→Major หรือ Minor→Minor)</strong> — แม้จะเป็น Foreign Key แต่จะมี<strong>โน้ตร่วม 1 ตัวเสมอ</strong>!
-          </p>
-          <div id="mod-cm-table" style="margin-bottom:10px;"></div>
-          <div id="mod-cm-staff" style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:10px;"></div>
+        <!-- ปุ่มฟังเสียงตัวอย่างหมวดที่ 2 -->
+        <div style="display:flex; flex-wrap:wrap; gap:8px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;">
+          <strong style="width:100%; font-size:0.84rem; color:#334155;">🔊 ทดลองฟังเสียงตัวอย่างการเปลี่ยนคีย์ด้วยตัวเชื่อม:</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.advancedTheoryPages.playModDemo('commonChord')">🔊 Diatonic Pivot (B♭ → gm → C7 → F)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.advancedTheoryPages.playModDemo('alteredChord')">🔊 Altered Chord (G → am → A7 → D)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.advancedTheoryPages.playModDemo('commonTone')">🔊 Common Tone (C → ลาก E → E Major)</button>
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <!-- หมวดที่ 3: การเปลี่ยนคีย์ด้วยรูปแบบและทำนอง (Pattern & Melody) -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>🎼 หมวดที่ 3: การเปลี่ยนคีย์ด้วยรูปแบบและทำนอง (Pattern &amp; Melody)</span>
+        </div>
+
+        <!-- 3.1 Sequential Modulation -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#0f172a; font-size:0.95rem;">3.1 Sequential Modulation (แบบซีเควนซ์)</strong>
+            <button type="button" class="btn btn-success btn-sm" onclick="window.advancedTheoryPages.playModDemo('seqMod')">🔊 ฟังเสียง Sequence (B → C)</button>
+          </div>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 10px; line-height:1.6;">
+            คือการ <strong>"ก๊อปปี้แล้ววาง"</strong> ทำนองหรือคอร์ดเดิมในระดับเสียงที่สูงขึ้นหรือต่ำลง (Sequence) การทำซ้ำๆ ทำให้ศูนย์กลางเสียงย้ายไปเรื่อยๆ เช่น <strong>วงล้อคู่ 5 (Circle of Fifths)</strong> ไล่คอร์ด <code>B → E7 → A7 → D7 → G7 → C</code> (แต่ละตัวเป็น V7 ของตัวถัดไป) เพื่อเปลี่ยนจาก <strong>B Major</strong> ไปหา <strong>C Major</strong>
+          </p>
+          <div id="mod-staff-seq" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px;"></div>
+        </div>
+
+        <!-- 3.2 Monophonic Modulation -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#0f172a; font-size:0.95rem;">3.2 Monophonic Modulation (แนวทำนองเดียว)</strong>
+            <button type="button" class="btn btn-success btn-sm" onclick="window.advancedTheoryPages.playModDemo('monoMod')">🔊 ฟังเสียงทำนองเดี่ยว (C → G)</button>
+          </div>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 10px; line-height:1.6;">
+            เกิดขึ้นเมื่อดนตรีเหลือแค่ไลน์เดียว (เช่น เสียงร้องเดี่ยว หรือ Mozart Sonata K. 576) ทำได้โดยเล่นโน้ตตัวใหม่ที่เป็น <strong>"เอกลักษณ์"</strong> ของคีย์ใหม่ เช่น อยู่ดีๆ เล่นโน้ต <strong style="color:#b45309;">F♯</strong> ในทำนองที่เคยเป็น <strong>C Major</strong> หูคนฟังจะรู้ทันทีว่าทิศทางเสียงเปลี่ยนเข้าสู่ <strong>G Major</strong> แล้ว แม้จะไม่มีคอร์ดรองรับก็ตาม
+          </p>
+          <div id="mod-staff-mono" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px;"></div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 4: การเปลี่ยนคีย์แบบฉับพลัน (Direct / Phrase Modulation) -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <span>⚡ หมวดที่ 4: การเปลี่ยนคีย์แบบฉับพลัน (Direct / Phrase Modulation)</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.advancedTheoryPages.playModDemo('directMod')">🔊 ฟังเสียง Phrase Modulation (gm ➔ B♭)</button>
+        </div>
+
+        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:14px;">
+          <ul style="font-size:0.86rem; color:#334155; margin:0 0 12px; padding-left:18px; line-height:1.65;">
+            <li><strong>ลักษณะ:</strong> เปลี่ยนคีย์แบบ <strong>"ขวานผ่าซาก"</strong> คือจบประโยคหนึ่งปุ๊บ ขึ้นประโยคใหม่ในคีย์ใหม่ปั๊บ โดยไม่มีการเกริ่นนำหรือตัวเชื่อมใดๆ</li>
+            <li><strong>ศัพท์เฉพาะ:</strong> เนื่องจากมักเกิดตรง <strong>"รอยต่อของวลี" (Phrase)</strong> จึงนิยมเรียกว่า <strong>"Phrase Modulation"</strong></li>
+            <li><strong>ตัวอย่าง (Bach Chorale):</strong> วลีแรกจบลงด้วยคอร์ด <strong>g minor</strong> อย่างสมบูรณ์ (มีเครื่องหมาย Fermata พักจบประโยค) แล้ววลีถัดไปเริ่มด้วยคอร์ด <strong>B♭ Major</strong> ทันที</li>
+          </ul>
+          <div id="mod-staff-direct" style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:10px;"></div>
+        </div>
+      </div>
+
+      <!-- ขั้นตอนการวิเคราะห์การเปลี่ยนคีย์ (Analysis Procedure - 3 ขั้นตอน) -->
+      <div class="card" style="margin-bottom: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#f8fafc; border-color:#334155;">
+        <div class="card-title" style="color:#fbbf24; border-bottom-color: rgba(255,255,255,0.12);">
+          <span>🧭 ขั้นตอนการวิเคราะห์การเปลี่ยนคีย์ (Analysis Procedure — 3 ขั้นตอนง่ายๆ)</span>
+        </div>
+
+        <div class="theory-table-wrap" style="margin-bottom: 12px;">
+          <table class="theory-table" style="background:#ffffff; color:#1e293b;">
+            <thead>
+              <tr>
+                <th>ขั้นตอน</th>
+                <th>สิ่งที่ต้องทำ</th>
+                <th>รายละเอียด</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. ฟัง (Listen)</strong></td><td>จับจุดเปลี่ยนสีสัน</td><td>ใช้หูฟังก่อนว่าช่วงไหนที่ดนตรีเริ่มเปลี่ยนสีสัน หรือเกิดจุดพัก (Cadence) ไปจบที่คีย์ใหม่</td></tr>
+              <tr><td><strong>2. หาคอร์ดแรกของคีย์ใหม่</strong></td><td>ชี้จุดเข้าคีย์ใหม่</td><td>หาจุดที่คีย์เปลี่ยนชัดเจน แล้วชี้ไปที่คอร์ดแรกที่เป็นของคีย์ใหม่</td></tr>
+              <tr><td><strong>3. ถอยหลังมา 1 คอร์ด</strong></td><td>ตรวจชนิดตัวเชื่อม</td><td>ดูคอร์ดก่อนหน้านั้น เพื่อระบุชนิดของการเปลี่ยนคีย์ตามเกณฑ์ Decision Tree ด้านล่าง</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:12px 14px; font-size:0.85rem; line-height:1.7;">
+          <div><strong style="color:#6ee7b7;">✔ เช็กข้อ 1:</strong> เข้ากันได้กับทั้ง 2 คีย์ (เป็น Diatonic ของทั้งคู่)? ➔ <strong style="color:#6ee7b7;">Diatonic Common-Chord Modulation</strong> (เนียนที่สุด)</div>
+          <div><strong style="color:#d8b4fe;">✔ เช็กข้อ 2:</strong> เน้น "โน้ตตัวเดียว" หรือมีความสัมพันธ์แบบ Chromatic Mediant? ➔ <strong style="color:#d8b4fe;">Common Tone Modulation</strong> (ดราม่า/เปลี่ยนสีสันฉับพลัน)</div>
+          <div><strong style="color:#fda4af;">✔ เช็กข้อ 3:</strong> ไม่มีตัวเชื่อมเลย และเกิดตรง "รอยต่อของวรรคเพลง"? ➔ <strong style="color:#fda4af;">Direct / Phrase Modulation</strong></div>
+        </div>
+      </div>
+
+      <!-- เจาะลึก: Chromatic Mediant -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>✨ เจาะลึก: ความสัมพันธ์แบบ Chromatic Mediant</span>
+        </div>
+
+        <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <strong style="color:#6b21a8; font-size:0.92rem;">1. กฎ 2 ข้อของ Chromatic Mediant (ต้องเข้าเงื่อนไขทั้ง 2 ข้อพร้อมกัน)</strong>
+          <ul style="font-size:0.86rem; color:#334155; margin:6px 0 0; padding-left:18px; line-height:1.65;">
+            <li><strong>ข้อที่ 1 (ระยะห่างของ Root):</strong> รากของทั้งสองคอร์ดต้องห่างกันเป็นระยะ <strong>คู่ 3 (Major 3rd หรือ Minor 3rd ทั้งขึ้นและลง)</strong></li>
+            <li><strong>ข้อที่ 2 (ประเภทของคอร์ด / Quality):</strong> ต้องเป็นคอร์ด <strong>"ประเภทเดียวกัน"</strong> (Major → Major หรือ Minor → Minor) — แม้จะเป็น Foreign Key แต่จะมี<strong>โน้ตร่วม (Common Tone) 1 ตัวเสมอ</strong></li>
+          </ul>
+        </div>
+
+        <!-- 2. เปรียบเทียบ Diatonic Mediant vs Chromatic Mediant -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:12px; margin-bottom:14px;">
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:12px;">
+            <strong style="color:#334155; font-size:0.88rem;">แบบปกติ (Diatonic Mediant)</strong>
+            <p style="font-size:0.84rem; color:#475569; margin:6px 0 10px; line-height:1.55;">
+              <strong>C Major (C–E–G) ➔ e minor (E–G–B)</strong><br>รากห่างคู่ 3 แต่ <strong>ประเภทต่างกัน</strong> (Major ไป Minor) ฟังดูเรียบง่ายเป็นปกติ
+            </p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.advancedTheoryPages.playModDemo('diatonicMediant')">🔊 ฟังเสียง C ➔ em</button>
+          </div>
+          <div style="background:#faf5ff; border:1px solid #d8b4fe; border-radius:12px; padding:12px;">
+            <strong style="color:#6b21a8; font-size:0.88rem;">แบบ Chromatic Mediant</strong>
+            <p style="font-size:0.84rem; color:#475569; margin:6px 0 10px; line-height:1.55;">
+              <strong>C Major (C–E–G) ➔ E Major (E–G♯–B)</strong><br>รากห่างคู่ 3 และ <strong>เป็น Major เหมือนกัน</strong> โน้ต G กลายเป็น G♯ เสียงเปลี่ยนสีสันทันที
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.advancedTheoryPages.playModDemo('chromaticMediant')">🔊 ฟังเสียง C ➔ E</button>
+          </div>
+        </div>
+
+        <!-- 3. ตารางคู่ Chromatic Mediant ตามคีย์ที่เลือก + บรรทัด VexFlow -->
+        <div id="mod-cm-table" style="margin-bottom:10px;"></div>
+        <div id="mod-cm-staff" style="background:#ffffff; border:1px solid #e9d5ff; border-radius:10px; padding:10px; margin-bottom:12px;"></div>
+
+        <!-- 4. Case Study: Brahms -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; font-size:0.85rem; color:#334155; line-height:1.6;">
+          <strong style="color:#0f172a;">🎻 Case Study: Brahms, Symphony No. 4, Op. 98, II</strong><br>
+          เพลงเริ่มในคีย์ <strong>C Major (C–E–G)</strong> จากนั้นทำการ <strong>"แยก" (Isolate) โน้ต E</strong> ออกมาเล่นแช่ยาวๆ แล้วเปลี่ยนโน้ต E ตัวเดิมนี้ให้กลายเป็น Root ของคีย์ใหม่คือ <strong>E Major</strong> ทันที ช่วยให้เปลี่ยนไปยัง Foreign Keys ได้อย่างรวดเร็วโดยไม่ต้องผ่าน Circle of Fifths หลายขั้นตอน
+        </div>
+      </div>
+
+      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Modulation (Grand Staff VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Modulation (10 ข้อ • สุ่ม 12 คีย์ • VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกวิเคราะห์ Closely Related Keys และ Common-Chord Pivot Modulation บน Grand Staff</div>
+            <div class="question-banner-subtitle">ครอบคลุมทุกหมวด: Closely Related Keys, Pivot Chord, Altered Chord, Chromatic Mediant, Sequence, Direct Modulation และขั้นตอนการวิเคราะห์ 3 ขั้นตอน</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=modulation" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -1726,18 +1847,18 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/vexflow.js?v=20261201c"></script>
-  <script src="js/theory.js?v=20261201c"></script>
-  <script src="js/rules.js?v=20261201c"></script>
-  <script src="js/renderer.js?v=20261201c"></script>
-  <script src="js/audio.js?v=20261201c"></script>
-  <script src="js/presets.js?v=20261201c"></script>
-  <script src="js/chords-lab.js?v=20261201c"></script>
-  <script src="js/cadence-lab.js?v=20261201c"></script>
-  <script src="js/theory-pages.js?v=20261201c"></script>
-  <script src="js/theory-pages-advanced.js?v=20261201c"></script>
-  <script src="js/basic4part-page.js?v=20261201c"></script>
-  <script src="js/dom7-page.js?v=20261201c"></script>
-  <script src="js/app.js?v=20261201c"></script>
+  <script src="js/vexflow.js?v=20261201d"></script>
+  <script src="js/theory.js?v=20261201d"></script>
+  <script src="js/rules.js?v=20261201d"></script>
+  <script src="js/renderer.js?v=20261201d"></script>
+  <script src="js/audio.js?v=20261201d"></script>
+  <script src="js/presets.js?v=20261201d"></script>
+  <script src="js/chords-lab.js?v=20261201d"></script>
+  <script src="js/cadence-lab.js?v=20261201d"></script>
+  <script src="js/theory-pages.js?v=20261201d"></script>
+  <script src="js/theory-pages-advanced.js?v=20261201d"></script>
+  <script src="js/basic4part-page.js?v=20261201d"></script>
+  <script src="js/dom7-page.js?v=20261201d"></script>
+  <script src="js/app.js?v=20261201d"></script>
 </body>
 </html>
