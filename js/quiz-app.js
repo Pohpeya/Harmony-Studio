@@ -56,7 +56,8 @@
     minorscale:   { title: 'Minor Scale',                 mode: 'mcq',   total: 10 },
     melodicmodes: { title: 'Mode in Melodic Minor',       mode: 'mcq',   total: 10 },
     secdom:       { title: 'Secondary Dominant',          mode: 'mcq',   total: 10 },
-    modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 }
+    modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 },
+    tension:      { title: 'Tension Chords',              mode: 'mcq',   total: 10 }
   };
 
   // ==================== HELPERS ====================
@@ -1159,6 +1160,211 @@
     return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
+  // 13. TENSION CHORDS (12 คีย์, 10 ข้อ — 9/11/13, กฎ ADD, Major/Minor Tension, Omissions)
+  function genTensionQuiz(count) {
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const oct = (k.root === 'A' || k.root === 'B') ? 3 : 4;
+      const scale = spellFromRoot(k.root, k.alter, oct, [0,2,4,5,7,9,11,12,14,16,17,19,21], [0,1,2,3,4,5,6,7,8,9,10,11,12]);
+      const minScale = spellFromRoot(k.root, k.alter, oct, [0,2,3,5,7,9,10,12,14,15,17,19,21], [0,1,2,3,4,5,6,7,8,9,10,11,12]);
+      const rName = formatNote(scale[0], false);
+      const n3 = formatNote(scale[2], false);
+      const nb3 = formatNote(minScale[2], false);
+      const n5 = formatNote(scale[4], false);
+      const n7 = formatNote(scale[6], false);
+      const nb7 = formatNote(minScale[6], false);
+      const n9 = formatNote(scale[8], false);
+      const n11 = formatNote(scale[10], false);
+      const n13 = formatNote(scale[12], false);
+
+      const qMode = i % 10;
+      if (qMode === 0) {
+        const notes = [scale[0], scale[2], scale[4], scale[6], scale[8]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName} Major`,
+          badge: 'หมวด 1: พื้นฐาน Tension',
+          title: `ข้อที่ ${i + 1}: โน้ต Tension ตัวที่ 9, 11 และ 13 เทียบเท่ากับขั้นคู่ใดในออกเตฟถัดไป?`,
+          subMobile: '9th, 11th, 13th เทียบเท่าขั้นคู่ใด?',
+          desc: 'การซ้อนคู่ 3 ขึ้นไปเหนือคอร์ด 7th',
+          notes,
+          answer: '2nd, 4th และ 6th ตามลำดับ',
+          options: shuffle([
+            { key: '2nd, 4th และ 6th ตามลำดับ', label: '2nd, 4th และ 6th ตามลำดับ' },
+            { key: '3rd, 5th และ 7th ตามลำดับ', label: '3rd, 5th และ 7th ตามลำดับ' },
+            { key: '2nd, 5th และ 7th ตามลำดับ', label: '2nd, 5th และ 7th ตามลำดับ' },
+            { key: '4th, 6th และ 8th ตามลำดับ', label: '4th, 6th และ 8th ตามลำดับ' }
+          ]),
+          explain: '9th = 2nd สูงขึ้น 1 ออกเตฟ, 11th = 4th สูงขึ้น 1 ออกเตฟ และ 13th = 6th สูงขึ้น 1 ออกเตฟ'
+        });
+      } else if (qMode === 1) {
+        const notes = [scale[0], scale[2], scale[4], scale[8]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName}add9`,
+          badge: 'หมวด 1: กฎ ไม่มี 7 = ADD',
+          title: `ข้อที่ ${i + 1}: ตามกฎ "ไม่มี 7 = ADD" คอร์ดที่ประกอบด้วย ${rName} – ${n3} – ${n5} – ${n9} (ไม่มี ${n7}) เรียกว่าอะไร?`,
+          subMobile: `ไม่มีโน้ตตัวที่ 7 (${n7})`,
+          desc: `มี Triad (1–3–5) และเพิ่มตัวที่ 9 (${n9}) โดยไม่มีตัวที่ 7 (${n7})`,
+          notes,
+          answer: `${rName}add9`,
+          options: shuffle([
+            { key: `${rName}add9`, label: `${rName}add9` },
+            { key: `${rName}maj9`, label: `${rName}maj9` },
+            { key: `${rName}maj9 (no5)`, label: `${rName}maj9 (no5)` },
+            { key: `${rName}11`, label: `${rName}11` }
+          ]),
+          explain: `เพราะไม่มีโน้ตตัวที่ 7 (${n7}) อยู่ในโครงสร้าง มีเพียง Triad + 9th (${n9}) จึงเรียกว่า ${rName}add9`
+        });
+      } else if (qMode === 2) {
+        const notes = [scale[0], scale[2], scale[4], scale[6], scale[8], scale[10], scale[12]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName} Major13`,
+          badge: 'หมวด 2: Major Tension',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${rName} Major13 (ซ้อนครบทุกชั้น) มีโน้ตทั้งหมดกี่ตัวและเรียงอย่างไร?`,
+          subMobile: `${rName} Major13 ครบทุกชั้น`,
+          desc: `ซ้อนคู่ 3 ครบทุกชั้นบนรากเสียง ${rName}`,
+          notes,
+          answer: `7 ตัว: ${rName}–${n3}–${n5}–${n7}–${n9}–${n11}–${n13}`,
+          options: shuffle([
+            { key: `7 ตัว: ${rName}–${n3}–${n5}–${n7}–${n9}–${n11}–${n13}`, label: `7 ตัว: ${rName}–${n3}–${n5}–${n7}–${n9}–${n11}–${n13}` },
+            { key: `5 ตัว: ${rName}–${n3}–${n5}–${n7}–${n13}`, label: `5 ตัว: ${rName}–${n3}–${n5}–${n7}–${n13}` },
+            { key: `6 ตัว: ${rName}–${n3}–${n5}–${n7}–${n9}–${n13}`, label: `6 ตัว: ${rName}–${n3}–${n5}–${n7}–${n9}–${n13}` },
+            { key: `7 ตัว: ${rName}–${nb3}–${n5}–${nb7}–${n9}–${n11}–${n13}`, label: `7 ตัว: ${rName}–${nb3}–${n5}–${nb7}–${n9}–${n11}–${n13}` }
+          ]),
+          explain: `${rName} Major13 ซ้อนคู่ 3 ครบทั้ง 7 โน้ตในสเกล: 1(${rName})–3(${n3})–5(${n5})–7(${n7})–9(${n9})–11(${n11})–13(${n13})`
+        });
+      } else if (qMode === 3) {
+        const notes = [scale[0], scale[2], scale[4], scale[6], scale[8], scale[10]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName} Major11`,
+          badge: 'หมวด 2: Avoid Note',
+          title: `ข้อที่ ${i + 1}: เหตุใดคอร์ด ${rName} Major11 แบบครบทุกตัวจึงเกิดเสียงกระด้างจนนิยมตัดตัวที่ 3 ออก?`,
+          subMobile: `Avoid Note ใน ${rName} Major11`,
+          desc: `สังเกตความสัมพันธ์ระหว่างโน้ตตัวที่ 3 (${n3}) กับตัวที่ 11 (${n11})`,
+          notes,
+          answer: `3rd (${n3}) กับ 11th (${n11}) ห่างกัน Minor 9th`,
+          options: shuffle([
+            { key: `3rd (${n3}) กับ 11th (${n11}) ห่างกัน Minor 9th`, label: `3rd (${n3}) กับ 11th (${n11}) ห่างกัน Minor 9th` },
+            { key: '1st กับ 5th ห่างกัน Tritone', label: '1st กับ 5th ห่างกัน Tritone' },
+            { key: 'Major ห้ามมีโน้ตตัวที่ 9', label: 'Major ห้ามมีโน้ตตัวที่ 9' },
+            { key: 'Major11 ไม่มีโน้ตตัวที่ 7', label: 'Major11 ไม่มีโน้ตตัวที่ 7' }
+          ]),
+          explain: `โน้ตตัวที่ 3 (${n3}) กับตัวที่ 11 (${n11}) ห่างกันเป็น Minor 9th (Avoid Note) จึงมักตัด 3rd ออกหรือใช้ ♯11 แทน`
+        });
+      } else if (qMode === 4) {
+        const notes = [scale[0], scale[2], scale[6], scale[8]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName}maj9 (no5)`,
+          badge: 'หมวด 4: Major Omissions',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${rName} Major9 (no5) ประกอบด้วยโน้ตใดบ้าง?`,
+          subMobile: `ตัด 5th (${n5}) ออก`,
+          desc: `โครงสร้างเต็ม ${rName}–${n3}–${n5}–${n7}–${n9} เมื่อตัดตัวที่ 5 (${n5}) ออก`,
+          notes,
+          answer: `${rName} – ${n3} – ${n7} – ${n9}`,
+          options: shuffle([
+            { key: `${rName} – ${n3} – ${n7} – ${n9}`, label: `${rName} – ${n3} – ${n7} – ${n9}` },
+            { key: `${rName} – ${n3} – ${n5} – ${n9}`, label: `${rName} – ${n3} – ${n5} – ${n9}` },
+            { key: `${rName} – ${n5} – ${n7} – ${n9}`, label: `${rName} – ${n5} – ${n7} – ${n9}` },
+            { key: `${rName} – ${n3} – ${n5} – ${n7}`, label: `${rName} – ${n3} – ${n5} – ${n7}` }
+          ]),
+          explain: `${rName} Major9 (no5) ตัดโน้ตตัวที่ 5 (${n5}) ออก จึงเหลือ 1–3–7–9 คือ ${rName} – ${n3} – ${n7} – ${n9}`
+        });
+      } else if (qMode === 5) {
+        const notes = [scale[0], scale[4], scale[8], scale[10]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName}maj11 (no3,7)`,
+          badge: 'หมวด 4: Major Omissions',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${rName} Major11 (no3, 7) เหลือโน้ตโครงสร้าง 1–5–9–11 ตัวใดบ้าง?`,
+          subMobile: `ตัด 3rd (${n3}) และ 7th (${n7})`,
+          desc: 'ตัดตัวที่ 3 และ 7 ออกเพื่อให้เสียงโปร่งคล้าย sus4(add9)',
+          notes,
+          answer: `${rName} – ${n5} – ${n9} – ${n11}`,
+          options: shuffle([
+            { key: `${rName} – ${n5} – ${n9} – ${n11}`, label: `${rName} – ${n5} – ${n9} – ${n11}` },
+            { key: `${rName} – ${n3} – ${n7} – ${n11}`, label: `${rName} – ${n3} – ${n7} – ${n11}` },
+            { key: `${rName} – ${n7} – ${n9} – ${n11}`, label: `${rName} – ${n7} – ${n9} – ${n11}` },
+            { key: `${rName} – ${n3} – ${n5} – ${n9}`, label: `${rName} – ${n3} – ${n5} – ${n9}` }
+          ]),
+          explain: `${rName} Major11 (no3, 7) ตัด ${n3} และ ${n7} ออก เหลือ 1–5–9–11 คือ ${rName} – ${n5} – ${n9} – ${n11}`
+        });
+      } else if (qMode === 6) {
+        const notes = [scale[0], scale[4], scale[8], scale[12]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName}maj13 (no3,7,11)`,
+          badge: 'หมวด 4: Major Omissions',
+          title: `ข้อที่ ${i + 1}: กลุ่มโน้ต ${rName} – ${n5} – ${n9} – ${n13} (1–5–9–13) ตรงกับชื่อคอร์ดใด?`,
+          subMobile: `โครงสร้าง 1–5–9–13 บนราก ${rName}`,
+          desc: 'วิเคราะห์โน้ตบนบรรทัด 5 เส้นว่าตัดตัวใดออกจาก Major13',
+          notes,
+          answer: 'Major13 (no3, 7, 11)',
+          options: shuffle([
+            { key: 'Major13 (no3, 7, 11)', label: 'Major13 (no3, 7, 11)' },
+            { key: 'Major9 (no5)', label: 'Major9 (no5)' },
+            { key: 'Major11 (no3, 7)', label: 'Major11 (no3, 7)' },
+            { key: 'Minor13 (no5, 7)', label: 'Minor13 (no5, 7)' }
+          ]),
+          explain: `${rName}–${n5}–${n9}–${n13} คือขั้นคู่ 1–5–9–13 ซึ่งตัด 3rd (${n3}), 7th (${n7}) และ 11th (${n11}) ออก`
+        });
+      } else if (qMode === 7) {
+        const notes = [minScale[0], minScale[2], minScale[4], minScale[6], minScale[8]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName} Minor9`,
+          badge: 'หมวด 3: Minor Tension',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${rName} Minor9 (1–♭3–5–♭7–9) ประกอบด้วยโน้ตใดบ้าง?`,
+          subMobile: `${rName} Minor9 ครบ 5 โน้ต`,
+          desc: `ตั้งต้นจาก ${rName} Minor7 แล้วเพิ่มตัวที่ 9 (${n9})`,
+          notes,
+          answer: `${rName} – ${nb3} – ${n5} – ${nb7} – ${n9}`,
+          options: shuffle([
+            { key: `${rName} – ${nb3} – ${n5} – ${nb7} – ${n9}`, label: `${rName} – ${nb3} – ${n5} – ${nb7} – ${n9}` },
+            { key: `${rName} – ${nb3} – ${n5} – ${n7} – ${n9}`, label: `${rName} – ${nb3} – ${n5} – ${n7} – ${n9}` },
+            { key: `${rName} – ${n3} – ${n5} – ${nb7} – ${n9}`, label: `${rName} – ${n3} – ${n5} – ${nb7} – ${n9}` },
+            { key: `${rName} – ${nb3} – ${n5} – ${n9}`, label: `${rName} – ${nb3} – ${n5} – ${n9}` }
+          ]),
+          explain: `${rName} Minor9 มีโครงสร้าง 1–♭3–5–♭7–9 ได้แก่ ${rName} – ${nb3} – ${n5} – ${nb7} – ${n9}`
+        });
+      } else if (qMode === 8) {
+        const notes = [minScale[0], minScale[2], minScale[6], minScale[10]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName}m11 (no5,9)`,
+          badge: 'หมวด 4: Minor Omissions',
+          title: `ข้อที่ ${i + 1}: ข้อใดคือโน้ตที่ถูกต้องของคอร์ด ${rName} Minor11 (no5, 9)?`,
+          subMobile: `ตัด 5th (${n5}) และ 9th (${n9})`,
+          desc: 'เหลือโครงสร้าง 1 – ♭3 – ♭7 – 11 ที่กระชับและชัดเจน',
+          notes,
+          answer: `${rName} – ${nb3} – ${nb7} – ${n11}`,
+          options: shuffle([
+            { key: `${rName} – ${nb3} – ${nb7} – ${n11}`, label: `${rName} – ${nb3} – ${nb7} – ${n11}` },
+            { key: `${rName} – ${n5} – ${nb7} – ${n9}`, label: `${rName} – ${n5} – ${nb7} – ${n9}` },
+            { key: `${rName} – ${nb3} – ${n5} – ${n11}`, label: `${rName} – ${nb3} – ${n5} – ${n11}` },
+            { key: `${rName} – ${nb3} – ${n9} – ${n11} – ${n13}`, label: `${rName} – ${nb3} – ${n9} – ${n11} – ${n13}` }
+          ]),
+          explain: `${rName} Minor11 (no5, 9) ตัด ${n5} และ ${n9} ออก เหลือ 1–♭3–♭7–11 คือ ${rName} – ${nb3} – ${nb7} – ${n11}`
+        });
+      } else {
+        const notes = [minScale[0], minScale[2], minScale[8], minScale[10], minScale[12]];
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${rName}m13 (no5,7)`,
+          badge: 'หมวด 4: Minor Omissions',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${rName} Minor13 (no5, 7) ตัดโน้ตตัวใดออก และให้สีสันคล้ายคอร์ดใด?`,
+          subMobile: `ตัด 5th (${n5}) และ ♭7th (${nb7})`,
+          desc: 'วิเคราะห์โครงสร้าง 1 – ♭3 – 9 – 11 – 13 บนบรรทัด 5 เส้น',
+          notes,
+          answer: `ตัด ${n5} และ ${nb7} ออก คล้าย Minor 6/9`,
+          options: shuffle([
+            { key: `ตัด ${n5} และ ${nb7} ออก คล้าย Minor 6/9`, label: `ตัด ${n5} และ ${nb7} ออก คล้าย Minor 6/9` },
+            { key: `ตัด ${nb3} และ ${n9} ออก คล้าย sus4`, label: `ตัด ${nb3} และ ${n9} ออก คล้าย sus4` },
+            { key: `ตัด ${rName} และ ${nb3} ออก`, label: `ตัด ${rName} และ ${nb3} ออก` },
+            { key: `ตัด ${n11} และ ${n13} ออก`, label: `ตัด ${n11} และ ${n13} ออก` }
+          ]),
+          explain: `${rName} Minor13 (no5, 7) ตัด 5th (${n5}) และ ♭7th (${nb7}) ออก เหลือ 1–♭3–9–11–13 ให้กลิ่นอายคล้าย Minor 6/9`
+        });
+      }
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
+  }
+
   function generateQuestionsForTopic(topic, count = 10) {
     switch (topic) {
       case 'modes':        return genModesQuiz(count);
@@ -1173,6 +1379,7 @@
       case 'melodicmodes': return genMelodicModesQuiz(count);
       case 'secdom':       return genSecDomQuiz(count);
       case 'modulation':   return genModulationQuiz(count);
+      case 'tension':      return genTensionQuiz(count);
       default:             return genModesQuiz(count);
     }
   }

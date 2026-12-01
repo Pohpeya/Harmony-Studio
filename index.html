@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261201d">
+  <link rel="stylesheet" href="css/style.css?v=20261202a">
 </head>
 <body class="is-home">
 
@@ -51,6 +51,7 @@
         <button class="nav-pill" data-view="melodicmodes" onclick="window.switchAppView('melodicmodes')">🎼 Mode in Melodic minor</button>
         <button class="nav-pill" data-view="secdom" onclick="window.switchAppView('secdom')">⚡ Secondary Dominant</button>
         <button class="nav-pill" data-view="modulation" onclick="window.switchAppView('modulation')">🔀 Modulation</button>
+        <button class="nav-pill" data-view="tension" onclick="window.switchAppView('tension')">✨ Tension Chords</button>
       </div>
     </nav>
   </header>
@@ -161,6 +162,13 @@
               <h3>4. Modulation</h3>
             </div>
             <span class="menu-card-cta" style="background: #0d9488;">เลือก →</span>
+          </button>
+
+          <button type="button" class="menu-card" onclick="window.switchAppView('tension')">
+            <div class="menu-card-main">
+              <h3>5. Tension Chords</h3>
+            </div>
+            <span class="menu-card-cta" style="background: #7c3aed;">เลือก →</span>
           </button>
         </div>
       </div>
@@ -1760,6 +1768,190 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- VIEW 14: TENSION CHORDS (SEMESTER 2 - บทที่ 5)                         -->
+  <!-- ===================================================================== -->
+  <section id="view-tension" class="view-section">
+    <div class="lab-container">
+      <!-- หมวดที่ 1: พื้นฐาน Tension (9, 11, 13) และกฎ "ไม่มี 7 = ADD" -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>✨ หมวดที่ 1: พื้นฐานโน้ต Tension (9, 11, 13) และกฎ "ไม่มี 7 = ADD"</span>
+        </div>
+
+        <p style="font-size:0.88rem; color:#334155; margin:0 0 12px; line-height:1.65;">
+          คอร์ดพื้นฐานประกอบด้วยโน้ต <strong>1 – 3 – 5 – 7</strong> เมื่อซ้อนคู่ 3 สูงขึ้นไปอีกในออกเตฟถัดไป จะได้โน้ตสีสัน (Tension Notes) 3 ตัวหลัก (ตัวอย่างบนรากเสียง <strong>C</strong>):
+        </p>
+
+        <div class="theory-table-wrap" style="margin-bottom: 14px;">
+          <table class="theory-table">
+            <thead>
+              <tr>
+                <th>โน้ต Tension</th>
+                <th>เทียบเท่าขั้นคู่</th>
+                <th>โน้ตในคีย์ C</th>
+                <th>สีสันและความรู้สึกของเสียง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>9th</strong></td><td>ขั้นคู่ 2 (2nd + 8ve)</td><td><strong>D</strong></td><td>นุ่มนวล กว้างขึ้น โปร่งสบาย</td></tr>
+              <tr><td><strong>11th</strong></td><td>ขั้นคู่ 4 (4th + 8ve)</td><td><strong>F</strong></td><td>โปร่ง ลอยตัว คล้ายคอร์ด sus4</td></tr>
+              <tr><td><strong>13th</strong></td><td>ขั้นคู่ 6 (6th + 8ve)</td><td><strong>A</strong></td><td>อบอุ่น หรูหรา เต็มอิ่ม</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- กฎเหล็ก: ไม่มี 7 = ADD -->
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:14px;">
+          <strong style="color:#92400e; font-size:0.95rem;">📌 กฎสำคัญ: "ไม่มี 7 = ADD" (Extended vs. Add Chords)</strong>
+          <p style="font-size:0.85rem; color:#334155; margin:6px 0 10px; line-height:1.6;">
+            การเรียกชื่อคอร์ดว่าเป็นคอร์ด <strong>9, 11, 13</strong> เต็มตัว หรือเป็นคอร์ด <strong>add9, add11, add13</strong> ขึ้นอยู่กับการมีอยู่ของ <strong>"โน้ตตัวที่ 7 (7th)"</strong> เป็นตัวตัดสิน:
+          </p>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:10px;">
+            <div style="background:#ffffff; border:1px solid #e0e7ff; border-radius:10px; padding:12px;">
+              <strong style="color:#4338ca; font-size:0.86rem;">กรณีมีโน้ตตัวที่ 7 (7th)</strong>
+              <div style="font-weight:800; color:#0f172a; margin:4px 0;">Cmaj9 = C – E – G – <span style="color:#4f46e5; text-decoration:underline;">B</span> – D</div>
+              <p style="font-size:0.8rem; color:#475569; margin:0 0 8px;">มีตัวที่ 7 (B) อยู่ในโครงสร้าง จึงเรียกชื่อเต็มว่า <strong>Major 9</strong></p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj9')">🔊 ฟังเสียง Cmaj9 (มี 7th)</button>
+            </div>
+            <div style="background:#ffffff; border:1px solid #fde68a; border-radius:10px; padding:12px;">
+              <strong style="color:#b45309; font-size:0.86rem;">กรณีไม่มีโน้ตตัวที่ 7 (ไม่มี 7 = ADD)</strong>
+              <div style="font-weight:800; color:#0f172a; margin:4px 0;">Cadd9 = C – E – G – <span style="color:#e11d48; text-decoration:line-through;">B</span> – D</div>
+              <p style="font-size:0.8rem; color:#475569; margin:0 0 8px;">มีแค่ Triad (1–3–5) แล้วเติม 9 (D) โดย<strong>ไม่มี 7th</strong> จึงเรียก <strong>add9</strong></p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('add9')">🔊 ฟังเสียง Cadd9 (ไม่มี 7th)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 2: ตระกูลคอร์ด Major Tension -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <span>🎹 หมวดที่ 2: ตระกูลคอร์ด Major Tension (Major7 → Major9 → Major11 → Major13)</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.tensionPage.playMajorProgression()">▶ เล่นไล่ทั้ง 4 คอร์ด</button>
+        </div>
+
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 10px; line-height:1.6;">
+          เริ่มต้นจากคอร์ด <strong>Major7</strong> (1–3–5–7) แล้วซ้อนโน้ตตัวที่ <strong>9 (D)</strong>, <strong>11 (F)</strong> และ <strong>13 (A)</strong> ขึ้นไปทีละชั้น (คลิกที่คอร์ดบนบรรทัด 5 เส้นเพื่อฟังเสียงได้ทันที):
+        </p>
+
+        <div id="ten-staff-major-full" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj7')">🔊 Major7 (C–E–G–B)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj9')">🔊 Major9 (C–E–G–B–D)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj11')">🔊 Major11 (C–E–G–B–D–F)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj13')">🔊 Major13 (C–E–G–B–D–F–A)</button>
+        </div>
+
+        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:12px; font-size:0.84rem; color:#334155; line-height:1.6;">
+          <strong style="color:#9f1239;">💡 ข้อสังเกตทางทฤษฎี (Avoid Note ใน Major11):</strong> เมื่อกด <strong>Major11</strong> ครบทุกตัว โน้ตตัวที่ 3 (<strong>E</strong>) กับตัวที่ 11 (<strong>F</strong>) จะห่างกันเป็นระยะ <strong>Minor 9th</strong> ซึ่งเกิดเสียงกระด้าง (Avoid Note) จึงนิยมแก้ด้วยการ<strong>ตัดตัวที่ 3 ออก</strong> เช่น <code>Major11 (no3, 7)</code> หรือปรับเป็น <code>♯11 (F♯)</code> แทน
+        </div>
+      </div>
+
+      <!-- หมวดที่ 3: ตระกูลคอร์ด Minor Tension -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <span>🌙 หมวดที่ 3: ตระกูลคอร์ด Minor Tension (Minor7 → Minor9 → Minor11 → Minor13)</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.tensionPage.playMinorProgression()">▶ เล่นไล่ทั้ง 4 คอร์ด</button>
+        </div>
+
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 10px; line-height:1.6;">
+          ในตระกูล Minor (ตั้งต้นจาก <strong>Minor7</strong>: <code>C – E♭ – G – B♭</code>) ตัวที่ 3 คือ <strong>E♭</strong> ห่างจากตัวที่ 11 (<strong>F</strong>) เป็นระยะ <strong>Major 9th</strong> ทำให้คอร์ด <strong>Minor11</strong> ฟังนุ่มนวลและใช้งานได้บ่อยกว่า Major11 มาก
+        </p>
+
+        <div id="ten-staff-minor-full" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min7')">🔊 Minor7 (C–E♭–G–B♭)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min9')">🔊 Minor9 (C–E♭–G–B♭–D)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min11')">🔊 Minor11 (C–E♭–G–B♭–D–F)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min13')">🔊 Minor13 (C–E♭–G–B♭–D–F–A)</button>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 4: เทคนิคการตัดโน้ต (Omissions / "no" Chords) -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>✂️ หมวดที่ 4: เทคนิคการตัดโน้ต (Omissions / สัญลักษณ์ "no")</span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 12px; line-height:1.6;">
+          การกดโน้ตพร้อมกัน 6–7 ตัวอาจทำให้เสียงทึบหรือขุ่นมัว นักเรียบเรียงจึงนิยมตัดโน้ตบางตัวออก (เช่น <strong>no5</strong> ตัดตัวที่ 5 หรือ <strong>no3</strong> ตัดตัวที่ 3) เพื่อเปิดช่องว่างให้เสียงกังวานขึ้น:
+        </p>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:14px;">
+          <strong style="color:#0f172a; font-size:0.9rem; display:block; margin-bottom:8px;">4.1 รูปแบบการตัดโน้ตในตระกูล Major</strong>
+          <div id="ten-staff-major-omit" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj9_no5')">🔊 Major9 (no5): C–E–B–D</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj11_no37')">🔊 Major11 (no3, 7): C–G–D–F</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj13_no3711')">🔊 Major13 (no3, 7, 11): C–G–D–A</button>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+          <strong style="color:#0f172a; font-size:0.9rem; display:block; margin-bottom:8px;">4.2 รูปแบบการตัดโน้ตในตระกูล Minor</strong>
+          <div id="ten-staff-minor-omit" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min9_no3')">🔊 Minor9 (no3): C–G–B♭–D</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min11_no59')">🔊 Minor11 (no5, 9): C–E♭–B♭–F</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min13_no57')">🔊 Minor13 (no5, 7): C–E♭–D–F–A</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 5: ตารางสรุปสูตรโครงสร้างคอร์ดทั้งหมด -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>📋 ตารางสรุปสูตรโครงสร้างคอร์ด Tension ทั้งหมด</span>
+        </div>
+
+        <div class="theory-table-wrap">
+          <table class="theory-table">
+            <thead>
+              <tr>
+                <th>ชื่อคอร์ด</th>
+                <th>โครงสร้างขั้นคู่</th>
+                <th>โน้ตในคีย์ C</th>
+                <th>โน้ตที่ตัดออก</th>
+                <th>ฟังเสียง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Major7</strong></td><td><code>1 - 3 - 5 - 7</code></td><td>C – E – G – B</td><td>-</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj7')">🔊</button></td></tr>
+              <tr><td><strong>Major9</strong></td><td><code>1 - 3 - 5 - 7 - 9</code></td><td>C – E – G – B – D</td><td>-</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj9')">🔊</button></td></tr>
+              <tr><td><strong>Major9 (no5)</strong></td><td><code>1 - 3 - 7 - 9</code></td><td>C – E – B – D</td><td>5th (G)</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj9_no5')">🔊</button></td></tr>
+              <tr><td><strong>Major11 (no3, 7)</strong></td><td><code>1 - 5 - 9 - 11</code></td><td>C – G – D – F</td><td>3rd (E), 7th (B)</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj11_no37')">🔊</button></td></tr>
+              <tr><td><strong>Major13 (no3, 7, 11)</strong></td><td><code>1 - 5 - 9 - 13</code></td><td>C – G – D – A</td><td>3 (E), 7 (B), 11 (F)</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('maj13_no3711')">🔊</button></td></tr>
+              <tr><td><strong>Minor9 (no3)</strong></td><td><code>1 - 5 - ♭7 - 9</code></td><td>C – G – B♭ – D</td><td>♭3rd (E♭)</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min9_no3')">🔊</button></td></tr>
+              <tr><td><strong>Minor11 (no5, 9)</strong></td><td><code>1 - ♭3 - ♭7 - 11</code></td><td>C – E♭ – B♭ – F</td><td>5th (G), 9th (D)</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min11_no59')">🔊</button></td></tr>
+              <tr><td><strong>Minor13 (no5, 7)</strong></td><td><code>1 - ♭3 - 9 - 11 - 13</code></td><td>C – E♭ – D – F – A</td><td>5th (G), ♭7th (B♭)</td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.tensionPage.playChord('min13_no57')">🔊</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัด Tension Chords (10 ข้อ • สุ่ม 12 คีย์ • VexFlow)</span>
+            </div>
+            <div class="question-banner-subtitle">ทดสอบการสะกดโน้ตคอร์ด 9, 11, 13 กฎ "ไม่มี 7 = ADD" และรูปแบบการตัดโน้ต (no) พร้อมฟังเสียงคอร์ด</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=tension" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Tension Chords</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- VIEW 8: ROOT POSITION PART WRITING                                    -->
   <!-- ===================================================================== -->
   <section id="view-partwriting" class="view-section">
@@ -1847,18 +2039,19 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/vexflow.js?v=20261201d"></script>
-  <script src="js/theory.js?v=20261201d"></script>
-  <script src="js/rules.js?v=20261201d"></script>
-  <script src="js/renderer.js?v=20261201d"></script>
-  <script src="js/audio.js?v=20261201d"></script>
-  <script src="js/presets.js?v=20261201d"></script>
-  <script src="js/chords-lab.js?v=20261201d"></script>
-  <script src="js/cadence-lab.js?v=20261201d"></script>
-  <script src="js/theory-pages.js?v=20261201d"></script>
-  <script src="js/theory-pages-advanced.js?v=20261201d"></script>
-  <script src="js/basic4part-page.js?v=20261201d"></script>
-  <script src="js/dom7-page.js?v=20261201d"></script>
-  <script src="js/app.js?v=20261201d"></script>
+  <script src="js/vexflow.js?v=20261202a"></script>
+  <script src="js/theory.js?v=20261202a"></script>
+  <script src="js/rules.js?v=20261202a"></script>
+  <script src="js/renderer.js?v=20261202a"></script>
+  <script src="js/audio.js?v=20261202a"></script>
+  <script src="js/presets.js?v=20261202a"></script>
+  <script src="js/chords-lab.js?v=20261202a"></script>
+  <script src="js/cadence-lab.js?v=20261202a"></script>
+  <script src="js/theory-pages.js?v=20261202a"></script>
+  <script src="js/theory-pages-advanced.js?v=20261202a"></script>
+  <script src="js/basic4part-page.js?v=20261202a"></script>
+  <script src="js/dom7-page.js?v=20261202a"></script>
+  <script src="js/tension-page.js?v=20261202a"></script>
+  <script src="js/app.js?v=20261202a"></script>
 </body>
 </html>

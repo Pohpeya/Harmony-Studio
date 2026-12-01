@@ -701,7 +701,8 @@ window.TOPIC_PAGES = [
   { id: 'minorscale', label: '🌙 Minor Scale' },
   { id: 'melodicmodes', label: '🎼 Mode in Melodic minor' },
   { id: 'secdom', label: '⚡ Secondary Dominant' },
-  { id: 'modulation', label: '🔀 Modulation' }
+  { id: 'modulation', label: '🔀 Modulation' },
+  { id: 'tension', label: '✨ Tension Chords' }
 ];
 
 window.renderTopicBottomNav = function(viewName) {
@@ -863,6 +864,11 @@ window.addEventListener('DOMContentLoaded', () => {
   if (typeof Dom7Page !== 'undefined') {
     window.dom7Page = window.Dom7Page;
     window.dom7Page.init();
+  }
+
+  if (typeof TensionPage !== 'undefined') {
+    window.tensionPage = window.TensionPage;
+    window.tensionPage.init();
   }
 
   const hashView = (window.location.hash || '').replace(/^#/, '').trim();
