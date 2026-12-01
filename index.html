@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261201a">
+  <link rel="stylesheet" href="css/style.css?v=20261201b">
 </head>
 <body class="is-home">
 
@@ -212,115 +212,22 @@
         </div>
       </div>
 
-      <!-- ส่วนที่ 2: แบบฝึกหัด Interactive -->
-      <div class="control-bar">
-        <div class="control-item">
-          <label for="cl-category-filter">ประเภทคอร์ด:</label>
-          <select id="cl-category-filter" onchange="window.chordLabChords.generateQuestion()">
-            <option value="all">Triad + 7th Chord</option>
-            <option value="triad">เฉพาะ Triad (3 โน้ต)</option>
-            <option value="seventh">เฉพาะ 7th Chord (4 โน้ต)</option>
-          </select>
-        </div>
-        <div class="control-item">
-          <label for="cl-root-filter">คีย์ (12 คีย์):</label>
-          <select id="cl-root-filter" onchange="window.chordLabChords.generateQuestion()"></select>
-        </div>
-        <div class="control-item">
-          <label for="cl-quality-filter">ชนิดคอร์ด:</label>
-          <select id="cl-quality-filter" onchange="window.chordLabChords.generateQuestion()">
-            <option value="all">ทั้ง 4 ชนิด</option>
-            <option value="maj">Major</option>
-            <option value="min">Minor</option>
-            <option value="dim">Diminished</option>
-            <option value="aug">Augmented</option>
-          </select>
-        </div>
-        <div class="control-item">
-          <label for="cl-clef-filter">กุญแจ (Clef):</label>
-          <select id="cl-clef-filter" onchange="window.chordLabChords.generateQuestion()">
-            <option value="random">🎲 สุ่มกุญแจ (Treble / Bass)</option>
-            <option value="treble">𝄞 Treble Clef (ซอล)</option>
-            <option value="bass">𝄢 Bass Clef (ฟา)</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" onclick="window.chordLabChords.generateQuestion()">🎲 สุ่มโจทย์ใหม่</button>
-      </div>
-
-      <div class="lab-exercise-grid">
-        <div class="studio-workstation-card">
-          <div class="studio-question-bar">
-            <div>
-              <div id="cl-question-title" class="question-banner-title">โจทย์...</div>
-              <div id="cl-question-subtitle" class="question-banner-subtitle"></div>
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัด Chordtone โน้ตในคอร์ด (VexFlow)</span>
             </div>
-            <span id="cl-stats-badge" style="background:#eff6ff; color:#1d4ed8; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #bfdbfe;">คะแนนสะสม: 0 / 0 ข้อ</span>
+            <div class="question-banner-subtitle">ฝึกเขียนโน้ต Triad และ 7th Chord บนบรรทัด 5 เส้น VexFlow พร้อมฟังเสียงและดูเฉลยบนบรรทัด</div>
           </div>
-
-          <div class="studio-toolbar-top">
-            <div id="cl-note-tabs" class="voice-tabs-compact"></div>
-            <div class="studio-chord-controls">
-              <span id="cl-editing-badge" class="active-voice-badge">กำลังแก้ไข</span>
-              <button class="btn btn-outline btn-sm" onclick="window.chordLabChords.playUserChord()">🔊 ฟังคอร์ดที่วาง</button>
-              <button class="btn btn-outline btn-sm" onclick="window.chordLabChords.togglePiano()">🎹 เปียโน</button>
-            </div>
-          </div>
-
-          <div id="cl-editor-panel" class="studio-pitch-bar">
-            <div class="pitch-group">
-              <span class="group-label">ตัวโน้ต:</span>
-              <div class="pill-group">
-                <button class="pill-btn pitch-step-btn" data-step="C" onclick="window.chordLabChords.setStep('C')">C</button>
-                <button class="pill-btn pitch-step-btn" data-step="D" onclick="window.chordLabChords.setStep('D')">D</button>
-                <button class="pill-btn pitch-step-btn" data-step="E" onclick="window.chordLabChords.setStep('E')">E</button>
-                <button class="pill-btn pitch-step-btn" data-step="F" onclick="window.chordLabChords.setStep('F')">F</button>
-                <button class="pill-btn pitch-step-btn" data-step="G" onclick="window.chordLabChords.setStep('G')">G</button>
-                <button class="pill-btn pitch-step-btn" data-step="A" onclick="window.chordLabChords.setStep('A')">A</button>
-                <button class="pill-btn pitch-step-btn" data-step="B" onclick="window.chordLabChords.setStep('B')">B</button>
-              </div>
-            </div>
-            <div class="pitch-group">
-              <span class="group-label">เครื่องหมาย:</span>
-              <div class="pill-group">
-                <button class="pill-btn pitch-alter-btn" data-alter="-2" onclick="window.chordLabChords.setAlter(-2)">𝄫</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="-1" onclick="window.chordLabChords.setAlter(-1)">♭</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="0" onclick="window.chordLabChords.setAlter(0)">♮</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="1" onclick="window.chordLabChords.setAlter(1)">♯</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="2" onclick="window.chordLabChords.setAlter(2)">𝄪</button>
-              </div>
-            </div>
-            <div class="pitch-group">
-              <span class="group-label">Octave:</span>
-              <div class="pill-group">
-                <button class="pill-btn pitch-oct-btn" data-octave="2" onclick="window.chordLabChords.setOctave(2)">2</button>
-                <button class="pill-btn pitch-oct-btn" data-octave="3" onclick="window.chordLabChords.setOctave(3)">3</button>
-                <button class="pill-btn pitch-oct-btn" data-octave="4" onclick="window.chordLabChords.setOctave(4)">4</button>
-                <button class="pill-btn pitch-oct-btn" data-octave="5" onclick="window.chordLabChords.setOctave(5)">5</button>
-              </div>
-            </div>
-            <div class="pitch-group transpose-group">
-              <button class="btn btn-outline btn-xs" onclick="window.chordLabChords.shiftSemitone(1)">▲ +1</button>
-              <button class="btn btn-outline btn-xs" onclick="window.chordLabChords.shiftSemitone(-1)">▼ -1</button>
-            </div>
-          </div>
-
-          <div class="staff-embed-wrap" id="cl-staff-container"></div>
-
-          <div id="cl-piano-wrapper" class="studio-piano-bar">
-            <div class="piano-bar-title">🎹 คลิกเลือกระดับเสียงบนคีย์เปียโนโดยตรง (Range C2 ถึง G5):</div>
-            <div class="piano-keyboard-wrap" id="cl-piano-container"></div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=chords" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Chordtone</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <aside class="card">
-          <div class="card-title"><span>📝 ตรวจคำตอบ &amp; เฉลย</span></div>
-          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-            <button class="btn btn-primary" onclick="window.chordLabChords.checkAnswer()">🔍 ตรวจคำตอบ</button>
-            <button class="btn btn-success" onclick="window.chordLabChords.playTargetChord()">🔊 ฟังเสียงโจทย์ที่ถูกต้อง</button>
-            <button class="btn btn-outline" onclick="window.chordLabChords.showSolution()">💡 แสดงเฉลยบนบรรทัด 5 เส้น</button>
-          </div>
-          <div id="cl-feedback"></div>
-        </aside>
       </div>
     </div>
   </section>
@@ -397,125 +304,22 @@
         </div>
       </div>
 
-      <!-- ส่วนที่ 2: แบบฝึกหัดการพลิกกลับ -->
-      <div class="control-bar">
-        <div class="control-item">
-          <label for="inv-category-filter">ประเภทคอร์ด:</label>
-          <select id="inv-category-filter" onchange="window.chordLabInversions.generateQuestion()">
-            <option value="all">Triad + 7th Chord</option>
-            <option value="triad">เฉพาะ Triad (3 โน้ต)</option>
-            <option value="seventh">เฉพาะ 7th Chord (4 โน้ต)</option>
-          </select>
-        </div>
-        <div class="control-item">
-          <label for="inv-root-filter">คีย์ (12 คีย์):</label>
-          <select id="inv-root-filter" onchange="window.chordLabInversions.generateQuestion()"></select>
-        </div>
-        <div class="control-item">
-          <label for="inv-quality-filter">ชนิดคอร์ด:</label>
-          <select id="inv-quality-filter" onchange="window.chordLabInversions.generateQuestion()">
-            <option value="all">ทั้ง 4 ชนิด</option>
-            <option value="maj">Major</option>
-            <option value="min">Minor</option>
-            <option value="dim">Diminished</option>
-            <option value="aug">Augmented</option>
-          </select>
-        </div>
-        <div class="control-item">
-          <label for="inv-inv-filter">ตำแหน่งพลิกกลับ:</label>
-          <select id="inv-inv-filter" onchange="window.chordLabInversions.generateQuestion()">
-            <option value="random">🎲 สุ่มทุกตำแหน่ง</option>
-            <option value="0">Root Position</option>
-            <option value="1">1st Inversion (6 / 6/5)</option>
-            <option value="2">2nd Inversion (6/4 / 4/3)</option>
-            <option value="3">3rd Inversion (4/2 - เฉพาะ 7th)</option>
-          </select>
-        </div>
-        <div class="control-item">
-          <label for="inv-clef-filter">กุญแจ (Clef):</label>
-          <select id="inv-clef-filter" onchange="window.chordLabInversions.generateQuestion()">
-            <option value="random">🎲 สุ่มกุญแจ (Treble / Bass)</option>
-            <option value="treble">𝄞 Treble Clef (ซอล)</option>
-            <option value="bass">𝄢 Bass Clef (ฟา)</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" onclick="window.chordLabInversions.generateQuestion()">🎲 สุ่มโจทย์ใหม่</button>
-      </div>
-
-      <div class="lab-exercise-grid">
-        <div class="studio-workstation-card">
-          <div class="studio-question-bar">
-            <div>
-              <div id="inv-question-title" class="question-banner-title">โจทย์...</div>
-              <div id="inv-question-subtitle" class="question-banner-subtitle"></div>
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัด Inversion การพลิกกลับของคอร์ด (VexFlow)</span>
             </div>
-            <span id="inv-stats-badge" style="background:#f3e8ff; color:#6d28d9; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #ddd6fe;">คะแนนสะสม: 0 / 0 ข้อ</span>
+            <div class="question-banner-subtitle">ฝึกเขียนคอร์ดพลิกกลับ 6, 6/4, 6/5, 4/3, 4/2 บนบรรทัด 5 เส้น VexFlow ในหน้าเดียวไม่เลื่อน</div>
           </div>
-
-          <div class="studio-toolbar-top">
-            <div id="inv-note-tabs" class="voice-tabs-compact"></div>
-            <div class="studio-chord-controls">
-              <span id="inv-editing-badge" class="active-voice-badge">กำลังแก้ไข</span>
-              <button class="btn btn-outline btn-sm" onclick="window.chordLabInversions.playUserChord()">🔊 ฟังคอร์ดที่วาง</button>
-              <button class="btn btn-outline btn-sm" onclick="window.chordLabInversions.togglePiano()">🎹 เปียโน</button>
-            </div>
-          </div>
-
-          <div id="inv-editor-panel" class="studio-pitch-bar">
-            <div class="pitch-group">
-              <span class="group-label">ตัวโน้ต:</span>
-              <div class="pill-group">
-                <button class="pill-btn pitch-step-btn" data-step="C" onclick="window.chordLabInversions.setStep('C')">C</button>
-                <button class="pill-btn pitch-step-btn" data-step="D" onclick="window.chordLabInversions.setStep('D')">D</button>
-                <button class="pill-btn pitch-step-btn" data-step="E" onclick="window.chordLabInversions.setStep('E')">E</button>
-                <button class="pill-btn pitch-step-btn" data-step="F" onclick="window.chordLabInversions.setStep('F')">F</button>
-                <button class="pill-btn pitch-step-btn" data-step="G" onclick="window.chordLabInversions.setStep('G')">G</button>
-                <button class="pill-btn pitch-step-btn" data-step="A" onclick="window.chordLabInversions.setStep('A')">A</button>
-                <button class="pill-btn pitch-step-btn" data-step="B" onclick="window.chordLabInversions.setStep('B')">B</button>
-              </div>
-            </div>
-            <div class="pitch-group">
-              <span class="group-label">เครื่องหมาย:</span>
-              <div class="pill-group">
-                <button class="pill-btn pitch-alter-btn" data-alter="-2" onclick="window.chordLabInversions.setAlter(-2)">𝄫</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="-1" onclick="window.chordLabInversions.setAlter(-1)">♭</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="0" onclick="window.chordLabInversions.setAlter(0)">♮</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="1" onclick="window.chordLabInversions.setAlter(1)">♯</button>
-                <button class="pill-btn pitch-alter-btn" data-alter="2" onclick="window.chordLabInversions.setAlter(2)">𝄪</button>
-              </div>
-            </div>
-            <div class="pitch-group">
-              <span class="group-label">Octave:</span>
-              <div class="pill-group">
-                <button class="pill-btn pitch-oct-btn" data-octave="2" onclick="window.chordLabInversions.setOctave(2)">2</button>
-                <button class="pill-btn pitch-oct-btn" data-octave="3" onclick="window.chordLabInversions.setOctave(3)">3</button>
-                <button class="pill-btn pitch-oct-btn" data-octave="4" onclick="window.chordLabInversions.setOctave(4)">4</button>
-                <button class="pill-btn pitch-oct-btn" data-octave="5" onclick="window.chordLabInversions.setOctave(5)">5</button>
-              </div>
-            </div>
-            <div class="pitch-group transpose-group">
-              <button class="btn btn-outline btn-xs" onclick="window.chordLabInversions.shiftSemitone(1)">▲ +1</button>
-              <button class="btn btn-outline btn-xs" onclick="window.chordLabInversions.shiftSemitone(-1)">▼ -1</button>
-            </div>
-          </div>
-
-          <div class="staff-embed-wrap" id="inv-staff-container"></div>
-
-          <div id="inv-piano-wrapper" class="studio-piano-bar">
-            <div class="piano-bar-title">🎹 คลิกเลือกระดับเสียงบนคีย์เปียโนโดยตรง (Range C2 ถึง G5):</div>
-            <div class="piano-keyboard-wrap" id="inv-piano-container"></div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=inversions" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Inversion</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <aside class="card">
-          <div class="card-title"><span>📝 ตรวจคำตอบ &amp; เฉลย</span></div>
-          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-            <button class="btn btn-primary" onclick="window.chordLabInversions.checkAnswer()">🔍 ตรวจคำตอบ</button>
-            <button class="btn btn-success" onclick="window.chordLabInversions.playTargetChord()">🔊 ฟังเสียงโจทย์ที่ถูกต้อง</button>
-            <button class="btn btn-outline" onclick="window.chordLabInversions.showSolution()">💡 แสดงเฉลยบนบรรทัด 5 เส้น</button>
-          </div>
-          <div id="inv-feedback"></div>
-        </aside>
       </div>
     </div>
   </section>
@@ -679,27 +483,22 @@
         </div>
       </div>
 
-      <!-- ส่วนที่ 5: แบบฝึกหัด Major Mode & Tetrachord -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: วิเคราะห์ Major Mode, Tetrachord และสูตรโครงสร้าง</span>
+              <span>🎯 แบบฝึกหัด Major Mode (VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle">กดฟังเสียงบันไดเสียงตัวอย่างแล้ววิเคราะห์ว่าเป็น Mode หรือโครงสร้างใด (สุ่มคำถามไม่ซ้ำ)</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์และฟังเสียง Ionian – Locrian บนบรรทัด 5 เส้น VexFlow ในหน้าเดียวไม่เลื่อน</div>
           </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="mode-key-filter" onchange="window.theoryPages.nextModeQuiz()" style="padding:5px 10px; border-radius:8px; border:1px solid #bae6fd; background:#ffffff; font-size:0.84rem; font-weight:600; color:#0369a1; cursor:pointer;"></select>
-            <span id="mode-stats-badge" style="background:#e0f2fe; color:#0369a1; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #bae6fd;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.theoryPages.playCurrentModeQuiz()">🔊 ฟังเสียง Mode</button>
-            <button class="btn btn-primary btn-sm" onclick="window.theoryPages.nextModeQuiz()">🎲 ข้อถัดไป</button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=modes" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Major Mode</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="mode-quiz-staff" class="staff-embed-wrap" style="padding: 10px; margin-top: 12px;"></div>
-        <div id="mode-quiz-prompt" style="font-size:1rem; font-weight:700; color:#0f172a; margin:14px 0;"></div>
-        <div id="mode-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="mode-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -981,27 +780,22 @@
         </div>
       </div>
 
-      <!-- ส่วนที่ 3: แบบฝึกหัด Diatonic Sub & Chord Spelling -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%); border-color: #99f6e4;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: วิเคราะห์ Diatonic Substitution &amp; Chord Spelling</span>
+              <span>🎯 แบบฝึกหัด Diatonic Substitution &amp; Chord Spelling (VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle">กดฟังเสียงคู่คอร์ดเปรียบเทียบแล้วตอบคำถามเรื่องการแทนคอร์ดและความสัมพันธ์ Minor7/Major6, Halfdim7/Minor6</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์การแทนคอร์ดและการสะกดโน้ตคอร์ดบนบรรทัด 5 เส้น VexFlow</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="ds-key-filter" onchange="window.theoryPages.nextDiatonicSubQuiz()" style="padding:5px 10px; border-radius:8px; border:1px solid #99f6e4; background:#ffffff; font-size:0.84rem; font-weight:600; color:#0f766e; cursor:pointer;"></select>
-            <span id="ds-stats-badge" style="background:#ccfbf1; color:#0f766e; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #99f6e4;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.theoryPages.playCurrentDsQuiz()">🔊 ฟังเสียงเปรียบเทียบ</button>
-            <button class="btn btn-primary btn-sm" onclick="window.theoryPages.nextDiatonicSubQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=diatonicsub" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Diatonic Sub</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="ds-quiz-staff" class="staff-embed-wrap" style="padding: 10px; margin-top: 12px;"></div>
-        <div id="ds-quiz-prompt" style="font-size:1rem; font-weight:700; color:#0f172a; margin:14px 0;"></div>
-        <div id="ds-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="ds-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1161,39 +955,22 @@
         </div>
       </div>
 
-      <!-- ส่วนที่ 3: แบบฝึกหัดวิเคราะห์ Cadence -->
-      <div class="lab-exercise-grid">
-        <div class="studio-workstation-card">
-          <div class="studio-question-bar">
-            <div>
-              <div class="question-banner-title">
-                <span>🎯 แบบฝึกหัด: วิเคราะห์ชนิดของ Cadence</span>
-                <span id="cad-quiz-key" class="question-clef-chip">คีย์: C Major</span>
-              </div>
-              <div class="question-banner-subtitle">สังเกตการดำเนินคอร์ด Bass และ Soprano บนบรรทัด 5 เส้น พร้อมกดฟังเสียงแล้วเลือกชนิดของ Cadence ด้านขวา</div>
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัด Cadence (Grand Staff VexFlow)</span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <select id="cad-key-filter" onchange="window.cadenceLab.nextQuiz()" style="padding:5px 10px; border-radius:8px; border:1px solid #fde68a; background:#ffffff; font-size:0.84rem; font-weight:600; color:#b45309; cursor:pointer;"></select>
-              <span id="cad-stats-badge" style="background:#fef3c7; color:#b45309; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #fde68a;">คะแนนสะสม: 0 / 0 ข้อ</span>
-              <button class="btn btn-success btn-sm" onclick="window.cadenceLab.playQuiz()">🔊 ฟังเสียง</button>
-              <button class="btn btn-primary btn-sm" onclick="window.cadenceLab.nextQuiz()">🎲 ข้อถัดไป</button>
-            </div>
+            <div class="question-banner-subtitle">ฝึกฟังและวิเคราะห์ PAC, IAC, Plagal, Half และ Deceptive Cadence บน Grand Staff</div>
           </div>
-
-          <div id="cad-quiz-staff" class="staff-embed-wrap" style="padding: 12px;"></div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=cadence" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Cadence</span>
+              <span>→</span>
+            </a>
+          </div>
         </div>
-
-        <aside class="card">
-          <div class="card-title"><span>📝 เลือกคำตอบ (Cadence Type)</span></div>
-          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-            <button class="btn btn-outline cad-choice-btn" data-choice="PAC" onclick="window.cadenceLab.submitQuizAnswer('PAC')">1. Perfect Authentic Cadence (PAC)</button>
-            <button class="btn btn-outline cad-choice-btn" data-choice="IAC" onclick="window.cadenceLab.submitQuizAnswer('IAC')">2. Imperfect Authentic Cadence (IAC)</button>
-            <button class="btn btn-outline cad-choice-btn" data-choice="PLAGAL" onclick="window.cadenceLab.submitQuizAnswer('PLAGAL')">3. Plagal Cadence ("Amen")</button>
-            <button class="btn btn-outline cad-choice-btn" data-choice="HALF" onclick="window.cadenceLab.submitQuizAnswer('HALF')">4. Half / Imperfect Cadence (จบที่ V)</button>
-            <button class="btn btn-outline cad-choice-btn" data-choice="DECEPTIVE" onclick="window.cadenceLab.submitQuizAnswer('DECEPTIVE')">5. Deceptive / Interrupted Cadence</button>
-          </div>
-          <div id="cad-quiz-feedback"></div>
-        </aside>
       </div>
     </div>
   </section>
@@ -1257,27 +1034,22 @@
         </div>
       </div>
 
-      <!-- แบบฝึกหัด Minor Scale -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="studio-question-bar" style="border-radius:10px; margin-bottom:14px;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: Minor Scale &amp; Diatonic Minor (12 คีย์)</span>
-              <span id="ms-quiz-key-badge" class="question-clef-chip">คีย์: A Minor</span>
+              <span>🎯 แบบฝึกหัด Minor Scale (VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle" id="ms-quiz-prompt">ฟังสเกลหรือคอร์ดบนบรรทัด 5 เส้นแล้วเลือกคำตอบที่ถูกต้อง</div>
+            <div class="question-banner-subtitle">ฝึกแยก Natural, Harmonic และ Melodic Minor บนบรรทัด 5 เส้น VexFlow</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="ms-key-filter" class="quiz-filter-select" onchange="window.advancedTheoryPages.nextMinorScaleQuiz()"></select>
-            <span id="ms-stats-badge" style="background:#e0e7ff; color:#3730a3; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #c7d2fe;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.advancedTheoryPages.playCurrentMsQuiz()">🔊 ฟังเสียง</button>
-            <button class="btn btn-primary btn-sm" onclick="window.advancedTheoryPages.nextMinorScaleQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=minorscale" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Minor Scale</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="ms-quiz-staff" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto;"></div>
-        <div id="ms-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="ms-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1302,27 +1074,22 @@
         <div id="mm-modes-list"></div>
       </div>
 
-      <!-- แบบฝึกหัด Mode in Melodic Minor -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="studio-question-bar" style="border-radius:10px; margin-bottom:14px;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: Mode in Melodic Minor (12 คีย์)</span>
-              <span id="mm-quiz-key-badge" class="question-clef-chip">คีย์: A Minor</span>
+              <span>🎯 แบบฝึกหัด Mode in Melodic Minor (VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle" id="mm-quiz-prompt">วิเคราะห์ Mode, Arpeggio และ Tetrachord จากโน้ตตัวอย่าง</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์และฟังเสียง 7 โหมดใน Melodic Minor บนบรรทัด 5 เส้น VexFlow</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="mm-key-filter" class="quiz-filter-select" onchange="window.advancedTheoryPages.nextMelodicModesQuiz()"></select>
-            <span id="mm-stats-badge" style="background:#f3e8ff; color:#6b21a8; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #d8b4fe;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.advancedTheoryPages.playCurrentMmQuiz()">🔊 ฟังสเกล</button>
-            <button class="btn btn-primary btn-sm" onclick="window.advancedTheoryPages.nextMelodicModesQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=melodicmodes" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Melodic Minor Modes</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="mm-quiz-staff" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto;"></div>
-        <div id="mm-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="mm-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1569,27 +1336,22 @@
         </div>
       </div>
 
-      <!-- แบบฝึกหัด Basic Four-Part Writing -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="studio-question-bar" style="border-radius:10px; margin-bottom:14px;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: Basic four part writing (12 คีย์)</span>
-              <span id="b4p-quiz-key-badge" class="question-clef-chip">คีย์ C Major</span>
+              <span>🎯 แบบฝึกหัด Basic Four-Part Writing (Grand Staff VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle" id="b4p-quiz-prompt">ทดสอบความเข้าใจเรื่อง Spacing, Doubling, Open/Close Voicing, Parallel และ Melody</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์ Spacing, Open/Close Voicing, Doubling และทิศทางการเคลื่อนไหวบน Grand Staff</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="b4p-key-filter" class="quiz-filter-select" onchange="window.basic4PartPage.nextQuiz()"></select>
-            <span id="b4p-stats-badge" style="background:#d1fae5; color:#065f46; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #6ee7b7;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.basic4PartPage.playCurrentQuiz()">🔊 ฟังเสียง</button>
-            <button class="btn btn-primary btn-sm" onclick="window.basic4PartPage.nextQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=basic4part" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Basic Four-Part</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="b4p-quiz-staff" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto;"></div>
-        <div id="b4p-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="b4p-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1749,27 +1511,22 @@
         </div>
       </div>
 
-      <!-- แบบฝึกหัด Dominant 7th (V7) & vii° -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="studio-question-bar" style="border-radius:10px; margin-bottom:14px;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: Dominant 7th (V⁷) &amp; vii° (12 คีย์)</span>
-              <span id="v7-quiz-key-badge" class="question-clef-chip">คีย์ C Major</span>
+              <span>🎯 แบบฝึกหัด Dominant 7th (V⁷) &amp; vii° (Grand Staff VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle" id="v7-quiz-prompt">วิเคราะห์การคลี่คลายเสียง (Voice Leading), การพลิกกลับของ V⁷ และกฎของ vii°</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์การคลี่คลาย V⁷, การพลิกกลับ V⁶₅/V⁴₃/V⁴₂ และคอร์ด vii° บน Grand Staff</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="v7-key-filter" class="quiz-filter-select" onchange="window.dom7Page.nextQuiz()"></select>
-            <span id="v7-stats-badge" style="background:#fef3c7; color:#92400e; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #fcd34d;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.dom7Page.playCurrentQuiz()">🔊 ฟังเสียง</button>
-            <button class="btn btn-primary btn-sm" onclick="window.dom7Page.nextQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=dom7" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด V⁷ & vii°</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="v7-quiz-staff" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto;"></div>
-        <div id="v7-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="v7-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1814,27 +1571,22 @@
         </div>
       </div>
 
-      <!-- แบบฝึกหัด Secondary Dominant -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="studio-question-bar" style="border-radius:10px; margin-bottom:14px;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: Secondary Dominant &amp; Substitutions (12 คีย์)</span>
-              <span id="sd-quiz-key-badge" class="question-clef-chip">คีย์: C Major</span>
+              <span>🎯 แบบฝึกหัด Secondary Dominant (Grand Staff VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle" id="sd-quiz-prompt">ฟังคู่คอร์ดส่งเข้าเป้าหมายบนบรรทัด 5 เส้นแล้วเลือกคำตอบที่ถูกต้อง</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์คู่คอร์ด V/x และ V⁷/x บน Grand Staff พร้อมฟังเสียง</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="sd-key-filter" class="quiz-filter-select" onchange="window.advancedTheoryPages.nextSecDomQuiz()"></select>
-            <span id="sd-stats-badge" style="background:#fce7f3; color:#be185d; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #fbcfe8;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.advancedTheoryPages.playCurrentSdQuiz()">🔊 ฟังคู่คอร์ด</button>
-            <button class="btn btn-primary btn-sm" onclick="window.advancedTheoryPages.nextSecDomQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=secdom" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Secondary Dominant</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="sd-quiz-staff" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto;"></div>
-        <div id="sd-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="sd-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1866,27 +1618,22 @@
         </div>
       </div>
 
-      <!-- แบบฝึกหัด Modulation -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
       <div class="card">
-        <div class="studio-question-bar" style="border-radius:10px; margin-bottom:14px;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: Modulation &amp; Key Relationships (12 คีย์)</span>
-              <span id="mod-quiz-key-badge" class="question-clef-chip">คีย์: C Major</span>
+              <span>🎯 แบบฝึกหัด Modulation (Grand Staff VexFlow)</span>
             </div>
-            <div class="question-banner-subtitle" id="mod-quiz-prompt">วิเคราะห์ความสัมพันธ์ของคีย์ คอร์ด Pivot และ Chromatic Mediant</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์ Closely Related Keys และ Common-Chord Pivot Modulation บน Grand Staff</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="mod-key-filter" class="quiz-filter-select" onchange="window.advancedTheoryPages.nextModulationQuiz()"></select>
-            <span id="mod-stats-badge" style="background:#ccfbf1; color:#0f766e; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #99f6e4;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.advancedTheoryPages.playCurrentModQuiz()">🔊 ฟังคู่คอร์ด</button>
-            <button class="btn btn-primary btn-sm" onclick="window.advancedTheoryPages.nextModulationQuiz()">🎲 ข้อถัดไป</button>
+            <a href="quiz.html?topic=modulation" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Modulation</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="mod-quiz-staff" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px; display:flex; justify-content:center; overflow-x:auto;"></div>
-        <div id="mod-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="mod-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -1934,221 +1681,25 @@
       </div>
     </div>
 
-    <!-- Main Application Body (แบบฝึกหัด & สตูดิโอ 4 แนว) -->
-    <main class="main-layout">
-    <!-- Left Column: Notation Editor & Controls -->
-    <div class="notation-section">
-
-      <!-- Preset & Key Control Bar -->
-      <div class="control-bar">
-        <div class="control-item">
-          <label for="preset-select">📂 เลือกแบบฝึกหัด / ตัวอย่าง:</label>
-          <select id="preset-select" class="preset-select-control" style="font-weight: 600;">
-            <optgroup label="1. เบสกระโดด 4 หรือ 5 (Roots a 4th or 5th Apart)">
-              <option value="jump_45_1">1.1 I - IV (เบสกระโดดคู่ 4 - เก็บ Common Tone)</option>
-              <option value="jump_45_2">1.2 I - V - I (Cadential 4th & 5th - เก็บ Common Tone)</option>
-              <option value="jump_45_3">1.3 ii - V - I (Circle of 5ths Cadence)</option>
-              <option value="jump_45_4">1.4 vi - ii - V - I (Falling 5ths Progression)</option>
-            </optgroup>
-            <optgroup label="2. เบสกระโดด 3 หรือ 6 (Roots a 3rd or 6th Apart)">
-              <option value="jump_36_1">2.1 I - vi (เบสลงคู่ 3 - เก็บ 2 Common Tones)</option>
-              <option value="jump_36_2">2.2 vi - IV (เบสลงคู่ 3 - เก็บ 2 Common Tones)</option>
-              <option value="jump_36_3">2.3 I - iii (เบสขึ้นคู่ 3 - เก็บ 2 Common Tones)</option>
-              <option value="jump_36_4">2.4 I - vi - IV - ii (เบสลงคู่ 3 ต่อเนื่องทุกคอร์ด)</option>
-            </optgroup>
-            <optgroup label="3. เบสกระโดด 2 หรือ 7 (Roots a 2nd or 7th Apart)">
-              <option value="jump_27_1">3.1 IV - V (เบสขึ้นคู่ 2 - 3 แนวบนสวนทางลง)</option>
-              <option value="jump_27_2">3.2 V - vi (Deceptive Cadence - ซ้ำเสียงที่ 3 ใน vi)</option>
-              <option value="jump_27_3">3.3 I - ii (เบสขึ้นคู่ 2 - 3 แนวบนสวนทางลง)</option>
-              <option value="jump_27_4">3.4 vi - V - IV (เบสลงคู่ 2 ต่อเนื่อง - 3 แนวบนสวนทางขึ้น)</option>
-            </optgroup>
-            <optgroup label="4. รวมการกระโดดทุกระดับในข้อเดียว (Combined Motions)">
-              <option value="combined_1">4.1 I - vi - IV - V (คู่ 3 + คู่ 3 + คู่ 2)</option>
-              <option value="combined_2">4.2 I - IV - V - I (คู่ 4 + คู่ 2 + คู่ 5)</option>
-              <option value="combined_3">4.3 I - ii - V - I (คู่ 2 + คู่ 4 + คู่ 5)</option>
-              <option value="combined_4">4.4 I - vi - ii - V (คู่ 3 + คู่ 4 + คู่ 4)</option>
-            </optgroup>
-            <optgroup label="🔍 ตัวอย่างวิเคราะห์ข้อผิดพลาด (Diagnostics)">
-              <option value="parallel_errors">❌ ตัวอย่าง: พบขนาน 5 และ ขนาน 8 (Parallel 5ths & 8ves)</option>
-              <option value="spacing_error">❌ ตัวอย่าง: Spacing กว้างเกิน 1 คู่แปด</option>
-              <option value="crossing_and_doubling">❌ ตัวอย่าง: Voice Crossing & ซ้ำ Leading Tone</option>
-              <option value="blank_4chords">📝 การบ้านใหม่ (หน้าว่าง 4 คอร์ด)</option>
-            </optgroup>
-          </select>
-        </div>
-
-        <div class="control-item">
-          <label for="key-select">🎵 บันไดเสียง (Key):</label>
-          <select id="key-select">
-            <option value="C_maj">C Major</option>
-            <option value="G_maj">G Major (1 ♯)</option>
-            <option value="D_maj">D Major (2 ♯)</option>
-            <option value="A_maj">A Major (3 ♯)</option>
-            <option value="F_maj">F Major (1 ♭)</option>
-            <option value="Bb_maj">B♭ Major (2 ♭)</option>
-            <option value="Eb_maj">E♭ Major (3 ♭)</option>
-            <option value="A_min">A Minor</option>
-            <option value="E_min">E Minor</option>
-            <option value="D_min">D Minor</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Preset Description Info Banner -->
-      <div id="preset-description-banner" style="margin: -12px 0 18px 0; padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 0.86rem; color: #166534; display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 1.1rem;">💡</span>
-        <span id="preset-desc-text">คำอธิบายข้อสอบ</span>
-      </div>
-
-      <!-- Unified Grand Staff Studio Workstation Card -->
-      <div class="studio-workstation-card">
-        <!-- The 5-Line Grand Staff (แสดงโน้ตด้านบนสุด) -->
-        <div id="staff-container" class="staff-embed-wrap"></div>
-
-        <!-- Voice Selector Tabs + Active Badge + Chord Selection (ใต้โน้ต เหนือ Piano Roll) -->
-        <div class="studio-toolbar-top">
-          <div class="voice-tabs-compact">
-            <button class="voice-tab-btn active" data-voice="soprano" title="Soprano (C4 - G5 | หางชี้ขึ้น)">
-              <span class="v-dot" style="background:#2563eb;"></span> S: โซปราโน
-            </button>
-            <button class="voice-tab-btn" data-voice="alto" title="Alto (G3 - D5 | หางชี้ลง)">
-              <span class="v-dot" style="background:#059669;"></span> A: อัลโต
-            </button>
-            <button class="voice-tab-btn" data-voice="tenor" title="Tenor (C3 - G4 | หางชี้ขึ้น)">
-              <span class="v-dot" style="background:#d97706;"></span> T: เทเนอร์
-            </button>
-            <button class="voice-tab-btn" data-voice="bass" title="Bass (E2 - C4 | หางชี้ลง)">
-              <span class="v-dot" style="background:#7c3aed;"></span> B: เบส
-            </button>
-          </div>
-
-          <div class="studio-chord-controls">
-            <span id="active-voice-label" class="active-voice-badge">กำลังแก้ไข: โซปราโน</span>
-            <div class="chord-select-group">
-              <label for="chord-numeral-select">คอร์ด:</label>
-              <select id="chord-numeral-select"></select>
-              <button id="btn-play-chord" class="btn btn-outline btn-xs" title="ฟังเฉพาะคอร์ดที่กำลังเลือก">🔊 ฟัง</button>
+        <!-- ลิงก์ไปหน้าแบบฝึกหัด Root Position Part Writing (แยกหน้า Single-Screen VexFlow) -->
+    <div class="lab-container" style="padding-top: 20px;">
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัดเขียนประสานเสียง 4 แนว (Root Position Part Writing)</span>
             </div>
-            <button id="btn-toggle-piano" class="btn btn-outline btn-xs" title="เปิด/ปิดเปียโนคีย์บอร์ด">🎹 เปียโน</button>
+            <div class="question-banner-subtitle">ฝึกเขียนแนว Soprano, Alto, Tenor บน Grand Staff VexFlow พร้อมระบบตรวจกฎ 4 แนวอัตโนมัติ (Parallel 5th/8ve, Spacing, Chord Tones) ในหน้าเดียวไม่เลื่อน</div>
           </div>
-        </div>
-
-        <!-- Note Pitch Toolbar (ใต้โน้ต เหนือ Piano Roll) -->
-        <div class="studio-pitch-bar">
-          <!-- Note Pitch Steps -->
-          <div class="pitch-group">
-            <span class="group-label">ตัวโน้ต:</span>
-            <div class="pill-group">
-              <button class="pill-btn pitch-step-btn" data-step="C">C</button>
-              <button class="pill-btn pitch-step-btn" data-step="D">D</button>
-              <button class="pill-btn pitch-step-btn" data-step="E">E</button>
-              <button class="pill-btn pitch-step-btn" data-step="F">F</button>
-              <button class="pill-btn pitch-step-btn" data-step="G">G</button>
-              <button class="pill-btn pitch-step-btn" data-step="A">A</button>
-              <button class="pill-btn pitch-step-btn" data-step="B">B</button>
-            </div>
-          </div>
-
-          <!-- Accidentals -->
-          <div class="pitch-group">
-            <span class="group-label">เครื่องหมาย:</span>
-            <div class="pill-group">
-              <button class="pill-btn accidental-btn" data-alter="-1">♭</button>
-              <button class="pill-btn accidental-btn active" data-alter="0">♮</button>
-              <button class="pill-btn accidental-btn" data-alter="1">♯</button>
-            </div>
-          </div>
-
-          <!-- Octave -->
-          <div class="pitch-group">
-            <span class="group-label">Octave:</span>
-            <div class="pill-group">
-              <button class="pill-btn octave-btn" data-octave="2">2</button>
-              <button class="pill-btn octave-btn" data-octave="3">3</button>
-              <button class="pill-btn octave-btn" data-octave="4">4</button>
-              <button class="pill-btn octave-btn" data-octave="5">5</button>
-            </div>
-          </div>
-
-          <!-- Transpose -->
-          <div class="pitch-group transpose-group">
-            <button id="btn-transpose-up" class="btn btn-outline btn-xs" title="เพิ่มระดับเสียงทีละ 1 ครึ่งเสียง">▲ +1</button>
-            <button id="btn-transpose-down" class="btn btn-outline btn-xs" title="ลดระดับเสียงทีละ 1 ครึ่งเสียง">▼ -1</button>
-          </div>
-        </div>
-
-        <!-- Interactive Piano Keyboard (Directly attached under the staff) -->
-        <div id="piano-wrapper" class="studio-piano-bar">
-          <div class="piano-bar-title">🎹 คลิกเลือกระดับเสียงบนคีย์เปียโนโดยตรง (Range C2 ถึง G5):</div>
-          <div id="piano-container" class="piano-keyboard-wrap"></div>
-        </div>
-
-        <!-- ปุ่มเล่นทั้งหมด / หยุด / ตรวจข้อผิดพลาดทันที (อยู่ใต้ Piano Roll) -->
-        <div id="partwriting-header-actions" class="pw-exercise-action-bar">
-          <button id="btn-play-all" class="btn btn-success">
-            ▶ เล่นทั้งหมด (Play All)
-          </button>
-          <button id="btn-stop-audio" class="btn btn-outline">
-            ⏹ หยุด (Stop)
-          </button>
-          <button id="btn-check-harmony" class="btn btn-primary">
-            🔍 ตรวจข้อผิดพลาดทันที
-          </button>
-          <button id="btn-mobile-assessment" type="button" class="btn btn-outline pw-mobile-assess-btn" onclick="window.harmonyApp && window.harmonyApp.showAssessmentPopup()">
-            📊 ดูผลการประเมิน
-          </button>
-          <button id="btn-print-report" class="btn btn-outline">
-            🖨️ พิมพ์รายงาน / PDF
-          </button>
-        </div>
-
-        <!-- View Toggles Footer -->
-        <div class="studio-footer-toggles">
-          <div class="view-toggles">
-            <label>
-              <input type="checkbox" id="toggle-color-coded" checked>
-              <span>แยกสี SATB</span>
-            </label>
-            <label>
-              <input type="checkbox" id="toggle-parallel-lines" checked>
-              <span>ไฮไลต์ขนาน 5/8</span>
-            </label>
-            <label>
-              <input type="checkbox" id="toggle-spacing-badges" checked>
-              <span>เตือนระยะห่าง</span>
-            </label>
-            <label>
-              <input type="checkbox" id="toggle-common-ties" checked>
-              <span>แสดง Tie (Common Tone)</span>
-            </label>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=partwriting" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Root Position</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Right Column: Instant Harmony Dashboard & Detailed Feedback -->
-    <aside class="sidebar-section">
-      <!-- Score & Summary Card -->
-      <div class="card" style="position: sticky; top: 96px;">
-        <div class="card-title">
-          <span>📊 ผลการประเมิน (Assessment)</span>
-          <span id="summary-badge" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 4px;">-</span>
-        </div>
-
-        <!-- Score Banner Display -->
-        <div id="score-banner-container"></div>
-
-        <!-- Issue List Header -->
-        <div style="font-weight: 700; font-size: 0.92rem; margin: 14px 0 10px 0; color: #334155; display: flex; align-items: center; justify-content: space-between;">
-          <span>จุดที่ตรวจพบ (Feedback & Advice):</span>
-          <small style="color: #64748b; font-weight: normal;">(คลิกเพื่อดูจุดที่ผิด)</small>
-        </div>
-
-        <!-- Dynamic Issues List -->
-        <div id="issues-list-container" style="max-height: calc(100vh - 350px); overflow-y: auto; padding-right: 4px;"></div>
-      </div>
-    </aside>
-  </main>
   </section>
 
   <!-- แถบเปลี่ยนบทเรียน / กลับหน้าแรก (แสดงในทุกหน้าบทเรียนทั้งบนคอมและมือถือ) -->
@@ -2175,17 +1726,18 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/theory.js?v=20261201a"></script>
-  <script src="js/rules.js?v=20261201a"></script>
-  <script src="js/renderer.js?v=20261201a"></script>
-  <script src="js/audio.js?v=20261201a"></script>
-  <script src="js/presets.js?v=20261201a"></script>
-  <script src="js/chords-lab.js?v=20261201a"></script>
-  <script src="js/cadence-lab.js?v=20261201a"></script>
-  <script src="js/theory-pages.js?v=20261201a"></script>
-  <script src="js/theory-pages-advanced.js?v=20261201a"></script>
-  <script src="js/basic4part-page.js?v=20261201a"></script>
-  <script src="js/dom7-page.js?v=20261201a"></script>
-  <script src="js/app.js?v=20261201a"></script>
+  <script src="js/vexflow.js?v=20261201b"></script>
+  <script src="js/theory.js?v=20261201b"></script>
+  <script src="js/rules.js?v=20261201b"></script>
+  <script src="js/renderer.js?v=20261201b"></script>
+  <script src="js/audio.js?v=20261201b"></script>
+  <script src="js/presets.js?v=20261201b"></script>
+  <script src="js/chords-lab.js?v=20261201b"></script>
+  <script src="js/cadence-lab.js?v=20261201b"></script>
+  <script src="js/theory-pages.js?v=20261201b"></script>
+  <script src="js/theory-pages-advanced.js?v=20261201b"></script>
+  <script src="js/basic4part-page.js?v=20261201b"></script>
+  <script src="js/dom7-page.js?v=20261201b"></script>
+  <script src="js/app.js?v=20261201b"></script>
 </body>
 </html>

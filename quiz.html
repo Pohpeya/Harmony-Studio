@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบฝึกหัดทฤษฎีดนตรี • Harmony Studio (VexFlow)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- VexFlow 4.2.2 Local Bundle -->
+  <script src="js/vexflow.js?v=20261201b"></script>
+  <!-- Core Music Theory, Rules & Audio Engine -->
+  <script src="js/theory.js?v=20261201b"></script>
+  <script src="js/rules.js?v=20261201b"></script>
+  <script src="js/audio.js?v=20261201b"></script>
+  <script src="js/renderer.js?v=20261201b"></script>
+  <script src="js/presets.js?v=20261201b"></script>
+  <!-- Google Fonts: Inter & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      touch-action: manipulation;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    #staff-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #staff-container svg {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 215px;
+      max-width: 560px;
+      margin: 0 auto;
+      display: block;
+    }
+    @media (min-width: 1024px) {
+      #staff-container svg {
+        max-height: 310px;
+        max-width: 620px;
+      }
+    }
+    .choice-btn {
+      transition: all 0.14s ease;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .choice-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-[100dvh] flex flex-col overflow-hidden select-none">
+
+  <!-- Slim Top Bar (Mobile-First Ultra-Compact Header) -->
+  <header class="bg-white border-b border-slate-200 shrink-0 z-20 px-3 py-2 lg:py-3 shadow-xs">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a id="btn-back-lesson" href="index.html" title="กลับหน้าบทเรียน"
+          class="inline-flex items-center gap-1 px-2 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-xs lg:text-sm font-bold shrink-0 transition">
+          <span>←</span>
+          <span class="hidden sm:inline">บทเรียน</span>
+        </a>
+        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-lg lg:rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base lg:text-xl shrink-0">
+          𝄞
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="header-topic-title" class="text-sm lg:text-lg font-bold text-slate-900 truncate">แบบฝึกหัด</h1>
+            <span id="q-key-pill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+              C Major
+            </span>
+          </div>
+          <p id="q-sub-mobile" class="text-[11px] text-slate-500 truncate lg:hidden">
+            กำลังโหลดโจทย์...
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Counters & Quick Audio Button -->
+      <div class="flex items-center gap-1.5 lg:gap-3 shrink-0">
+        <button id="btn-play-top" type="button" title="ฟังเสียงตัวอย่าง"
+          class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 active:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
+          <span>🔊</span>
+          <span>ฟัง</span>
+        </button>
+        <div class="bg-slate-100 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-semibold text-slate-700">
+          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">5</span>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-bold text-emerald-700">
+          <span id="score-display">0</span> คะแนน
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Split Top (VexFlow Staff) & Bottom (Thumb Dock) — Zero Scroll -->
+  <main class="flex-1 min-h-0 max-w-5xl w-full mx-auto flex flex-col lg:grid lg:grid-cols-12 lg:gap-5 lg:px-4 lg:py-4 overflow-hidden">
+
+    <!-- Top / Left Panel: Compact VexFlow Staff Viewport -->
+    <section class="flex-1 min-h-0 lg:col-span-7 bg-white lg:rounded-2xl border-b lg:border border-slate-200 lg:shadow-sm px-3 py-2 lg:p-5 flex flex-col justify-between relative overflow-hidden">
+      <!-- Question Prompt -->
+      <div class="flex items-start justify-between gap-2 pb-1 lg:pb-3 lg:border-b lg:border-slate-100 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-badge" class="inline-block px-2 py-0.5 rounded text-[10px] lg:text-xs font-bold bg-indigo-50 text-indigo-700 shrink-0">
+              แบบฝึกหัด
+            </span>
+            <h2 id="q-title" class="text-xs sm:text-sm lg:text-base font-bold text-slate-900 truncate">
+              กำลังโหลดโจทย์...
+            </h2>
+          </div>
+          <p id="q-desc" class="hidden lg:block text-xs lg:text-sm text-slate-600 mt-1 line-clamp-2"></p>
+        </div>
+        <button id="btn-play-desktop" type="button"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold shrink-0 transition">
+          <span>🔊</span>
+          <span>ฟังเสียง</span>
+        </button>
+      </div>
+
+      <!-- VexFlow Staff Container -->
+      <div class="flex-1 min-h-0 flex items-center justify-center w-full py-1 overflow-hidden">
+        <div id="staff-container"></div>
+      </div>
+
+      <!-- Compact Overlay Feedback Banner (No Page Scroll) -->
+      <div id="feedback-box" class="hidden absolute inset-x-2.5 bottom-2 z-10 p-2.5 lg:p-3.5 rounded-xl border text-xs lg:text-sm shadow-lg backdrop-blur-md">
+        <div class="flex items-start gap-2">
+          <span id="feedback-icon" class="text-base lg:text-lg leading-none mt-0.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <h3 id="feedback-title" class="font-bold text-xs lg:text-sm"></h3>
+            <p id="feedback-detail" class="mt-0.5 text-[11px] lg:text-xs leading-snug opacity-95"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend (Desktop Only) -->
+      <div id="staff-legend" class="hidden lg:flex items-center justify-center gap-5 pt-2 border-t border-slate-100 text-xs text-slate-500 shrink-0">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> โน้ตที่กำลังเลือก</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span> โน้ตในคอร์ด</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> เฉลยที่ถูกต้อง</span>
+      </div>
+    </section>
+
+    <!-- Bottom / Right Panel: Thumb-Friendly Control Dock (Zero Scroll) -->
+    <section class="shrink-0 lg:col-span-5 bg-white lg:rounded-2xl lg:border border-slate-200 lg:shadow-sm px-3 pt-2.5 pb-3 lg:p-5 flex flex-col justify-between gap-2.5 lg:gap-3.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] lg:shadow-sm z-10 overflow-hidden">
+
+      <!-- MODE A: NOTE-WRITING THUMB DOCK (Chords, Inversions, Root-Position Part Writing) -->
+      <div id="dock-write" class="hidden flex-col gap-2.5 lg:gap-3.5 flex-1 justify-between">
+        <!-- Optional Chord Selector Row (for multi-chord Part Writing) -->
+        <div id="pw-chord-selector-wrap" class="hidden">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold text-slate-500 uppercase">เลือกคอร์ดที่ต้องการแก้ไข</span>
+            <span id="pw-chord-info" class="text-[11px] font-bold text-indigo-600"></span>
+          </div>
+          <div id="pw-chord-buttons" class="grid grid-cols-4 gap-1.5"></div>
+        </div>
+
+        <!-- Voice / Note Selector -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold text-slate-500">เลือกแนวเสียง / ตัวโน้ต</span>
+            <span id="write-target-hint" class="text-[11px] font-semibold text-indigo-600"></span>
+          </div>
+          <div id="voice-buttons-grid" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <!-- Big Pitch Up / Down Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-pitch-down" type="button"
+            class="py-2.5 lg:py-3.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold text-sm lg:text-base border border-slate-200 flex items-center justify-center gap-1.5 transition">
+            <span>▼</span><span>ต่ำลง</span>
+          </button>
+          <button id="btn-pitch-up" type="button"
+            class="py-2.5 lg:py-3.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 text-indigo-800 font-bold text-sm lg:text-base border border-indigo-200 flex items-center justify-center gap-1.5 transition">
+            <span>▲</span><span>สูงขึ้น</span>
+          </button>
+        </div>
+
+        <!-- Accidental Bar -->
+        <div>
+          <div class="text-[11px] font-bold text-slate-500 mb-1">เครื่องหมายแปลงเสียง (Accidental)</div>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-acc="" class="acc-btn py-2 rounded-xl border text-xs lg:text-sm font-bold transition bg-white text-slate-700 border-slate-200">♮</button>
+            <button type="button" data-acc="#" class="acc-btn py-2 rounded-xl border text-xs lg:text-sm font-bold transition bg-white text-slate-700 border-slate-200">♯</button>
+            <button type="button" data-acc="b" class="acc-btn py-2 rounded-xl border text-xs lg:text-sm font-bold transition bg-white text-slate-700 border-slate-200">♭</button>
+            <button type="button" data-acc="##" class="acc-btn py-2 rounded-xl border text-xs lg:text-sm font-bold transition bg-white text-slate-700 border-slate-200">𝄪</button>
+            <button type="button" data-acc="bb" class="acc-btn py-2 rounded-xl border text-xs lg:text-sm font-bold transition bg-white text-slate-700 border-slate-200">𝄫</button>
+          </div>
+        </div>
+
+        <!-- Action Bar (Write Mode) -->
+        <div class="pt-1 border-t border-slate-100">
+          <div id="write-pre-submit" class="grid grid-cols-3 gap-2">
+            <button id="btn-play-write" type="button"
+              class="py-3 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs lg:text-sm border border-amber-200 transition">
+              🔊 ฟัง
+            </button>
+            <button id="btn-submit-write" type="button"
+              class="col-span-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm lg:text-base shadow-sm transition">
+              ตรวจคำตอบ
+            </button>
+          </div>
+          <div id="write-post-submit" class="hidden grid grid-cols-2 gap-2">
+            <button id="btn-show-solution" type="button"
+              class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs lg:text-sm border border-slate-300 transition">
+              ดูเฉลยบนบรรทัด
+            </button>
+            <button id="btn-next-write" type="button"
+              class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs lg:text-sm shadow-sm transition">
+              ข้อถัดไป ➔
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: MULTIPLE-CHOICE THUMB DOCK (Analysis / Theory / Cadence / Modes / etc.) -->
+      <div id="dock-mcq" class="hidden flex-col gap-2.5 lg:gap-3.5 flex-1 justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold text-slate-500">เลือกคำตอบที่ถูกต้อง</span>
+            <span id="mcq-status-hint" class="text-[11px] font-semibold text-indigo-600">แตะเพื่อตอบ</span>
+          </div>
+          <div id="mcq-options-grid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+          <button id="btn-play-mcq" type="button"
+            class="py-3 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs lg:text-sm border border-amber-200 transition">
+            🔊 ฟังเสียงตัวอย่าง
+          </button>
+          <button id="btn-next-mcq" type="button" disabled
+            class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs lg:text-sm shadow-sm transition">
+            ข้อถัดไป ➔
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Final Summary Modal -->
+  <div id="summary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mx-auto mb-4">
+        🎓
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-1">สรุปผลการทำข้อสอบ</h2>
+      <p id="summary-subtitle" class="text-sm text-slate-500 mb-6">คุณทำแบบทดสอบครบทั้ง 5 ข้อเรียบร้อยแล้ว</p>
+
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-6">
+        <div class="text-sm text-slate-500 font-medium mb-1">คะแนนรวมของคุณ</div>
+        <div class="text-4xl font-extrabold text-indigo-600">
+          <span id="final-score">0</span> <span class="text-xl text-slate-400 font-semibold">/ <span id="final-total">5</span></span>
+        </div>
+        <p id="final-message" class="text-sm font-medium text-slate-700 mt-3"></p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-restart" type="button"
+          class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md transition">
+          ทำข้อสอบใหม่อีกครั้ง
+        </button>
+        <a id="btn-summary-back" href="index.html"
+          class="w-full py-3 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition inline-block">
+          ← กลับหน้าบทเรียน
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Quiz Engine -->
+  <script src="js/quiz-app.js?v=20261201b"></script>
+</body>
+</html>

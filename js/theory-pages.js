@@ -203,70 +203,10 @@ const TheoryPages = {
    * วาดสเกลบนบรรทัด 5 เส้นเดี่ยว (Treble Clef) พร้อมจุดครึ่งเสียงชัดเจน (ใช้แก้ปัญหาโน้ตจากเอกสารต้นฉบับ)
    */
   renderScaleSvg(notes, halfStepIndices = []) {
-    const proto = StaffRenderer.prototype;
-    const lineSpacing = 8.5;
-    const half = lineSpacing / 2;
-    const svgWidth = 340;
-    const startX = 14;
-    const endX = svgWidth - 10;
-    const bottomStep = 30; // E4
-    const topStep = 38;    // F5
-
-    const steps = notes.map(n => Theory.noteToDiatonicStep(n));
-    const minStep = steps.length ? Math.min(...steps) : bottomStep;
-    const maxStep = steps.length ? Math.max(...steps) : topStep;
-    const extraTop = Math.max(0, (maxStep - topStep) * half);
-
-    const staffTopY = Math.max(24, 14 + extraTop);
-    const staffBottomY = staffTopY + 4 * lineSpacing;
-    const lowestNoteY = staffBottomY + Math.max(0, (bottomStep - minStep) * half);
-    const labelY = Math.max(staffBottomY + 20, lowestNoteY + 18);
-    const totalHeight = labelY + 12;
-
-    let svg = `<svg width="${svgWidth}" height="${totalHeight}" viewBox="0 0 ${svgWidth} ${totalHeight}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto; display:block; margin:0 auto;">`;
-    svg += `<line x1="${startX}" y1="${staffTopY}" x2="${startX}" y2="${staffBottomY}" stroke="#1e293b" stroke-width="1.4" />`;
-    svg += proto.renderStaffLines(startX, endX, staffTopY, lineSpacing);
-    svg += proto.renderTrebleClef(startX + 8, staffTopY - 2);
-    svg += `<line x1="${endX}" y1="${staffTopY}" x2="${endX}" y2="${staffBottomY}" stroke="#1e293b" stroke-width="1.6" />`;
-
-    const firstNoteX = 68;
-    const noteGap = (endX - firstNoteX - 18) / Math.max(1, notes.length - 1);
-
-    notes.forEach((n, idx) => {
-      const x = firstNoteX + idx * noteGap;
-      const step = Theory.noteToDiatonicStep(n);
-      const y = staffBottomY - (step - bottomStep) * half;
-
-      if (step <= bottomStep - 2) {
-        for (let s = bottomStep - 2; s >= step; s -= 2) {
-          const ly = staffBottomY + (bottomStep - s) * half;
-          svg += `<line x1="${x - 7.5}" y1="${ly}" x2="${x + 7.5}" y2="${ly}" stroke="#1e293b" stroke-width="1" />`;
-        }
-      }
-      if (step >= topStep + 2) {
-        for (let s = topStep + 2; s <= step; s += 2) {
-          const ly = staffTopY - (s - topStep) * half;
-          svg += `<line x1="${x - 7.5}" y1="${ly}" x2="${x + 7.5}" y2="${ly}" stroke="#1e293b" stroke-width="1" />`;
-        }
-      }
-
-      const isRoot = idx === 0 || idx === notes.length - 1;
-      const fill = isRoot ? '#2563eb' : '#0f172a';
-      svg += `<ellipse cx="${x}" cy="${y}" rx="4.8" ry="3.4" transform="rotate(-15 ${x} ${y})" fill="${fill}" />`;
-      if (n.alter === 1) svg += proto.renderSharp(x - 10, y, fill, 0.78);
-      else if (n.alter === -1) svg += proto.renderFlat(x - 9.5, y, fill, 0.78);
-
-      svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="${isRoot ? '#1d4ed8' : '#334155'}">${Theory.formatPitchClass(n)}</text>`;
-
-      if (halfStepIndices.includes(idx)) {
-        const nextX = firstNoteX + (idx + 1) * noteGap;
-        const midX = (x + nextX) / 2;
-        svg += `<text x="${midX}" y="${labelY}" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#dc2626">^</text>`;
-      }
-    });
-
-    svg += `</svg>`;
-    return svg;
+    if (typeof StaffRenderer !== 'undefined' && StaffRenderer.renderScaleSvg) {
+      return StaffRenderer.renderScaleSvg(notes, halfStepIndices);
+    }
+    return '';
   },
 
   playScaleSequence(notes) {
