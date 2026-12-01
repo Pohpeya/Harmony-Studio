@@ -245,8 +245,8 @@ class StaffRenderer {
 
     const svg = this.container.querySelector('svg');
     if (svg) {
-      // คำนวณขอบล่างสุดของโน้ตและก้านโน้ตฝั่ง Bass จริงๆ เพื่อวางชื่อคอร์ดไม่ให้ชนโน้ตเด็ดขาด
-      let lowestY = 216;
+      // คำนวณขอบล่างสุดของโน้ตและก้านโน้ตฝั่ง Bass จริงๆ เพื่อวางเลขโรมัน/ชื่อคอร์ดให้สวยงามไม่ทับบรรทัด 5 เส้น
+      let lowestY = 226;
       [...bNotes, ...tNotes].forEach(sn => {
         try {
           const bb = sn.getBoundingBox();
@@ -255,8 +255,8 @@ class StaffRenderer {
           }
         } catch (e) {}
       });
-      const labelY = Math.ceil(lowestY + 24);
-      const finalSvgH = labelY + 18;
+      const labelY = Math.ceil(lowestY + 30);
+      const finalSvgH = labelY + 22;
       svg.setAttribute('height', String(finalSvgH));
       svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalSvgH}`);
       svg.setAttribute('class', 'grand-staff-svg vexflow-staff-svg');
@@ -266,7 +266,7 @@ class StaffRenderer {
       svg.style.display = 'block';
       svg.style.margin = '0 auto';
 
-      // วาดชื่อคอร์ด/เลขโรมันใต้บรรทัด Bass ให้ตรงตำแหน่งโน้ตทุกคอร์ดโดยไม่ชนโน้ต
+      // วาดเลขโรมัน/ชื่อคอร์ดใต้บรรทัด Bass ด้วยฟอนต์ Serif สวยงามและไม่ชนโน้ต
       this.lastChords.forEach((ch, idx) => {
         const refNote = ch.bass ? bNotes[idx] : (ch.soprano ? sNotes[idx] : tNotes[idx]);
         const x = refNote ? (refNote.getAbsoluteX() + 5) : (startX + idx * chordCol + 20);
@@ -274,13 +274,13 @@ class StaffRenderer {
         if (label) {
           const isBad = label.includes('✗') || errorChordSet.has(idx);
           const isGood = label.includes('✓');
-          const fill = isBad ? '#dc2626' : (isGood ? '#059669' : '#1e293b');
+          const fill = isBad ? '#dc2626' : (isGood ? '#059669' : '#1e1b4b');
           svg.appendChild(StaffRenderer.createSvgEl('text', {
             x,
             y: labelY,
             'text-anchor': 'middle',
-            'font-family': "'Plus Jakarta Sans', 'Prompt', sans-serif",
-            'font-size': label.length > 10 ? '11' : '13',
+            'font-family': "Georgia, 'Times New Roman', 'Noto Sans Thai', serif",
+            'font-size': label.length > 10 ? '12' : '15',
             'font-weight': '700',
             fill
           }, label));
@@ -366,18 +366,18 @@ StaffRenderer.renderLessonExamples = function(containerId, examples, playFnName,
 
   const svg = container.querySelector('svg');
   if (svg) {
-    let lowestY = 114;
+    let lowestY = 122;
     staveNotes.forEach(sn => {
       try {
         const bb = sn.getBoundingBox();
         if (bb) lowestY = Math.max(lowestY, bb.getY() + bb.getH());
       } catch (e) {}
     });
-    const labelY = Math.ceil(lowestY + 22);
-    const sublabelY = labelY + 18;
+    const labelY = Math.ceil(lowestY + 28);
+    const sublabelY = labelY + 19;
     const hasSub = examples.some(ex => !!ex.sublabel);
     const hasLab = examples.some(ex => !!ex.label);
-    const finalH = hasSub ? (sublabelY + 14) : (hasLab ? (labelY + 16) : Math.ceil(lowestY + 18));
+    const finalH = hasSub ? (sublabelY + 16) : (hasLab ? (labelY + 18) : Math.ceil(lowestY + 20));
 
     svg.setAttribute('height', String(finalH));
     svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalH}`);

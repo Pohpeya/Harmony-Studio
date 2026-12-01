@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261202b">
+  <link rel="stylesheet" href="css/style.css?v=20261202c">
 </head>
 <body class="is-home">
 
@@ -53,6 +53,7 @@
         <button class="nav-pill" data-view="modulation" onclick="window.switchAppView('modulation')">🔀 Modulation</button>
         <button class="nav-pill" data-view="tension" onclick="window.switchAppView('tension')">✨ Tension Chords</button>
         <button class="nav-pill" data-view="scalemove" onclick="window.switchAppView('scalemove')">📈 Scale Movement &amp; Chords</button>
+        <button class="nav-pill" data-view="nct" onclick="window.switchAppView('nct')">🎵 Non-Chord Tones (N.C.T.)</button>
       </div>
     </nav>
   </header>
@@ -177,6 +178,13 @@
               <h3>6. Scale Movement &amp; Chords</h3>
             </div>
             <span class="menu-card-cta" style="background: #0284c7;">เลือก →</span>
+          </button>
+
+          <button type="button" class="menu-card" onclick="window.switchAppView('nct')">
+            <div class="menu-card-main">
+              <h3>7. Non-Chord Tones (N.C.T.)</h3>
+            </div>
+            <span class="menu-card-cta" style="background: #e11d48;">เลือก →</span>
           </button>
         </div>
       </div>
@@ -2125,6 +2133,242 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- VIEW 16: NON-CHORD TONES (N.C.T.) (SEMESTER 2 - บทที่ 7)               -->
+  <!-- ===================================================================== -->
+  <section id="view-nct" class="view-section">
+    <div class="lab-container">
+      <!-- หมวดที่ 1: หลักการพิจารณา N.C.T. 3 องค์ประกอบ -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>🎵 หมวดที่ 1: พื้นฐานและหลักการพิจารณา Non-Chord Tones (N.C.T.)</span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 12px; line-height:1.65;">
+          <strong>โน้ตนอกคอร์ด (Non-Chord Tones / Non-harmonic tones / Embellishing tones)</strong> คือโน้ตที่ไม่ได้เป็นสมาชิกของคอร์ดที่กำลังบรรเลงอยู่ในขณะนั้น ทำหน้าที่ตกแต่งทำนองให้ลื่นไหลและสร้างสีสันความตึงเครียดก่อนคลี่คลายเข้าสู่โน้ตในคอร์ด
+        </p>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#334155; margin-bottom:14px;">
+          <strong>📌 คำศัพท์สำคัญ:</strong>
+          <code>CT</code> = โน้ตในคอร์ด &nbsp;•&nbsp;
+          <code>N.C.T.</code> = โน้ตนอกคอร์ด &nbsp;•&nbsp;
+          <code>Step</code> = เดินเป็นขั้น (คู่ 2) &nbsp;•&nbsp;
+          <code>Leap</code> = กระโดดข้ามขั้น (คู่ 3 ขึ้นไป)
+        </div>
+
+        <div class="theory-table-wrap">
+          <table class="theory-table">
+            <thead>
+              <tr>
+                <th>องค์ประกอบที่พิจารณา</th>
+                <th>คำถามหลัก</th>
+                <th>รายละเอียด</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. การเข้าหา (Approach)</strong></td><td>โน้ตก่อนหน้าวิ่งมาอย่างไร?</td><td>เคลื่อนมาหา N.C.T. ด้วย <strong>ขั้น (Step)</strong>, <strong>กระโดด (Leap)</strong> หรือ <strong>เสียงเดิม (Same Pitch)</strong></td></tr>
+              <tr><td><strong>2. ตำแหน่งจังหวะ (Beat)</strong></td><td>จังหวะเบาหรือจังหวะหนัก?</td><td><strong>Weak Beat</strong> ตกแต่งทำนองให้ต่อเนื่อง • <strong>Strong Beat</strong> เน้นเสียงกัดกับคอร์ดชัดเจน</td></tr>
+              <tr><td><strong>3. การคลี่คลาย (Resolution)</strong></td><td>โน้ตถัดไปเกลาออกอย่างไร?</td><td>คลี่คลายสู่ CT ถัดไปด้วย <strong>ขั้น (Step)</strong> ทิศทางเดิม/ตรงข้าม, <strong>กระโดด (Leap)</strong> หรือ <strong>ค้างเสียงเดิม</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 2: กลุ่มจังหวะเบา (Weak Beat) 4 ประเภท -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>🌤️ หมวดที่ 2: กลุ่มที่เกิดในจังหวะเบา (Weak Beat) — 4 ประเภท</span>
+        </div>
+
+        <!-- 2.1 PT -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#0369a1; font-size:0.94rem;">1. Passing Tone (PT — โน้ตผ่าน)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('pt')">🔊 ฟังเสียง Passing Tone</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">เดินเป็น<strong>ขั้น (Step)</strong> ผ่านระหว่าง CT สองตัวที่ต่างกันใน<strong>ทิศทางเดียวกัน</strong> (<code>CT – PT – CT</code>)</p>
+          <div id="nct-staff-pt" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+
+        <!-- 2.2 N -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#0369a1; font-size:0.94rem;">2. Neighbor Tone (N — โน้ตข้างเคียง)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('nt')">🔊 ฟังเสียง Neighbor Tone</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">อยู่ระหว่าง CT <strong>ตัวเดิม</strong> ก้าวขึ้น (Upper Neighbor) หรือลง (Lower Neighbor) เป็นขั้นแล้วกลับหาโน้ตตัวเดิม (<code>CT – N – CT ตัวเดิม</code>)</p>
+          <div id="nct-staff-nt" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+
+        <!-- 2.3 E -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#0369a1; font-size:0.94rem;">3. Escape Tone (E — โน้ตหนี)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('et')">🔊 ฟังเสียง Escape Tone</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">เข้าหาด้วย<strong>ขั้น (Step)</strong> จากนั้น<strong>กระโดด (Leap)</strong> เข้าหา CT คอร์ดถัดไปใน<strong>ทิศทางตรงกันข้าม</strong> (<code>CT – E – CT</code>)</p>
+          <div id="nct-staff-et" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+
+        <!-- 2.4 Ant -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#0369a1; font-size:0.94rem;">4. Anticipation (Ant — โน้ตล่วงหน้า)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('ant')">🔊 ฟังเสียง Anticipation</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">โน้ต CT ที่ก้าวขึ้นหรือลงเป็นขั้น<strong>มาก่อนล่วงหน้า</strong>ก่อนที่คอร์ดถัดไปจะเปลี่ยนตามมา (<code>CT – CT มาก่อน</code>)</p>
+          <div id="nct-staff-ant" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 3: กลุ่มจังหวะหนัก (Strong Beat) 4 ประเภท -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>🔥 หมวดที่ 3: กลุ่มที่เกิดในจังหวะหนัก (Strong Beat) — 4 ประเภท</span>
+        </div>
+
+        <!-- 3.1 Suspension ครบ 4 รูปแบบ -->
+        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <strong style="color:#9f1239; font-size:0.96rem;">5. Suspension (S — โน้ตค้างเสียงเกลาลง) — ครบทั้ง 4 รูปแบบ</strong>
+          <p style="font-size:0.84rem; color:#334155; margin:6px 0 10px; line-height:1.6;">
+            <strong>องค์ประกอบ 3 ขั้น:</strong> <strong>1) Preparation (prep)</strong> เตรียมเสียงในคอร์ดแรก ➔ <strong>2) Suspension (s)</strong> ค้างเสียงกัดในจังหวะหนัก ➔ <strong>3) Resolution (ct)</strong> เกลาลงเป็นขั้น
+          </p>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:12px;">
+            <div style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <strong style="font-size:0.88rem; color:#0f172a;">4–3 Suspension (แนวบน)</strong>
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('sus43')">🔊 ฟัง 4–3</button>
+              </div>
+              <div id="nct-staff-sus-43"></div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <strong style="font-size:0.88rem; color:#0f172a;">7–6 Suspension (แนวบน)</strong>
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('sus76')">🔊 ฟัง 7–6</button>
+              </div>
+              <div id="nct-staff-sus-76"></div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <strong style="font-size:0.88rem; color:#0f172a;">9–8 Suspension (แนวบน)</strong>
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('sus98')">🔊 ฟัง 9–8</button>
+              </div>
+              <div id="nct-staff-sus-98"></div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #fde68a; border-radius:10px; padding:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <strong style="font-size:0.88rem; color:#92400e;">2–3 Suspension (แนวเบส)</strong>
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('sus23')">🔊 ฟัง 2–3</button>
+              </div>
+              <div id="nct-staff-sus-23"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 Retardation -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#be123c; font-size:0.94rem;">6. Retardation (R — โน้ตค้างเสียงเกลาขึ้น)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('ret')">🔊 ฟังเสียง Retardation (7–8)</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">เหมือน Suspension ทุกประการ แต่เปลี่ยนทิศทางเป็น<strong>เกลาขึ้นช้า (Step ขึ้น)</strong> เช่น <strong>7–8 Retardation</strong> (<code>B4 ➔ C5</code>)</p>
+          <div id="nct-staff-ret" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+
+        <!-- 3.3 Appoggiatura -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#be123c; font-size:0.94rem;">7. Appoggiatura (App — โน้ตกระโดดเข้าหาในจังหวะหลัก)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('app')">🔊 ฟังเสียง Appoggiatura</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">ตกจังหวะหลัก มาจากการ<strong>กระโดด (Leap)</strong> แล้วเข้าหา CT ด้วย<strong>ขั้น (Step)</strong> ใน<strong>ทิศทางตรงกันข้าม</strong> (<code>CT – App – CT</code>)</p>
+          <div id="nct-staff-app" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+
+        <!-- 3.4 Pedal Point -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#be123c; font-size:0.94rem;">8. Pedal Point (P — โน้ตยืนเสียง)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.nctPage.playDemo('ped')">🔊 ฟังเสียง Pedal Point</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px;">ไม่เปลี่ยนโน้ตในแนวเบส (ซ้ำตัวเดิม) แม้คอร์ดด้านบนจะเปลี่ยนไปแล้ว มักใช้เสียง Tonic หรือ Dominant ยืนพื้น (<code>CT – P – CT</code>)</p>
+          <div id="nct-staff-ped" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 4: รูปแบบเพิ่มเติม -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>✨ หมวดที่ 4: รูปแบบเพิ่มเติมที่พบบ่อยในการวิเคราะห์</span>
+        </div>
+        <div class="theory-table-wrap">
+          <table class="theory-table">
+            <thead>
+              <tr><th>รูปแบบเพิ่มเติม</th><th>คำอธิบาย</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Accented Passing Tone</strong></td><td>Passing Tone ที่เดินเป็นขั้นในทิศทางเดียวกันตามปกติ แต่<strong>ตกในจังหวะหนัก (Strong Beat)</strong> แทนจังหวะเบา</td></tr>
+              <tr><td><strong>2. Cambiata (Changing Tones)</strong></td><td>การใช้ <strong>Upper Neighbor</strong> และ <strong>Lower Neighbor</strong> คู่กันเป็นชุด 2 ตัวติดกัน ก้าวเข้าหาตัวแรกและก้าวออกจากตัวที่สองเป็นขั้น</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 5: ตารางสรุปทั้ง 8 ประเภท -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>📋 ตารางสรุปเปรียบเทียบ Non-Chord Tones (N.C.T.) ทั้ง 8 ประเภท</span>
+        </div>
+        <div class="theory-table-wrap">
+          <table class="theory-table">
+            <thead>
+              <tr>
+                <th>ประเภท</th>
+                <th>จังหวะ</th>
+                <th>ทิศทาง</th>
+                <th>การเคลื่อนโน้ต</th>
+                <th>ลำดับการเกิด</th>
+                <th>เสียง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Passing tone (PT)</strong></td><td>weak</td><td>ทิศทางเดียวกัน</td><td>ขั้น (step)</td><td><code>CT - PT - CT</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('pt')">🔊</button></td></tr>
+              <tr><td><strong>Neighbor tone (N)</strong></td><td>weak</td><td>ขึ้น / ลง</td><td>ขั้น (step)</td><td><code>CT - N - CT (ตัวเดิม)</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('nt')">🔊</button></td></tr>
+              <tr><td><strong>Suspension (S)</strong></td><td><strong>strong</strong></td><td>ลง</td><td>ขั้น (step)</td><td><code>CT - CT (มาช้า)</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('sus43')">🔊</button></td></tr>
+              <tr><td><strong>Retardation (R)</strong></td><td><strong>strong</strong></td><td>ขึ้น</td><td>ขั้น (step)</td><td><code>CT - CT (มาช้า)</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('ret')">🔊</button></td></tr>
+              <tr><td><strong>Appoggiatura (App)</strong></td><td><strong>strong</strong></td><td>ตรงกันข้าม</td><td>กระโดด – ขั้น</td><td><code>CT - App - CT</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('app')">🔊</button></td></tr>
+              <tr><td><strong>Escape tone (E)</strong></td><td>weak</td><td>ตรงกันข้าม</td><td>ขั้น – กระโดด</td><td><code>CT - E - CT</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('et')">🔊</button></td></tr>
+              <tr><td><strong>Anticipation (Ant)</strong></td><td>weak</td><td>ขึ้น / ลง</td><td>ขั้น (step)</td><td><code>CT - CT (มาก่อน)</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('ant')">🔊</button></td></tr>
+              <tr><td><strong>Pedal point (P)</strong></td><td><strong>strong</strong></td><td>ซ้ำตัวเดิม</td><td>ตัวเดิม</td><td><code>CT - P - CT</code></td><td><button type="button" class="btn btn-outline btn-sm" onclick="window.nctPage.playDemo('ped')">🔊</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก -->
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัด Non-Chord Tones (10 ข้อ • สุ่ม 12 คีย์)</span>
+            </div>
+            <div class="question-banner-subtitle">ทดสอบการแยกประเภทโน้ตนอกคอร์ดทั้ง 8 ชนิด (PT, N, S, R, App, E, Ant, P) และรูปแบบเพิ่มเติมพร้อมเสียงตัวอย่าง</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=nct" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Non-Chord Tones</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- VIEW 8: ROOT POSITION PART WRITING                                    -->
   <!-- ===================================================================== -->
   <section id="view-partwriting" class="view-section">
@@ -2212,20 +2456,21 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/vexflow.js?v=20261202b"></script>
-  <script src="js/theory.js?v=20261202b"></script>
-  <script src="js/rules.js?v=20261202b"></script>
-  <script src="js/renderer.js?v=20261202b"></script>
-  <script src="js/audio.js?v=20261202b"></script>
-  <script src="js/presets.js?v=20261202b"></script>
-  <script src="js/chords-lab.js?v=20261202b"></script>
-  <script src="js/cadence-lab.js?v=20261202b"></script>
-  <script src="js/theory-pages.js?v=20261202b"></script>
-  <script src="js/theory-pages-advanced.js?v=20261202b"></script>
-  <script src="js/basic4part-page.js?v=20261202b"></script>
-  <script src="js/dom7-page.js?v=20261202b"></script>
-  <script src="js/tension-page.js?v=20261202b"></script>
-  <script src="js/scalemove-page.js?v=20261202b"></script>
-  <script src="js/app.js?v=20261202b"></script>
+  <script src="js/vexflow.js?v=20261202c"></script>
+  <script src="js/theory.js?v=20261202c"></script>
+  <script src="js/rules.js?v=20261202c"></script>
+  <script src="js/renderer.js?v=20261202c"></script>
+  <script src="js/audio.js?v=20261202c"></script>
+  <script src="js/presets.js?v=20261202c"></script>
+  <script src="js/chords-lab.js?v=20261202c"></script>
+  <script src="js/cadence-lab.js?v=20261202c"></script>
+  <script src="js/theory-pages.js?v=20261202c"></script>
+  <script src="js/theory-pages-advanced.js?v=20261202c"></script>
+  <script src="js/basic4part-page.js?v=20261202c"></script>
+  <script src="js/dom7-page.js?v=20261202c"></script>
+  <script src="js/tension-page.js?v=20261202c"></script>
+  <script src="js/scalemove-page.js?v=20261202c"></script>
+  <script src="js/nct-page.js?v=20261202c"></script>
+  <script src="js/app.js?v=20261202c"></script>
 </body>
 </html>

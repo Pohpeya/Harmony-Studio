@@ -703,7 +703,8 @@ window.TOPIC_PAGES = [
   { id: 'secdom', label: '⚡ Secondary Dominant' },
   { id: 'modulation', label: '🔀 Modulation' },
   { id: 'tension', label: '✨ Tension Chords' },
-  { id: 'scalemove', label: '📈 Scale Movement & Chords' }
+  { id: 'scalemove', label: '📈 Scale Movement & Chords' },
+  { id: 'nct', label: '🎵 Non-Chord Tones (N.C.T.)' }
 ];
 
 window.renderTopicBottomNav = function(viewName) {
@@ -875,6 +876,11 @@ window.addEventListener('DOMContentLoaded', () => {
   if (typeof ScaleMovePage !== 'undefined') {
     window.scaleMovePage = window.ScaleMovePage;
     window.scaleMovePage.init();
+  }
+
+  if (typeof NctPage !== 'undefined') {
+    window.nctPage = window.NctPage;
+    window.nctPage.init();
   }
 
   const hashView = (window.location.hash || '').replace(/^#/, '').trim();

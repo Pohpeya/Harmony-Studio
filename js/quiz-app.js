@@ -58,7 +58,8 @@
     secdom:       { title: 'Secondary Dominant',          mode: 'mcq',   total: 10 },
     modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 },
     tension:      { title: 'Tension Chords',              mode: 'mcq',   total: 10 },
-    scalemove:    { title: 'Scale Movement & Chords',     mode: 'mcq',   total: 10 }
+    scalemove:    { title: 'Scale Movement & Chords',     mode: 'mcq',   total: 10 },
+    nct:          { title: 'Non-Chord Tones (N.C.T.)',    mode: 'mcq',   total: 10 }
   };
 
   // ==================== HELPERS ====================
@@ -1607,6 +1608,197 @@
     return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
+  // 15. NON-CHORD TONES (12 คีย์, 10 ข้อ — ครบทั้ง 8 ประเภท + 4-3/7-6/9-8/2-3 Suspension + Cambiata)
+  function genNctQuiz(count) {
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const scale = buildMajorScale(k, 4);
+      const qMode = i % 10;
+      const cI = buildSATBChord(scale, 0, { roman: 'I' });
+      const cV6 = buildSATBChord(scale, 4, { inv: 1, roman: 'V⁶' });
+      const cV = buildSATBChord(scale, 4, { roman: 'V' });
+
+      if (qMode === 0) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 1: พื้นฐาน N.C.T.',
+          title: `ข้อที่ ${i + 1}: สัญลักษณ์ 'CT' และ 'N.C.T.' ในการวิเคราะห์ประสานเสียงหมายถึงอะไร?`,
+          subMobile: 'ความหมายของ CT และ N.C.T.',
+          desc: 'ทบทวนคำศัพท์พื้นฐานของการวิเคราะห์โน้ตนอกคอร์ด',
+          chords: [cI, cV6, cI],
+          answer: 'CT = โน้ตในคอร์ด | N.C.T. = โน้ตนอกคอร์ด',
+          options: shuffle([
+            { key: 'CT = โน้ตในคอร์ด | N.C.T. = โน้ตนอกคอร์ด', label: 'CT = โน้ตในคอร์ด | N.C.T. = โน้ตนอกคอร์ด' },
+            { key: 'CT = โน้ตร่วม | N.C.T. = โน้ตคอร์ดใหม่', label: 'CT = โน้ตร่วม | N.C.T. = โน้ตคอร์ดใหม่' },
+            { key: 'CT = โน้ตแปลงเสียง | N.C.T. = โน้ตปกติ', label: 'CT = โน้ตแปลงเสียง | N.C.T. = โน้ตปกติ' },
+            { key: 'CT = โน้ตจุดพัก | N.C.T. = โน้ตข้างเคียง', label: 'CT = โน้ตจุดพัก | N.C.T. = โน้ตข้างเคียง' }
+          ]),
+          explain: 'CT ย่อมาจาก Chord Tone (โน้ตในคอร์ด) และ N.C.T. ย่อมาจาก Non-Chord Tone (โน้ตนอกคอร์ด)'
+        });
+      } else if (qMode === 1) {
+        const notes = [scale[0], scale[1], scale[2]];
+        out.push({
+          kind: 'mcq', renderType: 'scale', keyLabel: k.label,
+          badge: 'หมวด 2: Passing Tone (PT)',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} โน้ตนอกคอร์ดจังหวะเบาที่เดินเป็นขั้นในทิศทางเดียวกัน (${formatNote(scale[0], false)}➔${formatNote(scale[1], false)}➔${formatNote(scale[2], false)}) คืออะไร?`,
+          subMobile: 'Weak Beat | Step ทิศทางเดียวกัน',
+          desc: 'ลำดับการเกิด CT – PT – CT ระหว่างโน้ตในคอร์ด 2 ตัวที่ต่างกัน',
+          notes,
+          halfSteps: [],
+          answer: 'Passing Tone (PT)',
+          options: shuffle([
+            { key: 'Passing Tone (PT)', label: 'Passing Tone (PT)' },
+            { key: 'Neighbor Tone (N)', label: 'Neighbor Tone (N)' },
+            { key: 'Appoggiatura (App)', label: 'Appoggiatura (App)' },
+            { key: 'Escape Tone (E)', label: 'Escape Tone (E)' }
+          ]),
+          explain: 'Passing Tone (PT) เกิดในจังหวะเบา เคลื่อนที่เป็นขั้น (Step) ในทิศทางเดียวกันระหว่าง CT 2 ตัวที่ต่างกัน'
+        });
+      } else if (qMode === 2) {
+        const notes = [scale[2], scale[1], scale[2]];
+        out.push({
+          kind: 'mcq', renderType: 'scale', keyLabel: k.label,
+          badge: 'หมวด 2: Neighbor Tone (N)',
+          title: `ข้อที่ ${i + 1}: โน้ตที่ก้าวเป็นขั้นออกจาก CT แล้วกลับมาหาโน้ตตัวเดิม (${formatNote(scale[2], false)}➔${formatNote(scale[1], false)}➔${formatNote(scale[2], false)}) เรียกว่าอะไร?`,
+          subMobile: 'CT – N – CT (ตัวเดิม)',
+          desc: 'มีทั้งแบบ Upper Neighbor (ก้าวขึ้น) และ Lower Neighbor (ก้าวลง)',
+          notes,
+          halfSteps: [],
+          answer: 'Neighbor Tone (N)',
+          options: shuffle([
+            { key: 'Neighbor Tone (N)', label: 'Neighbor Tone (N)' },
+            { key: 'Passing Tone (PT)', label: 'Passing Tone (PT)' },
+            { key: 'Anticipation (Ant)', label: 'Anticipation (Ant)' },
+            { key: 'Pedal Point (P)', label: 'Pedal Point (P)' }
+          ]),
+          explain: 'Neighbor Tone (N) อยู่ระหว่าง CT ตัวเดิม ก้าวขึ้นหรือลงเป็นขั้นแล้วกลับมาหาตัวเดิม'
+        });
+      } else if (qMode === 3) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 3: Suspension vs Retardation',
+          title: `ข้อที่ ${i + 1}: ข้อใดเปรียบเทียบความแตกต่างระหว่าง 'Suspension (S)' และ 'Retardation (R)' ได้ถูกต้อง?`,
+          subMobile: 'Strong Beat | ทิศทางการเกลา',
+          desc: 'ทั้งคู่เตรียมเสียงเดิมและตกในจังหวะหนัก ต่างกันที่ทิศทางการคลี่คลาย',
+          chords: [cI, cV, cI],
+          answer: 'Suspension เกลาลง | Retardation เกลาขึ้น',
+          options: shuffle([
+            { key: 'Suspension เกลาลง | Retardation เกลาขึ้น', label: 'Suspension เกลาลง | Retardation เกลาขึ้น' },
+            { key: 'Suspension เกลาขึ้น | Retardation เกลาลง', label: 'Suspension เกลาขึ้น | Retardation เกลาลง' },
+            { key: 'Suspension จังหวะเบา | Retardation จังหวะหนัก', label: 'Suspension จังหวะเบา | Retardation จังหวะหนัก' },
+            { key: 'Suspension กระโดดเข้าหา | Retardation เดินเป็นขั้น', label: 'Suspension กระโดดเข้าหา | Retardation เดินเป็นขั้น' }
+          ]),
+          explain: 'ทั้ง Suspension และ Retardation เกิดในจังหวะหนักโดยค้างเสียงมาจากคอร์ดก่อน แต่ Suspension เกลาลง ส่วน Retardation เกลาขึ้น'
+        });
+      } else if (qMode === 4) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 3: องค์ประกอบ Suspension',
+          title: `ข้อที่ ${i + 1}: ในคอร์ด 4–3 Suspension ของคีย์ ${k.label} ขั้นตอนทั้ง 3 ส่วนเรียงลำดับอย่างไร?`,
+          subMobile: 'Preparation ➔ Suspension ➔ Resolution',
+          desc: 'โครงสร้างมาตรฐานของ Suspension (4–3, 7–6, 9–8, 2–3)',
+          chords: [cI, cV, cI],
+          answer: 'Preparation ➔ Suspension ➔ Resolution',
+          options: shuffle([
+            { key: 'Preparation ➔ Suspension ➔ Resolution', label: 'Preparation ➔ Suspension ➔ Resolution' },
+            { key: 'Leap ➔ Appoggiatura ➔ Step', label: 'Leap ➔ Appoggiatura ➔ Step' },
+            { key: 'Resolution ➔ Preparation ➔ Suspension', label: 'Resolution ➔ Preparation ➔ Suspension' },
+            { key: 'Anticipation ➔ Pedal Point ➔ Cadence', label: 'Anticipation ➔ Pedal Point ➔ Cadence' }
+          ]),
+          explain: 'Suspension ประกอบด้วย 3 ขั้นเสมอ: 1) Preparation (เตรียมเสียงเดิม) ➔ 2) Suspension (ค้างเสียงกัดจังหวะหนัก) ➔ 3) Resolution (เกลาลงเป็นขั้น)'
+        });
+      } else if (qMode === 5) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 3: 2–3 Bass Suspension',
+          title: `ข้อที่ ${i + 1}: Suspension รูปแบบใดต่อไปนี้ที่เกิดขึ้นใน "แนวเบส (Bass Suspension)"?`,
+          subMobile: '4–3, 7–6, 9–8 vs 2–3',
+          desc: 'แยกประเภท Suspension ที่เกิดในแนวเสียงบนกับแนวเสียงล่างสุด',
+          chords: [cI, cV6, cI],
+          answer: '2–3 Suspension',
+          options: shuffle([
+            { key: '2–3 Suspension', label: '2–3 Suspension' },
+            { key: '4–3 Suspension', label: '4–3 Suspension' },
+            { key: '7–6 Suspension', label: '7–6 Suspension' },
+            { key: '9–8 Suspension', label: '9–8 Suspension' }
+          ]),
+          explain: '2–3 Suspension เกิดในแนวเบส (เบสค้างเสียงเกิดคู่ 2 กับแนวบน แล้วเบสเกลาลงเป็นคู่ 3) ส่วน 4–3, 7–6, 9–8 เกิดในแนวเสียงบน'
+        });
+      } else if (qMode === 6) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 3: Appoggiatura (App)',
+          title: `ข้อที่ ${i + 1}: โน้ตนอกคอร์ดจังหวะหนักที่มาจากการ "กระโดด (Leap)" แล้วเกลาเป็น "ขั้น (Step)" ในทิศตรงกันข้ามคืออะไร?`,
+          subMobile: 'Strong Beat | Leap ➔ Step',
+          desc: 'รูปแบบการเคลื่อนโน้ต กระโดดเข้าหาแล้วก้าวออกตรงข้าม',
+          chords: [cI, cV6, cI],
+          answer: 'Appoggiatura (App)',
+          options: shuffle([
+            { key: 'Appoggiatura (App)', label: 'Appoggiatura (App)' },
+            { key: 'Escape Tone (E)', label: 'Escape Tone (E)' },
+            { key: 'Anticipation (Ant)', label: 'Anticipation (Ant)' },
+            { key: 'Pedal Point (P)', label: 'Pedal Point (P)' }
+          ]),
+          explain: 'Appoggiatura (App) ตกจังหวะหนัก มีการเคลื่อนที่แบบ กระโดด (Leap) ➔ ขั้น (Step) ในทิศทางตรงกันข้าม'
+        });
+      } else if (qMode === 7) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 2: Escape Tone (E)',
+          title: `ข้อที่ ${i + 1}: โน้ตนอกคอร์ดจังหวะเบาที่เข้าหาด้วย "ขั้น (Step)" แล้ว "กระโดด (Leap)" ออกในทิศตรงกันข้ามคืออะไร?`,
+          subMobile: 'Weak Beat | Step ➔ Leap',
+          desc: 'ตรงกันข้ามกับ Appoggiatura ทุกประการ',
+          chords: [cI, cV6, cI],
+          answer: 'Escape Tone (E)',
+          options: shuffle([
+            { key: 'Escape Tone (E)', label: 'Escape Tone (E)' },
+            { key: 'Appoggiatura (App)', label: 'Appoggiatura (App)' },
+            { key: 'Retardation (R)', label: 'Retardation (R)' },
+            { key: 'Pedal Point (P)', label: 'Pedal Point (P)' }
+          ]),
+          explain: 'Escape Tone (E) เกิดในจังหวะเบา เข้าหาด้วยขั้น (Step) แล้วกระโดด (Leap) ออกในทิศทางตรงกันข้าม'
+        });
+      } else if (qMode === 8) {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 2: Anticipation (Ant)',
+          title: `ข้อที่ ${i + 1}: โน้ตที่ก้าวเป็นขั้นมาก่อนล่วงหน้าในจังหวะเบาเพื่อเป็นสมาชิกของคอร์ดถัดไปก่อนคอร์ดจะเปลี่ยนคืออะไร?`,
+          subMobile: 'Weak Beat | CT มาก่อนล่วงหน้า',
+          desc: 'ลำดับการเกิด CT – CT (มาก่อน)',
+          chords: [cI, cV6, cI],
+          answer: 'Anticipation (Ant)',
+          options: shuffle([
+            { key: 'Anticipation (Ant)', label: 'Anticipation (Ant)' },
+            { key: 'Suspension (S)', label: 'Suspension (S)' },
+            { key: 'Cambiata', label: 'Cambiata' },
+            { key: 'Passing Tone (PT)', label: 'Passing Tone (PT)' }
+          ]),
+          explain: 'Anticipation (Ant) คือโน้ต CT ที่มาก่อนล่วงหน้าในจังหวะเบาก่อนคอร์ดถัดไปจะเปลี่ยนตามมา'
+        });
+      } else {
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'หมวด 3 & 4: Pedal Point & Cambiata',
+          title: `ข้อที่ ${i + 1}: การไม่เปลี่ยนโน้ตในแนวเบส (ยืนเสียง Tonic/Dominant เดิม) แม้คอร์ดด้านบนจะเปลี่ยนไปแล้วเรียกว่าอะไร?`,
+          subMobile: 'ยืนเสียงเดิมในแนวเบส',
+          desc: 'ลำดับการเกิด CT – P – CT',
+          chords: [cI, cV6, cI],
+          answer: 'Pedal Point (P)',
+          options: shuffle([
+            { key: 'Pedal Point (P)', label: 'Pedal Point (P)' },
+            { key: 'Cambiata (Changing Tones)', label: 'Cambiata (Changing Tones)' },
+            { key: 'Escape Tone (E)', label: 'Escape Tone (E)' },
+            { key: 'Neighbor Tone (N)', label: 'Neighbor Tone (N)' }
+          ]),
+          explain: 'Pedal Point (P) คือการยืนโน้ตเสียงเดิมซ้ำในแนวเบส (มักเป็น Tonic หรือ Dominant) แม้คอร์ดด้านบนจะเปลี่ยนไปแล้ว'
+        });
+      }
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
+  }
+
   function generateQuestionsForTopic(topic, count = 10) {
     switch (topic) {
       case 'modes':        return genModesQuiz(count);
@@ -1623,6 +1815,7 @@
       case 'modulation':   return genModulationQuiz(count);
       case 'tension':      return genTensionQuiz(count);
       case 'scalemove':    return genScaleMoveQuiz(count);
+      case 'nct':          return genNctQuiz(count);
       default:             return genModesQuiz(count);
     }
   }
@@ -1756,17 +1949,17 @@
       vTreble.draw(context, trebleStave);
       vBass.draw(context, bassStave);
 
-      // วาดเลขโรมันพร้อมเลขพลิกกลับใต้บรรทัด Bass โดยคำนวณตำแหน่งไม่ให้ชนโน้ตเบส
+      // วาดเลขโรมันพร้อมเลขพลิกกลับใต้บรรทัด Bass โดยคำนวณตำแหน่งไม่ให้ชนโน้ตเบสและบรรทัด 5 เส้น
       const svg = container.querySelector('svg');
       if (svg) {
-        let bassBottomY = 216;
+        let bassBottomY = 226;
         try {
           const bb = bassNote.getBoundingBox();
           if (bb) bassBottomY = Math.max(bassBottomY, bb.getY() + bb.getH());
         } catch (e) {}
 
         const cx = bassNote.getAbsoluteX() + 7;
-        const baseY = Math.ceil(bassBottomY + 26);
+        const baseY = Math.ceil(bassBottomY + 32);
 
         // เลขโรมันอยู่ด้านซ้ายเล็กน้อย + เลขพลิกกลับซ้อนแนวตั้งด้านขวา (เหมือน Figured Bass + Roman Numeral)
         svg.appendChild(StaffRenderer.createSvgEl('text', {
@@ -1774,7 +1967,7 @@
           y: baseY + (q.figures.length > 1 ? 6 : 2),
           'text-anchor': 'end',
           'font-family': "Georgia, 'Times New Roman', serif",
-          'font-size': '22',
+          'font-size': '23',
           'font-weight': '700',
           fill: '#1e1b4b'
         }, q.romanBase));
@@ -1791,7 +1984,7 @@
           }, fig));
         });
 
-        const finalH = baseY + (q.figures.length > 1 ? 26 : 16);
+        const finalH = baseY + (q.figures.length > 1 ? 30 : 20);
         svg.setAttribute('height', String(finalH));
         svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalH}`);
       }

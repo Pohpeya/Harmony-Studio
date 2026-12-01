@@ -76,15 +76,15 @@ const ScaleMovePage = {
   finalizeSvg(container, width, bassNotesList, labelsList, highlightIdx = -1, highlightColor = '#7e22ce') {
     const svg = container.querySelector('svg');
     if (!svg) return;
-    let lowestY = 218;
+    let lowestY = 228;
     bassNotesList.forEach(sn => {
       try {
         const bb = sn.getBoundingBox();
         if (bb) lowestY = Math.max(lowestY, bb.getY() + bb.getH());
       } catch (e) {}
     });
-    const labelY = Math.ceil(lowestY + 24);
-    const finalH = labelY + 16;
+    const labelY = Math.ceil(lowestY + 30);
+    const finalH = labelY + 20;
 
     bassNotesList.forEach((sn, idx) => {
       const x = sn.getAbsoluteX() + 8;
@@ -92,10 +92,10 @@ const ScaleMovePage = {
       svg.appendChild(StaffRenderer.createSvgEl('text', {
         x, y: labelY,
         'text-anchor': 'middle',
-        'font-family': "'Plus Jakarta Sans', 'Prompt', sans-serif",
-        'font-size': isHi ? '13.5' : '12.5',
+        'font-family': "Georgia, 'Times New Roman', 'Noto Sans Thai', serif",
+        'font-size': isHi ? '15' : '14',
         'font-weight': '700',
-        fill: isHi ? highlightColor : '#1e293b'
+        fill: isHi ? highlightColor : '#1e1b4b'
       }, labelsList[idx] || ''));
     });
 
