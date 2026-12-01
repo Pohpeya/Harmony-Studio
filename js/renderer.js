@@ -127,7 +127,7 @@ class StaffRenderer {
     if (!this.container) return;
 
     if (typeof Vex === 'undefined' || !Vex.Flow) {
-      this.container.innerHTML = '<div style="padding:14px;color:#64748b;font-size:0.85rem;text-align:center;">กำลังโหลดบรรทัด 5 เส้น VexFlow...</div>';
+      this.container.innerHTML = '<div style="padding:14px;color:#64748b;font-size:0.85rem;text-align:center;">กำลังโหลดบรรทัด 5 เส้น...</div>';
       return;
     }
 
@@ -319,7 +319,7 @@ StaffRenderer.renderLessonExamples = function(containerId, examples, playFnName,
   if (!container || !Array.isArray(examples) || examples.length === 0) return;
 
   if (typeof Vex === 'undefined' || !Vex.Flow) {
-    container.innerHTML = '<div style="padding:12px;color:#64748b;font-size:0.85rem;">กำลังโหลด VexFlow...</div>';
+    container.innerHTML = '<div style="padding:12px;color:#64748b;font-size:0.85rem;">กำลังโหลดบรรทัด 5 เส้น...</div>';
     return;
   }
 

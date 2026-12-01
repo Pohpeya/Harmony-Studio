@@ -57,7 +57,8 @@
     melodicmodes: { title: 'Mode in Melodic Minor',       mode: 'mcq',   total: 10 },
     secdom:       { title: 'Secondary Dominant',          mode: 'mcq',   total: 10 },
     modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 },
-    tension:      { title: 'Tension Chords',              mode: 'mcq',   total: 10 }
+    tension:      { title: 'Tension Chords',              mode: 'mcq',   total: 10 },
+    scalemove:    { title: 'Scale Movement & Chords',     mode: 'mcq',   total: 10 }
   };
 
   // ==================== HELPERS ====================
@@ -1365,6 +1366,247 @@
     return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
+  // 14. SCALE MOVEMENT & CHORDS (12 คีย์, 10 ข้อ — Major/Minor ขาขึ้น-ขาลง, IV, IV7d, คืนเสียง Leading Note)
+  function genScaleMoveQuiz(count) {
+    const majKeys = shuffle(ALL_12_MAJOR_KEYS);
+    const minKeys = shuffle(ALL_12_MINOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const kmaj = majKeys[i % majKeys.length];
+      const kmin = minKeys[i % minKeys.length];
+      const majScale = buildMajorScale(kmaj, 4);
+      const minNat = buildMinorScale(kmin, 4, false);
+      const minHarm = buildMinorScale(kmin, 4, true);
+      const minMel = spellFromRoot(kmin.root, kmin.alter, 4, [0,2,3,5,7,9,11], [0,1,2,3,4,5,6]);
+      const qMode = i % 10;
+
+      if (qMode === 0) {
+        const chords = [
+          buildSATBChord(majScale, 0, { roman: 'I' }),
+          buildSATBChord(majScale, 4, { roman: 'V' }),
+          buildSATBChord(majScale, 0, { roman: 'I' }),
+          buildSATBChord(majScale, 3, { inv: 1, roman: 'IVb' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmaj.keyKey, keyLabel: kmaj.label,
+          badge: 'หมวด 1: Major Ascending',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${kmaj.label} เมื่อแนวทำนองเคลื่อนที่เป็นบันไดเสียงขาขึ้น คอร์ดประสานมักสลับระหว่างคอร์ดใด?`,
+          subMobile: `${kmaj.label} | บันไดเสียงขาขึ้น`,
+          desc: `สังเกตทางเดินคอร์ดรองรับบันไดเสียงขาขึ้นในคีย์ ${kmaj.label}`,
+          chords,
+          answer: 'I กับ V หรือ I กับ IV',
+          options: shuffle([
+            { key: 'I กับ V หรือ I กับ IV', label: 'I กับ V หรือ I กับ IV' },
+            { key: 'iii กับ vi เท่านั้น', label: 'iii กับ vi เท่านั้น' },
+            { key: 'ii° กับ vii° เท่านั้น', label: 'ii° กับ vii° เท่านั้น' },
+            { key: 'III+ กับ VI', label: 'III+ กับ VI' }
+          ]),
+          explain: 'ในคีย์ Major บันไดเสียงขาขึ้นมักใช้คอร์ดสลับกันระหว่าง I กับ V หรือ I กับ IV (รวมถึงรูปพลิกกลับ เช่น IVb)'
+        });
+      } else if (qMode === 1) {
+        const chords = [
+          buildSATBChord(majScale, 0, { roman: 'I' }),
+          buildSATBChord(majScale, 2, { roman: 'iii' }),
+          buildSATBChord(majScale, 5, { roman: 'vi' }),
+          buildSATBChord(majScale, 3, { roman: 'IV' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmaj.keyKey, keyLabel: kmaj.label,
+          badge: 'หมวด 1: Major Descending',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${kmaj.label} เมื่อแนวทำนองเคลื่อนที่เป็นบันไดเสียงขาลง บางครั้งนิยมเลือกใช้คอร์ดใดเข้ามาประสาน?`,
+          subMobile: `${kmaj.label} | บันไดเสียงขาลง`,
+          desc: `ทางเดินคอร์ดรองรับบันไดเสียงขาลงในคีย์ ${kmaj.label}`,
+          chords,
+          answer: 'iii และ vi',
+          options: shuffle([
+            { key: 'iii และ vi', label: 'iii และ vi' },
+            { key: 'IV⁷d และ III+', label: 'IV⁷d และ III+' },
+            { key: 'vii°⁷ และ V⁷/V', label: 'vii°⁷ และ V⁷/V' },
+            { key: 'iv และ VII', label: 'iv และ VII' }
+          ]),
+          explain: 'บันไดเสียงขาลงในคีย์ Major บางครั้งนิยมเลือกใช้คอร์ด iii และ vi เพื่อรองรับแนวโน้ตให้กลมกลืน'
+        });
+      } else if (qMode === 2) {
+        const chords = [
+          buildSATBChord(majScale, 1, { inv: 1, roman: 'iib' }),
+          buildSATBChord(majScale, 0, { inv: 2, roman: 'Ic' }),
+          buildSATBChord(majScale, 4, { roman: 'V' }),
+          buildSATBChord(majScale, 0, { roman: 'I' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmaj.keyKey, keyLabel: kmaj.label,
+          badge: 'หมวด 1: Major Cadence',
+          title: `ข้อที่ ${i + 1}: รูปแบบ Cadence มาตรฐานในคีย์ ${kmaj.label} สำหรับแนวขาลง และแนวขาขึ้น ตามลำดับคือข้อใด?`,
+          subMobile: `${kmaj.label} | Cadence ขาลง vs ขาขึ้น`,
+          desc: 'สังเกตทางเดินคอร์ดจบประโยค iib – Ic – V – I บน Grand Staff',
+          chords,
+          answer: 'ขาลง: iib–Ic–V–I | ขาขึ้น: IV–V–I',
+          options: shuffle([
+            { key: 'ขาลง: iib–Ic–V–I | ขาขึ้น: IV–V–I', label: 'ขาลง: iib–Ic–V–I | ขาขึ้น: IV–V–I' },
+            { key: 'ขาลง: IV–V–I | ขาขึ้น: iib–Ic–V–I', label: 'ขาลง: IV–V–I | ขาขึ้น: iib–Ic–V–I' },
+            { key: 'ขาลง: V–vi | ขาขึ้น: IV–I', label: 'ขาลง: V–vi | ขาขึ้น: IV–I' },
+            { key: 'ขาลง: iii–vi | ขาขึ้น: ii–IV', label: 'ขาลง: iii–vi | ขาขึ้น: ii–IV' }
+          ]),
+          explain: 'Cadence มาตรฐานในคีย์ Major ใช้ iib – Ic – V – I สำหรับแนวขาลง และ IV – V – I สำหรับแนวขาขึ้น'
+        });
+      } else if (qMode === 3) {
+        const n6 = formatNote(minNat[5], false);
+        const n7s = formatNote(minHarm[6], false);
+        out.push({
+          kind: 'mcq', renderType: 'scale', keyLabel: kmin.label,
+          badge: 'หมวด 2: Minor Ascending',
+          title: `ข้อที่ ${i + 1}: เหตุใดแนวทำนองในคีย์ ${kmin.label} จึงนิยมใช้ Melodic Minor แทน Harmonic Minor?`,
+          subMobile: `หลีกเลี่ยงคู่เสียง ${n6} → ${n7s}`,
+          desc: `สังเกตขั้นคู่ระหว่างขั้นที่ 6 (${n6}) กับขั้นที่ 7 (${n7s}) ใน Harmonic Minor`,
+          notes: [...minHarm, { ...minHarm[0], octave: minHarm[0].octave + 1 }],
+          halfSteps: [1, 4, 6],
+          answer: 'หลีกเลี่ยง Augmented 2nd ระหว่างขั้นที่ 6–7',
+          options: shuffle([
+            { key: 'หลีกเลี่ยง Augmented 2nd ระหว่างขั้นที่ 6–7', label: 'หลีกเลี่ยง Augmented 2nd ระหว่างขั้นที่ 6–7' },
+            { key: 'Harmonic Minor ไม่มี Leading Note', label: 'Harmonic Minor ไม่มี Leading Note' },
+            { key: 'Harmonic Minor ใช้ได้เฉพาะแนวเบส', label: 'Harmonic Minor ใช้ได้เฉพาะแนวเบส' },
+            { key: 'Melodic Minor ไม่มีเครื่องหมายแปลงเสียง', label: 'Melodic Minor ไม่มีเครื่องหมายแปลงเสียง' }
+          ]),
+          explain: `Harmonic Minor มีขั้นคู่ Augmented 2nd ระหว่างขั้นที่ 6 (${n6}) และ 7 (${n7s}) ซึ่งร้องและเล่นยาก จึงนิยมใช้ Melodic Minor แทน`
+        });
+      } else if (qMode === 4) {
+        const cIvName = `${formatNote(minMel[3], false)} Major`;
+        const chords = [
+          buildSATBChord(minMel, 0, { inv: 1, roman: 'ib' }),
+          buildSATBChord(minMel, 3, { roman: 'IV' }),
+          buildSATBChord(minMel, 4, { is7th: true, roman: 'V⁷' }),
+          buildSATBChord(minMel, 0, { roman: 'i' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmin.keyKey, keyLabel: kmin.label,
+          badge: 'หมวด 2: iv ➔ IV (Major)',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${kmin.label} เมื่อแนวทำนองเคลื่อนที่ตาม Ascending Melodic Minor เรามักประสานโน้ตขั้นที่ 6 ด้วยคอร์ดใด?`,
+          subMobile: `${kmin.label} | ib – IV – V⁷ – i`,
+          desc: `ขั้นที่ 6 ถูกยกขึ้นครึ่งเสียง ทำให้คอร์ดขั้นที่ 4 เปลี่ยนเป็น ${cIvName}`,
+          chords,
+          answer: 'ปรับคอร์ด iv เป็น IV (Major)',
+          options: shuffle([
+            { key: 'ปรับคอร์ด iv เป็น IV (Major)', label: 'ปรับคอร์ด iv เป็น IV (Major)' },
+            { key: 'ใช้คอร์ด VI (Major) เสมอ', label: 'ใช้คอร์ด VI (Major) เสมอ' },
+            { key: 'ใช้คอร์ด III (Relative Major)', label: 'ใช้คอร์ด III (Relative Major)' },
+            { key: 'ใช้คอร์ด v (Minor Dominant)', label: 'ใช้คอร์ด v (Minor Dominant)' }
+          ]),
+          explain: `เมื่อยกขั้นที่ 6 ขึ้นใน Ascending Melodic Minor ของคีย์ ${kmin.label} จึงนิยมปรับคอร์ด iv ให้เป็น IV (${cIvName})`
+        });
+      } else if (qMode === 5) {
+        const ivRoot = formatNote(minMel[3], false);
+        const iv7th = formatNote(minMel[2], false);
+        const chords = [
+          buildSATBChord(minMel, 0, { inv: 1, roman: 'ib' }),
+          buildSATBChord(minMel, 3, { is7th: true, inv: 3, roman: 'IV⁷d' }),
+          buildSATBChord(minMel, 6, { inv: 1, roman: 'vii°b' }),
+          buildSATBChord(minMel, 0, { roman: 'i' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmin.keyKey, keyLabel: kmin.label,
+          badge: 'หมวด 2: คอร์ด IV⁷d',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${kmin.label} คอร์ด IV⁷d (พลิกกลับครั้งที่ 3 ของ ${ivRoot}7) มีโน้ตตัวใดอยู่ที่แนวเบส?`,
+          subMobile: `${kmin.label} | IV⁷d (พลิกกลับครั้งที่ 3)`,
+          desc: `สัญลักษณ์ 'd' หมายถึงพลิกกลับครั้งที่ 3 (4/2) ของคอร์ด ${ivRoot}7`,
+          chords,
+          answer: `โน้ต ${iv7th} (ตัวที่ 7 ของคอร์ด IV⁷)`,
+          options: shuffle([
+            { key: `โน้ต ${iv7th} (ตัวที่ 7 ของคอร์ด IV⁷)`, label: `โน้ต ${iv7th} (ตัวที่ 7 ของคอร์ด IV⁷)` },
+            { key: `โน้ต ${ivRoot} (Root ของคอร์ด IV⁷)`, label: `โน้ต ${ivRoot} (Root ของคอร์ด IV⁷)` },
+            { key: `โน้ต ${formatNote(minMel[5], false)} (3rd ของคอร์ด IV⁷)`, label: `โน้ต ${formatNote(minMel[5], false)} (3rd ของคอร์ด IV⁷)` },
+            { key: `โน้ต ${formatNote(minMel[0], false)} (5th ของคอร์ด IV⁷)`, label: `โน้ต ${formatNote(minMel[0], false)} (5th ของคอร์ด IV⁷)` }
+          ]),
+          explain: `สัญลักษณ์ 'd' คือพลิกกลับครั้งที่ 3 (4/2) จึงวางโน้ตตัวที่ 7 (${iv7th}) ไว้ที่แนวเบสต่อเนื่องจาก ib`
+        });
+      } else if (qMode === 6) {
+        out.push({
+          kind: 'mcq', renderType: 'scale', keyLabel: kmin.label,
+          badge: 'หมวด 3: Minor Descending',
+          title: `ข้อที่ ${i + 1}: เมื่อบันไดเสียง Melodic Minor ของคีย์ ${kmin.label} เคลื่อนที่ "ขาลง" โน้ตตัวที่ 7 และ 6 มีลักษณะอย่างไร?`,
+          subMobile: `${kmin.label} | Descending Melodic Minor`,
+          desc: 'สังเกตโน้ตขั้นที่ 7 และ 6 เมื่อไล่เสียงลง',
+          notes: [...minNat, { ...minNat[0], octave: minNat[0].octave + 1 }],
+          halfSteps: [1, 4],
+          answer: 'Minor 7th และ Minor 6th (เหมือน Natural Minor)',
+          options: shuffle([
+            { key: 'Minor 7th และ Minor 6th (เหมือน Natural Minor)', label: 'Minor 7th และ Minor 6th (เหมือน Natural Minor)' },
+            { key: 'Major 7th และ Major 6th (ยกเสียงทั้งคู่)', label: 'Major 7th และ Major 6th (ยกเสียงทั้งคู่)' },
+            { key: 'Augmented 6th และ Diminished 7th', label: 'Augmented 6th และ Diminished 7th' },
+            { key: 'Perfect 5th และ Augmented 4th', label: 'Perfect 5th และ Augmented 4th' }
+          ]),
+          explain: 'Melodic Minor ขาลงจะคืนค่าขั้นที่ 7 และ 6 ให้เป็น Minor 7th และ Minor 6th เหมือน Natural Minor'
+        });
+      } else if (qMode === 7) {
+        const ltName = formatNote(minHarm[6], false);
+        const chords = [
+          buildSATBChord(minNat, 0, { roman: 'i' }),
+          buildSATBChord(minNat, 2, { roman: 'III' }),
+          buildSATBChord(minNat, 3, { roman: 'iv' }),
+          buildSATBChord(minHarm, 4, { roman: `V (${ltName})` })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmin.keyKey, keyLabel: kmin.label,
+          badge: 'หมวด 3: คืนเสียง Leading Note',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${kmin.label} หลังผ่านคอร์ด III ในบันไดเสียงขาลง ควรทำอย่างไรเพื่อตอกย้ำคีย์หลัก?`,
+          subMobile: `${kmin.label} | i – III – iv – V`,
+          desc: `สังเกตคอร์ด V ที่นำโน้ต ${ltName} กลับเข้ามา`,
+          chords,
+          answer: `นำ Leading Note (${ltName}) กลับมาให้เร็วที่สุด`,
+          options: shuffle([
+            { key: `นำ Leading Note (${ltName}) กลับมาให้เร็วที่สุด`, label: `นำ Leading Note (${ltName}) กลับมาให้เร็วที่สุด` },
+            { key: 'คงโน้ตตัวที่ 7 แบบไมเนอร์ไว้จนจบเพลง', label: 'คงโน้ตตัวที่ 7 แบบไมเนอร์ไว้จนจบเพลง' },
+            { key: 'เปลี่ยนคอร์ด V เป็นคอร์ด v เสมอ', label: 'เปลี่ยนคอร์ด V เป็นคอร์ด v เสมอ' },
+            { key: 'จบเพลงด้วยคอร์ด III ทันที', label: 'จบเพลงด้วยคอร์ด III ทันที' }
+          ]),
+          explain: `หลังใช้โน้ตตัวที่ 7 แบบไมเนอร์ในคอร์ด III ควรนำ Leading Note (${ltName}) กลับมาในคอร์ด V ให้เร็วที่สุดเพื่อย้ำคีย์ ${kmin.label}`
+        });
+      } else if (qMode === 8) {
+        const chords = [
+          buildSATBChord(minMel, 3, { roman: 'IV' }),
+          buildSATBChord(minMel, 5, { roman: 'vi°' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmin.keyKey, keyLabel: kmin.label,
+          badge: 'หมวด 4: คอร์ดใน Melodic Minor',
+          title: `ข้อที่ ${i + 1}: ใน Ascending Melodic Minor คอร์ด Triad บนขั้นที่ 4 และขั้นที่ 6 มีคุณภาพเป็นอย่างไร?`,
+          subMobile: `${kmin.label} | ขั้นที่ 4 และขั้นที่ 6`,
+          desc: 'ทบทวนตารางเปรียบเทียบคอร์ด Triad ในบันไดเสียง Minor ทั้ง 3 รูปแบบ',
+          chords,
+          answer: 'ขั้นที่ 4 = Major (IV), ขั้นที่ 6 = Diminished (vi°)',
+          options: shuffle([
+            { key: 'ขั้นที่ 4 = Major (IV), ขั้นที่ 6 = Diminished (vi°)', label: 'ขั้นที่ 4 = Major (IV), ขั้นที่ 6 = Diminished (vi°)' },
+            { key: 'ขั้นที่ 4 = Minor (iv), ขั้นที่ 6 = Major (VI)', label: 'ขั้นที่ 4 = Minor (iv), ขั้นที่ 6 = Major (VI)' },
+            { key: 'ขั้นที่ 4 = Augmented, ขั้นที่ 6 = Minor', label: 'ขั้นที่ 4 = Augmented, ขั้นที่ 6 = Minor' },
+            { key: 'ขั้นที่ 4 = Diminished, ขั้นที่ 6 = Major', label: 'ขั้นที่ 4 = Diminished, ขั้นที่ 6 = Major' }
+          ]),
+          explain: 'การยกเสียงขั้นที่ 6 และ 7 ใน Ascending Melodic Minor ทำให้ขั้นที่ 4 เป็น Major (IV) และขั้นที่ 6 เป็น Diminished (vi°)'
+        });
+      } else {
+        const chords = [
+          buildSATBChord(minNat, 4, { roman: 'v (Nat)' }),
+          buildSATBChord(minHarm, 4, { roman: 'V (Harm/Mel)' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: kmin.keyKey, keyLabel: kmin.label,
+          badge: 'หมวด 4: เปรียบเทียบคอร์ดขั้นที่ 5',
+          title: `ข้อที่ ${i + 1}: คอร์ดขั้นที่ 5 ในคีย์ ${kmin.label} ทั้ง 3 รูปแบบบันไดเสียง Minor ต่างกันอย่างไร?`,
+          subMobile: `${kmin.label} | Natural vs Harmonic vs Melodic`,
+          desc: 'เปรียบเทียบคอร์ด v และ V ในบันไดเสียง Minor ทั้ง 3 แบบ',
+          chords,
+          answer: 'Natural = v (Minor) | Harmonic & Melodic ขาขึ้น = V (Major)',
+          options: shuffle([
+            { key: 'Natural = v (Minor) | Harmonic & Melodic ขาขึ้น = V (Major)', label: 'Natural = v (Minor) | Harmonic & Melodic ขาขึ้น = V (Major)' },
+            { key: 'ทั้ง 3 รูปแบบเป็น V (Major) เหมือนกันหมด', label: 'ทั้ง 3 รูปแบบเป็น V (Major) เหมือนกันหมด' },
+            { key: 'Natural และ Harmonic เป็น v | Melodic เป็น V', label: 'Natural และ Harmonic เป็น v | Melodic เป็น V' },
+            { key: 'Harmonic Minor เป็น v° (Diminished)', label: 'Harmonic Minor เป็น v° (Diminished)' }
+          ]),
+          explain: 'Natural Minor ไม่มี Leading Note ขั้นที่ 5 จึงเป็น v (Minor) ส่วน Harmonic และ Ascending Melodic Minor มี Leading Note ทำให้เป็น V (Major)'
+        });
+      }
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
+  }
+
   function generateQuestionsForTopic(topic, count = 10) {
     switch (topic) {
       case 'modes':        return genModesQuiz(count);
@@ -1380,6 +1622,7 @@
       case 'secdom':       return genSecDomQuiz(count);
       case 'modulation':   return genModulationQuiz(count);
       case 'tension':      return genTensionQuiz(count);
+      case 'scalemove':    return genScaleMoveQuiz(count);
       default:             return genModesQuiz(count);
     }
   }

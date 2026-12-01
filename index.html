@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261202a">
+  <link rel="stylesheet" href="css/style.css?v=20261202b">
 </head>
 <body class="is-home">
 
@@ -52,6 +52,7 @@
         <button class="nav-pill" data-view="secdom" onclick="window.switchAppView('secdom')">⚡ Secondary Dominant</button>
         <button class="nav-pill" data-view="modulation" onclick="window.switchAppView('modulation')">🔀 Modulation</button>
         <button class="nav-pill" data-view="tension" onclick="window.switchAppView('tension')">✨ Tension Chords</button>
+        <button class="nav-pill" data-view="scalemove" onclick="window.switchAppView('scalemove')">📈 Scale Movement &amp; Chords</button>
       </div>
     </nav>
   </header>
@@ -170,6 +171,13 @@
             </div>
             <span class="menu-card-cta" style="background: #7c3aed;">เลือก →</span>
           </button>
+
+          <button type="button" class="menu-card" onclick="window.switchAppView('scalemove')">
+            <div class="menu-card-main">
+              <h3>6. Scale Movement &amp; Chords</h3>
+            </div>
+            <span class="menu-card-cta" style="background: #0284c7;">เลือก →</span>
+          </button>
         </div>
       </div>
     </div>
@@ -220,14 +228,14 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Chordtone โน้ตในคอร์ด (VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Chordtone โน้ตในคอร์ด</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกเขียนโน้ต Triad และ 7th Chord บนบรรทัด 5 เส้น VexFlow พร้อมฟังเสียงและดูเฉลยบนบรรทัด</div>
+            <div class="question-banner-subtitle">ฝึกเขียนโน้ต Triad และ 7th Chord บนบรรทัด 5 เส้น พร้อมฟังเสียงและดูเฉลยบนบรรทัด</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=chords" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -312,14 +320,14 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Inversion การพลิกกลับของคอร์ด (VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Inversion การพลิกกลับของคอร์ด</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกเขียนคอร์ดพลิกกลับ 6, 6/4, 6/5, 4/3, 4/2 บนบรรทัด 5 เส้น VexFlow ในหน้าเดียวไม่เลื่อน</div>
+            <div class="question-banner-subtitle">ฝึกเขียนคอร์ดพลิกกลับ 6, 6/4, 6/5, 4/3, 4/2 บนบรรทัด 5 เส้น ในหน้าเดียวไม่เลื่อน</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=inversions" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -491,14 +499,14 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Major Mode (VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Major Mode</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกวิเคราะห์และฟังเสียง Ionian – Locrian บนบรรทัด 5 เส้น VexFlow ในหน้าเดียวไม่เลื่อน</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์และฟังเสียง Ionian – Locrian บนบรรทัด 5 เส้น ในหน้าเดียวไม่เลื่อน</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=modes" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -788,14 +796,14 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Diatonic Substitution &amp; Chord Spelling (VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Diatonic Substitution &amp; Chord Spelling</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกวิเคราะห์การแทนคอร์ดและการสะกดโน้ตคอร์ดบนบรรทัด 5 เส้น VexFlow</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์การแทนคอร์ดและการสะกดโน้ตคอร์ดบนบรรทัด 5 เส้น</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=diatonicsub" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -963,12 +971,12 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Cadence (Grand Staff VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Cadence (Grand Staff)</span>
             </div>
             <div class="question-banner-subtitle">ฝึกฟังและวิเคราะห์ PAC, IAC, Plagal, Half และ Deceptive Cadence บน Grand Staff</div>
           </div>
@@ -1042,14 +1050,14 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Minor Scale (VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Minor Scale</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกแยก Natural, Harmonic และ Melodic Minor บนบรรทัด 5 เส้น VexFlow</div>
+            <div class="question-banner-subtitle">ฝึกแยก Natural, Harmonic และ Melodic Minor บนบรรทัด 5 เส้น</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=minorscale" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -1082,14 +1090,14 @@
         <div id="mm-modes-list"></div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Mode in Melodic Minor (VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Mode in Melodic Minor</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกวิเคราะห์และฟังเสียง 7 โหมดใน Melodic Minor บนบรรทัด 5 เส้น VexFlow</div>
+            <div class="question-banner-subtitle">ฝึกวิเคราะห์และฟังเสียง 7 โหมดใน Melodic Minor บนบรรทัด 5 เส้น</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=melodicmodes" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -1344,12 +1352,12 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Basic Four-Part Writing (Grand Staff VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Basic Four-Part Writing (Grand Staff)</span>
             </div>
             <div class="question-banner-subtitle">ฝึกวิเคราะห์ Spacing, Open/Close Voicing, Doubling และทิศทางการเคลื่อนไหวบน Grand Staff</div>
           </div>
@@ -1519,12 +1527,12 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Dominant 7th (V⁷) &amp; vii° (Grand Staff VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Dominant 7th (V⁷) &amp; vii° (Grand Staff)</span>
             </div>
             <div class="question-banner-subtitle">ฝึกวิเคราะห์การคลี่คลาย V⁷, การพลิกกลับ V⁶₅/V⁴₃/V⁴₂ และคอร์ด vii° บน Grand Staff</div>
           </div>
@@ -1579,12 +1587,12 @@
         </div>
       </div>
 
-            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+            <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Secondary Dominant (Grand Staff VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Secondary Dominant (Grand Staff)</span>
             </div>
             <div class="question-banner-subtitle">ฝึกวิเคราะห์คู่คอร์ด V/x และ V⁷/x บน Grand Staff พร้อมฟังเสียง</div>
           </div>
@@ -1736,7 +1744,7 @@
           </div>
         </div>
 
-        <!-- 3. ตารางคู่ Chromatic Mediant ตามคีย์ที่เลือก + บรรทัด VexFlow -->
+        <!-- 3. ตารางคู่ Chromatic Mediant ตามคีย์ที่เลือก + บรรทัด -->
         <div id="mod-cm-table" style="margin-bottom:10px;"></div>
         <div id="mod-cm-staff" style="background:#ffffff; border:1px solid #e9d5ff; border-radius:10px; padding:10px; margin-bottom:12px;"></div>
 
@@ -1747,12 +1755,12 @@
         </div>
       </div>
 
-      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen) -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Modulation (10 ข้อ • สุ่ม 12 คีย์ • VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Modulation (10 ข้อ • สุ่ม 12 คีย์)</span>
             </div>
             <div class="question-banner-subtitle">ครอบคลุมทุกหมวด: Closely Related Keys, Pivot Chord, Altered Chord, Chromatic Mediant, Sequence, Direct Modulation และขั้นตอนการวิเคราะห์ 3 ขั้นตอน</div>
           </div>
@@ -1931,18 +1939,183 @@
         </div>
       </div>
 
-      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก (Single-Screen VexFlow) -->
+      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก -->
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด Tension Chords (10 ข้อ • สุ่ม 12 คีย์ • VexFlow)</span>
+              <span>🎯 แบบฝึกหัด Tension Chords (10 ข้อ • สุ่ม 12 คีย์)</span>
             </div>
             <div class="question-banner-subtitle">ทดสอบการสะกดโน้ตคอร์ด 9, 11, 13 กฎ "ไม่มี 7 = ADD" และรูปแบบการตัดโน้ต (no) พร้อมฟังเสียงคอร์ด</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=tension" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
               <span>𝄞 เริ่มทำแบบฝึกหัด Tension Chords</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 15: SCALE MOVEMENT & CHORDS (SEMESTER 2 - บทที่ 6)                -->
+  <!-- ===================================================================== -->
+  <section id="view-scalemove" class="view-section">
+    <div class="lab-container">
+      <!-- หมวดที่ 1: Scale Movement in a Major Key -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>📈 หมวดที่ 1: การเคลื่อนที่ของบันไดเสียงในคีย์ Major (Scale Movement in a Major Key)</span>
+        </div>
+
+        <div class="theory-table-wrap" style="margin-bottom: 14px;">
+          <table class="theory-table">
+            <thead>
+              <tr>
+                <th>รูปแบบการเคลื่อนที่</th>
+                <th>หลักการเลือกคอร์ดประสาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. บันไดเสียงขาขึ้น (Ascending)</strong></td><td>คอร์ดประสานมักสลับไปมาระหว่าง <strong>I กับ V</strong> หรือ <strong>I กับ IV</strong> (รวมถึงรูปพลิกกลับ เช่น <code>IVb</code>)</td></tr>
+              <tr><td><strong>2. บันไดเสียงขาลง (Descending)</strong></td><td>บางครั้งนิยมเลือกใช้คอร์ด <strong>iii</strong> และ <strong>vi</strong> เข้ามาช่วยรองรับแนวโน้ตให้กลมกลืนยิ่งขึ้น</td></tr>
+              <tr><td><strong>3. รูปแบบจุดพักเพลง (Cadences)</strong></td><td>มักเริ่มจาก <strong>Ib</strong> หรือ <strong>VI</strong> แล้วตามด้วย <strong>iib – Ic – V – I</strong> (แนวขาลง) หรือ <strong>IV – V – I</strong> (แนวขาขึ้น)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#334155; margin-bottom:14px;">
+          <strong>📌 สัญลักษณ์การพลิกกลับแบบอังกฤษ (Roman Numerals):</strong>
+          <code>a (ไม่เขียน)</code> = Root Position (5/3) &nbsp;•&nbsp;
+          <code>b</code> = พลิกกลับครั้งที่ 1 (6) &nbsp;•&nbsp;
+          <code>c</code> = พลิกกลับครั้งที่ 2 (6/4) &nbsp;•&nbsp;
+          <code>d</code> = พลิกกลับครั้งที่ 3 (4/2)
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#0f172a; font-size:0.94rem;">ตัวอย่างบทเพลง: Piae Cantiones (1582) — Key of D Major</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.scaleMovePage.playDemo('majorScale')">🔊 ฟังเสียงตัวอย่าง (D Major)</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px; line-height:1.6;">
+            สังเกตแนว Soprano ที่ไล่บันไดเสียงขาขึ้น <strong>F♯ – G – A – B</strong> โดยใช้คอร์ดสลับกันระหว่าง <code>I – V – I – IVb</code> ก่อนเข้าจุดพัก <code>Ic – V – I</code>
+          </p>
+          <div id="sm-staff-major" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px;"></div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 2: Ascending Melodic Minor -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>⬆️ หมวดที่ 2: บันไดเสียงไมเนอร์ขาขึ้น (Ascending Melodic Minor)</span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 12px; line-height:1.65;">
+          ในคีย์ Minor แนวทำนองมักใช้บันไดเสียง <strong>Melodic Minor</strong> แทน Harmonic Minor เพราะ Harmonic Minor มีขั้นคู่ <strong>Augmented 2nd (คู่ 2 อ็อกเมนเต็ด)</strong> ระหว่างขั้นที่ 6 กับ 7 (เช่น <code>E♭</code> ไป <code>F♯</code> ในคีย์ g minor) ที่ขับร้องและเล่นได้ยาก
+        </p>
+
+        <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:0.86rem; color:#334155; line-height:1.6;">
+          <strong style="color:#6b21a8;">📌 หลักการสำคัญ: ยกเสียงตัวที่ 6 และ 7 ขึ้น ➔ เปลี่ยนคอร์ด iv (Minor) เป็น IV (Major)</strong><br>
+          เมื่อบันไดเสียง Melodic Minor เคลื่อนที่ขาขึ้น โน้ตตัวที่ 6 และ 7 จะถูกยกสูงขึ้นครึ่งเสียง ส่งผลให้เวลาใส่คอร์ดประสานให้โน้ตตัวที่ 6 เรามักปรับคอร์ด <strong>iv (Minor)</strong> ให้กลายเป็นคอร์ด <strong>IV (Major)</strong>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#0f172a; font-size:0.94rem;">ตัวอย่างในคีย์ g minor: <code>g: ib – IV – V⁷ – i</code></strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.scaleMovePage.playDemo('minorAsc')">🔊 ฟังเสียง g: ib – IV – V⁷ – i</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px; line-height:1.6;">
+            สังเกตแนว Alto ไล่บันไดเสียงไมเนอร์ขาขึ้น <strong>D – E♮ – F♯ – G</strong> โดยโน้ต <strong>E♮</strong> (ขั้นที่ 6 ยกเสียง) ถูกประสานด้วยคอร์ด <strong>IV (C Major)</strong>
+          </p>
+          <div id="sm-staff-minor-asc" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px;"></div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#0f172a; font-size:0.94rem;">ตัวอย่างเพิ่มเติม (Bach Chorale R228): การใช้คอร์ด <code>IV⁷d</code> ในคีย์ a minor</strong>
+            <button type="button" class="btn btn-success btn-sm" onclick="window.scaleMovePage.playDemo('minorIv7d')">🔊 ฟังเสียง a: ib – IV⁷d – vii°b – i</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px; line-height:1.6;">
+            ในคีย์ a minor คอร์ด <strong>IV⁷</strong> (D7: D – F♯ – A – C) เมื่อพลิกกลับครั้งที่ 3 (<strong>IV⁷d</strong>) จะวางโน้ต <strong>C</strong> ไว้ที่แนวเบสต่อเนื่องจากคอร์ด <code>ib</code> ก่อนเคลื่อนลงสู่ <code>B</code> (<code>vii°b</code>) และ <code>A</code> (<code>i</code>)
+          </p>
+          <div id="sm-staff-minor-iv7d" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px;"></div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 3: Descending Melodic Minor -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>⬇️ หมวดที่ 3: บันไดเสียงไมเนอร์ขาลง (Descending Melodic Minor)</span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#334155; margin:0 0 12px; line-height:1.65;">
+          เมื่อบันไดเสียง Melodic Minor เคลื่อนที่<strong>ขาลง</strong> โน้ตตัวที่ 7 และตัวที่ 6 จะลดเสียงลงมาเป็น <strong>Minor 7th</strong> และ <strong>Minor 6th</strong> (เหมือน Natural Minor เช่น <code>G – F♮ – E♭ – D</code> ในคีย์ g minor) ซึ่งมักทำให้เกิดคอร์ด <strong>III (Relative Major)</strong> เช่น คอร์ด <code>B♭ Major</code> ในคีย์ g minor — และหลังจากผ่านโน้ตตัวที่ 7 แบบไมเนอร์แล้ว ควรนำ <strong>Leading Note ที่ติดชาร์ป (F♯)</strong> กลับเข้ามาให้เร็วที่สุดเพื่อตอกย้ำคีย์หลัก
+        </p>
+
+        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#881337; font-size:0.94rem;">ตัวอย่างในคีย์ g minor: <code>g: i – III – iv – V</code></strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.scaleMovePage.playDemo('minorDesc')">🔊 ฟังเสียง g: i – III – iv – V</button>
+          </div>
+          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px; line-height:1.6;">
+            แนว Soprano ไล่เสียงลง <strong>B♭ – F♮ – E♭ – D</strong> (โน้ต <strong>F♮</strong> อยู่ในคอร์ด <code>III = B♭ Major</code>) จากนั้นคอร์ด <strong>V (D Major)</strong> นำ <strong>F♯</strong> กลับมาทันทีเพื่อย้ำคีย์ g minor
+          </p>
+          <div id="sm-staff-minor-desc" style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:10px;"></div>
+        </div>
+      </div>
+
+      <!-- หมวดที่ 4: ตารางเปรียบเทียบคอร์ด Triad ในบันไดเสียง Minor ทั้ง 3 รูปแบบ -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>📋 หมวดที่ 4: ตารางเปรียบเทียบคอร์ด Triad ในบันไดเสียง Minor ทั้ง 3 รูปแบบ (ตัวอย่างใน c minor)</span>
+        </div>
+
+        <div class="theory-table-wrap">
+          <table class="theory-table">
+            <thead>
+              <tr>
+                <th>รูปแบบบันไดเสียง</th>
+                <th>I</th>
+                <th>II</th>
+                <th>III</th>
+                <th>IV</th>
+                <th>V</th>
+                <th>VI</th>
+                <th>VII</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Natural Minor</strong><br><span style="font-size:0.78rem; color:#64748b;">C D E♭ F G A♭ B♭</span></td>
+                <td><code>i</code></td><td><code>ii°</code></td><td><code>III</code></td><td><code>iv</code></td><td><code>v</code></td><td><code>VI</code></td><td><code>VII</code></td>
+              </tr>
+              <tr>
+                <td><strong>Harmonic Minor</strong><br><span style="font-size:0.78rem; color:#4338ca;">C D E♭ F G A♭ <strong>B♮</strong></span></td>
+                <td><code>i</code></td><td><code>ii°</code></td><td><code>III+</code></td><td><code>iv</code></td><td><strong style="color:#4338ca;">V</strong></td><td><code>VI</code></td><td><strong style="color:#4338ca;">vii°</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Melodic Minor (ขาขึ้น)</strong><br><span style="font-size:0.78rem; color:#7e22ce;">C D E♭ F G <strong>A♮ B♮</strong></span></td>
+                <td><code>i</code></td><td><code>ii</code></td><td><code>III+</code></td><td><strong style="color:#7e22ce;">IV</strong></td><td><strong style="color:#7e22ce;">V</strong></td><td><strong style="color:#7e22ce;">vi°</strong></td><td><strong style="color:#7e22ce;">vii°</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ลิงก์ไปหน้าแบบฝึกหัดแยก -->
+      <div class="card">
+        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
+          <div>
+            <div class="question-banner-title">
+              <span>🎯 แบบฝึกหัด Scale Movement &amp; Chords (10 ข้อ • สุ่ม 12 คีย์)</span>
+            </div>
+            <div class="question-banner-subtitle">ทดสอบการใส่คอร์ดในบันไดเสียง Major และ Minor (ขาขึ้น/ขาลง) การเปลี่ยน iv เป็น IV การใช้ IV⁷d และการคืนเสียง Leading Note</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="quiz.html?topic=scalemove" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Scale Movement</span>
               <span>→</span>
             </a>
           </div>
@@ -1994,7 +2167,7 @@
       </div>
     </div>
 
-        <!-- ลิงก์ไปหน้าแบบฝึกหัด Root Position Part Writing (แยกหน้า Single-Screen VexFlow) -->
+        <!-- ลิงก์ไปหน้าแบบฝึกหัด Root Position Part Writing (แยกหน้า Single-Screen) -->
     <div class="lab-container" style="padding-top: 20px;">
       <div class="card">
         <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
@@ -2002,7 +2175,7 @@
             <div class="question-banner-title">
               <span>🎯 แบบฝึกหัดเขียนประสานเสียง 4 แนว (Root Position Part Writing)</span>
             </div>
-            <div class="question-banner-subtitle">ฝึกเขียนแนว Soprano, Alto, Tenor บน Grand Staff VexFlow พร้อมระบบตรวจกฎ 4 แนวอัตโนมัติ (Parallel 5th/8ve, Spacing, Chord Tones) ในหน้าเดียวไม่เลื่อน</div>
+            <div class="question-banner-subtitle">ฝึกเขียนแนว Soprano, Alto, Tenor บน Grand Staff พร้อมระบบตรวจกฎ 4 แนวอัตโนมัติ (Parallel 5th/8ve, Spacing, Chord Tones) ในหน้าเดียวไม่เลื่อน</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="quiz.html?topic=partwriting" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
@@ -2039,19 +2212,20 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/vexflow.js?v=20261202a"></script>
-  <script src="js/theory.js?v=20261202a"></script>
-  <script src="js/rules.js?v=20261202a"></script>
-  <script src="js/renderer.js?v=20261202a"></script>
-  <script src="js/audio.js?v=20261202a"></script>
-  <script src="js/presets.js?v=20261202a"></script>
-  <script src="js/chords-lab.js?v=20261202a"></script>
-  <script src="js/cadence-lab.js?v=20261202a"></script>
-  <script src="js/theory-pages.js?v=20261202a"></script>
-  <script src="js/theory-pages-advanced.js?v=20261202a"></script>
-  <script src="js/basic4part-page.js?v=20261202a"></script>
-  <script src="js/dom7-page.js?v=20261202a"></script>
-  <script src="js/tension-page.js?v=20261202a"></script>
-  <script src="js/app.js?v=20261202a"></script>
+  <script src="js/vexflow.js?v=20261202b"></script>
+  <script src="js/theory.js?v=20261202b"></script>
+  <script src="js/rules.js?v=20261202b"></script>
+  <script src="js/renderer.js?v=20261202b"></script>
+  <script src="js/audio.js?v=20261202b"></script>
+  <script src="js/presets.js?v=20261202b"></script>
+  <script src="js/chords-lab.js?v=20261202b"></script>
+  <script src="js/cadence-lab.js?v=20261202b"></script>
+  <script src="js/theory-pages.js?v=20261202b"></script>
+  <script src="js/theory-pages-advanced.js?v=20261202b"></script>
+  <script src="js/basic4part-page.js?v=20261202b"></script>
+  <script src="js/dom7-page.js?v=20261202b"></script>
+  <script src="js/tension-page.js?v=20261202b"></script>
+  <script src="js/scalemove-page.js?v=20261202b"></script>
+  <script src="js/app.js?v=20261202b"></script>
 </body>
 </html>

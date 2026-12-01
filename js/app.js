@@ -702,7 +702,8 @@ window.TOPIC_PAGES = [
   { id: 'melodicmodes', label: '🎼 Mode in Melodic minor' },
   { id: 'secdom', label: '⚡ Secondary Dominant' },
   { id: 'modulation', label: '🔀 Modulation' },
-  { id: 'tension', label: '✨ Tension Chords' }
+  { id: 'tension', label: '✨ Tension Chords' },
+  { id: 'scalemove', label: '📈 Scale Movement & Chords' }
 ];
 
 window.renderTopicBottomNav = function(viewName) {
@@ -869,6 +870,11 @@ window.addEventListener('DOMContentLoaded', () => {
   if (typeof TensionPage !== 'undefined') {
     window.tensionPage = window.TensionPage;
     window.tensionPage.init();
+  }
+
+  if (typeof ScaleMovePage !== 'undefined') {
+    window.scaleMovePage = window.ScaleMovePage;
+    window.scaleMovePage.init();
   }
 
   const hashView = (window.location.hash || '').replace(/^#/, '').trim();
