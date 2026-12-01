@@ -7,13 +7,13 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- VexFlow 4.2.2 Local Bundle -->
-  <script src="js/vexflow.js?v=20261201b"></script>
+  <script src="js/vexflow.js?v=20261201c"></script>
   <!-- Core Music Theory, Rules & Audio Engine -->
-  <script src="js/theory.js?v=20261201b"></script>
-  <script src="js/rules.js?v=20261201b"></script>
-  <script src="js/audio.js?v=20261201b"></script>
-  <script src="js/renderer.js?v=20261201b"></script>
-  <script src="js/presets.js?v=20261201b"></script>
+  <script src="js/theory.js?v=20261201c"></script>
+  <script src="js/rules.js?v=20261201c"></script>
+  <script src="js/audio.js?v=20261201c"></script>
+  <script src="js/renderer.js?v=20261201c"></script>
+  <script src="js/presets.js?v=20261201c"></script>
   <!-- Google Fonts: Inter & Noto Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,6 +60,14 @@
       word-break: break-word;
     }
     .choice-btn:active { transform: scale(0.98); }
+    @keyframes popBounce {
+      0% { transform: scale(0.82); opacity: 0; }
+      65% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 h-[100dvh] flex flex-col overflow-hidden select-none">
@@ -97,7 +105,7 @@
           <span>ฟัง</span>
         </button>
         <div class="bg-slate-100 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-semibold text-slate-700">
-          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">5</span>
+          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">10</span>
         </div>
         <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-bold text-emerald-700">
           <span id="score-display">0</span> คะแนน
@@ -111,18 +119,18 @@
 
     <!-- Top / Left Panel: Compact VexFlow Staff Viewport -->
     <section class="flex-1 min-h-0 lg:col-span-7 bg-white lg:rounded-2xl border-b lg:border border-slate-200 lg:shadow-sm px-3 py-2 lg:p-5 flex flex-col justify-between relative overflow-hidden">
-      <!-- Question Prompt -->
+      <!-- Question Prompt (Wraps onto new lines if long) -->
       <div class="flex items-start justify-between gap-2 pb-1 lg:pb-3 lg:border-b lg:border-slate-100 shrink-0">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="q-badge" class="inline-block px-2 py-0.5 rounded text-[10px] lg:text-xs font-bold bg-indigo-50 text-indigo-700 shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start gap-1.5 flex-wrap">
+            <span id="q-badge" class="inline-block px-2 py-0.5 rounded text-[10px] lg:text-xs font-bold bg-indigo-50 text-indigo-700 shrink-0 mt-0.5">
               แบบฝึกหัด
             </span>
-            <h2 id="q-title" class="text-xs sm:text-sm lg:text-base font-bold text-slate-900 truncate">
+            <h2 id="q-title" class="text-xs sm:text-sm lg:text-base font-bold text-slate-900 leading-snug break-words">
               กำลังโหลดโจทย์...
             </h2>
           </div>
-          <p id="q-desc" class="hidden lg:block text-xs lg:text-sm text-slate-600 mt-1 line-clamp-2"></p>
+          <p id="q-desc" class="hidden lg:block text-xs lg:text-sm text-slate-600 mt-1 leading-snug break-words"></p>
         </div>
         <button id="btn-play-desktop" type="button"
           class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold shrink-0 transition">
@@ -252,6 +260,29 @@
     </section>
   </main>
 
+  <!-- Vibrant Pass / Fail Result Pop-up Modal -->
+  <div id="result-popup" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div id="result-popup-card" class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 animate-pop text-center">
+      <div id="result-popup-header" class="px-5 py-5 text-white">
+        <div id="result-popup-emoji" class="text-4xl mb-1.5 drop-shadow-sm">🎉</div>
+        <h3 id="result-popup-title" class="text-xl font-extrabold tracking-tight">ยอดเยี่ยม! ผ่านข้อนี้แล้ว!</h3>
+      </div>
+      <div class="p-5">
+        <p id="result-popup-detail" class="text-sm text-slate-700 leading-relaxed mb-5 break-words"></p>
+        <div class="flex flex-col gap-2">
+          <button id="btn-popup-next" type="button"
+            class="w-full py-3 px-5 rounded-xl font-bold text-sm text-white shadow-md transition">
+            ข้อถัดไป ➔
+          </button>
+          <button id="btn-popup-inspect" type="button"
+            class="w-full py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            ดูบรรทัด 5 เส้น / เฉลย
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Final Summary Modal -->
   <div id="summary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center">
@@ -283,6 +314,6 @@
   </div>
 
   <!-- Unified Quiz Engine -->
-  <script src="js/quiz-app.js?v=20261201b"></script>
+  <script src="js/quiz-app.js?v=20261201c"></script>
 </body>
 </html>

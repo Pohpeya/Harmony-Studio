@@ -31,6 +31,14 @@
         max-height: 290px;
       }
     }
+    @keyframes popBounce {
+      0% { transform: scale(0.82); opacity: 0; }
+      65% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 h-[100dvh] lg:min-h-screen lg:h-auto flex flex-col overflow-hidden lg:overflow-auto select-none">
@@ -68,7 +76,7 @@
           <span>ฟัง</span>
         </button>
         <div class="bg-slate-100 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-semibold text-slate-700">
-          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">5</span>
+          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">10</span>
         </div>
         <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-bold text-emerald-700">
           <span id="score-display">0</span> คะแนน
@@ -84,16 +92,16 @@
     <section class="flex-1 min-h-0 lg:flex-none lg:col-span-7 bg-white lg:rounded-2xl border-b lg:border border-slate-200 lg:shadow-sm px-3 py-2 lg:p-5 flex flex-col justify-between relative">
       <!-- Question Prompt (Compact on Mobile, Full on Desktop) -->
       <div class="flex items-start justify-between gap-2 pb-1 lg:pb-3 lg:border-b lg:border-slate-100 shrink-0">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span id="q-badge" class="inline-block px-2 py-0.5 rounded text-[10px] lg:text-xs font-bold bg-indigo-50 text-indigo-700">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start gap-1.5 flex-wrap">
+            <span id="q-badge" class="inline-block px-2 py-0.5 rounded text-[10px] lg:text-xs font-bold bg-indigo-50 text-indigo-700 shrink-0 mt-0.5">
               Triad - 1st Inversion
             </span>
-            <h2 id="q-title" class="text-xs sm:text-sm lg:text-lg font-bold text-slate-900 truncate">
+            <h2 id="q-title" class="text-xs sm:text-sm lg:text-lg font-bold text-slate-900 leading-snug break-words">
               ข้อที่ 1: คอร์ด I⁶ ในคีย์ C Major
             </h2>
           </div>
-          <p id="q-desc" class="hidden lg:block text-sm text-slate-600 mt-1">
+          <p id="q-desc" class="hidden lg:block text-sm text-slate-600 mt-1 leading-snug break-words">
             คีย์ C Major | โน้ตเบสคือ E3 มีเลขกำกับ 6 (พลิกกลับครั้งที่ 1) จงวางโน้ตอีก 3 แนวให้ครบองค์ประกอบคอร์ด
           </p>
         </div>
@@ -196,6 +204,29 @@
 
   </main>
 
+  <!-- Vibrant Pass / Fail Result Pop-up Modal -->
+  <div id="result-popup" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div id="result-popup-card" class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 animate-pop text-center">
+      <div id="result-popup-header" class="px-5 py-5 text-white">
+        <div id="result-popup-emoji" class="text-4xl mb-1.5 drop-shadow-sm">🎉</div>
+        <h3 id="result-popup-title" class="text-xl font-extrabold tracking-tight">ยอดเยี่ยม! ผ่านข้อนี้แล้ว!</h3>
+      </div>
+      <div class="p-5">
+        <p id="result-popup-detail" class="text-sm text-slate-700 leading-relaxed mb-5 break-words"></p>
+        <div class="flex flex-col gap-2">
+          <button id="btn-popup-next" type="button"
+            class="w-full py-3 px-5 rounded-xl font-bold text-sm text-white shadow-md transition">
+            ข้อถัดไป ➔
+          </button>
+          <button id="btn-popup-inspect" type="button"
+            class="w-full py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            ดูบรรทัด 5 เส้น / เฉลย
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Final Summary Modal -->
   <div id="summary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center">
@@ -203,12 +234,12 @@
         🎓
       </div>
       <h2 class="text-2xl font-bold text-slate-900 mb-1">สรุปผลการทำข้อสอบ</h2>
-      <p class="text-sm text-slate-500 mb-6">คุณทำแบบทดสอบ Figured Bass ครบทั้ง 5 ข้อเรียบร้อยแล้ว</p>
+      <p class="text-sm text-slate-500 mb-6">คุณทำแบบทดสอบ Figured Bass ครบทั้ง 10 ข้อเรียบร้อยแล้ว</p>
 
       <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-6">
         <div class="text-sm text-slate-500 font-medium mb-1">คะแนนรวมของคุณ</div>
         <div class="text-4xl font-extrabold text-indigo-600">
-          <span id="final-score">0</span> <span class="text-xl text-slate-400 font-semibold">/ 5</span>
+          <span id="final-score">0</span> <span class="text-xl text-slate-400 font-semibold">/ 10</span>
         </div>
         <p id="final-message" class="text-sm font-medium text-slate-700 mt-3"></p>
       </div>
@@ -334,7 +365,7 @@
     }
 
     // สร้างชุดข้อสอบใหม่ 5 ข้อแบบสุ่มทั้งหมด (ไม่ซ้ำคีย์และไม่ซ้ำชนิดคอร์ด)
-    function generateRandomQuiz(count = 5) {
+    function generateRandomQuiz(count = 10) {
       const shuffledKeys = [...KEY_DATABASE].sort(() => Math.random() - 0.5);
       const shuffledTemplates = [...CHORD_TEMPLATES].sort(() => Math.random() - 0.5);
 
@@ -422,7 +453,7 @@
       return questions;
     }
 
-    let QUIZ_QUESTIONS = generateRandomQuiz(5);
+    let QUIZ_QUESTIONS = generateRandomQuiz(10);
 
     /**
      * ============================================================================
@@ -862,6 +893,32 @@
       const nextBtn = document.getElementById("btn-next");
       nextBtn.textContent = currentIndex === QUIZ_QUESTIONS.length - 1 ? "ดูสรุปคะแนน ➔" : "ข้อถัดไป ➔";
 
+      // แสดง Pop-up สีสดใส (ผ่าน) / สีแดง (ไม่ผ่าน)
+      const popup = document.getElementById("result-popup");
+      const card = document.getElementById("result-popup-card");
+      const header = document.getElementById("result-popup-header");
+      const emoji = document.getElementById("result-popup-emoji");
+      const pTitle = document.getElementById("result-popup-title");
+      const pDetail = document.getElementById("result-popup-detail");
+      const pNext = document.getElementById("btn-popup-next");
+
+      card.className = "bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 animate-pop text-center " +
+        (isCorrect ? "border-emerald-300" : "border-rose-300");
+      header.className = "px-5 py-5 text-white " +
+        (isCorrect
+          ? "bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500"
+          : "bg-gradient-to-r from-rose-500 via-red-500 to-red-600");
+      pNext.className = "w-full py-3 px-5 rounded-xl font-bold text-sm text-white shadow-md transition " +
+        (isCorrect ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-600 hover:bg-rose-700");
+      emoji.textContent = isCorrect ? "🎉" : "❌";
+      pTitle.textContent = isCorrect ? "ยอดเยี่ยม! ผ่านข้อนี้แล้ว!" : "ยังไม่ผ่าน ลองดูเฉลยนะ";
+      pDetail.textContent = isCorrect
+        ? `โน้ตครบองค์ประกอบคอร์ด (${q.keyLabel}): ${studentNotesReadable}`
+        : `คำตอบของคุณ: ${studentNotesReadable} — กด "ดูบรรทัด 5 เส้น / เฉลย" เพื่อเปรียบเทียบ`;
+      pNext.textContent = currentIndex === QUIZ_QUESTIONS.length - 1 ? "ดูสรุปคะแนน 🎓" : "ข้อถัดไป ➔";
+      popup.classList.remove("hidden");
+      popup.classList.add("flex");
+
       playCurrentChord();
       updateControlsUI();
       renderGrandStaff();
@@ -890,6 +947,9 @@
       document.getElementById("q-desc").textContent = q.description;
 
       document.getElementById("feedback-box").classList.add("hidden");
+      const rp = document.getElementById("result-popup");
+      rp.classList.add("hidden");
+      rp.classList.remove("flex");
       document.getElementById("btn-submit").classList.remove("hidden");
       document.getElementById("post-submit-actions").classList.add("hidden");
       document.getElementById("btn-show-solution").textContent = "ดูเฉลยบนบรรทัด";
@@ -903,8 +963,8 @@
       document.getElementById("final-score").textContent = score;
 
       let msg = "";
-      if (score === 5) msg = "ยอดเยี่ยมมาก! คุณแม่นยำเรื่อง Figured Bass และการสะกดคอร์ดทุกข้อ";
-      else if (score >= 3) msg = "ทำได้ดีมาก! ทบทวนเรื่องการพลิกกลับของคอร์ดทบเจ็ดอีกนิดจะสมบูรณ์แบบ";
+      if (score === QUIZ_QUESTIONS.length) msg = "ยอดเยี่ยมมาก! คุณแม่นยำเรื่อง Figured Bass และการสะกดคอร์ดทุกข้อ";
+      else if (score >= Math.ceil(QUIZ_QUESTIONS.length * 0.7)) msg = "ทำได้ดีมาก! ทบทวนเรื่องการพลิกกลับของคอร์ดทบเจ็ดอีกนิดจะสมบูรณ์แบบ";
       else msg = "ลองทบทวนคู่เสียงจากตัวเลข Figured Bass และ Key Signature แล้วลองใหม่อีกครั้งนะครับ";
 
       document.getElementById("final-message").textContent = msg;
@@ -938,6 +998,9 @@
     });
 
     document.getElementById("btn-next").addEventListener("click", () => {
+      const rp = document.getElementById("result-popup");
+      rp.classList.add("hidden");
+      rp.classList.remove("flex");
       if (currentIndex < QUIZ_QUESTIONS.length - 1) {
         loadQuestion(currentIndex + 1);
       } else {
@@ -945,11 +1008,21 @@
       }
     });
 
+    document.getElementById("btn-popup-next").addEventListener("click", () => {
+      document.getElementById("btn-next").click();
+    });
+
+    document.getElementById("btn-popup-inspect").addEventListener("click", () => {
+      const rp = document.getElementById("result-popup");
+      rp.classList.add("hidden");
+      rp.classList.remove("flex");
+    });
+
     document.getElementById("btn-restart").addEventListener("click", () => {
       score = 0;
       document.getElementById("score-display").textContent = "0";
       // สุ่มชุดข้อสอบใหม่ทั้งหมด (ทั้งคีย์และชนิดคอร์ด) ทุกครั้งที่กดเริ่มใหม่
-      QUIZ_QUESTIONS = generateRandomQuiz(5);
+      QUIZ_QUESTIONS = generateRandomQuiz(10);
       const modal = document.getElementById("summary-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");

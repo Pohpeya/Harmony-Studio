@@ -1,8 +1,9 @@
 /**
  * Harmony Studio - Unified Single-Screen VexFlow 4.2.2 Quiz Engine
- * รองรับแบบฝึกหัดทุกบทเรียนในรูปแบบหน้าเดียวไม่เลื่อน (Mobile-First Split Staff + Thumb Dock)
- * - โหมดเขียนโน้ตบนบรรทัด 5 เส้น (chords, inversions, partwriting)
- * - โหมดวิเคราะห์บรรทัด 5 เส้น (modes, diatonicsub, cadence, dom7, basic4part, minorscale, melodicmodes, secdom, modulation)
+ * - สุ่มโจทย์ครบ 12 คีย์ (Major & Minor) อย่างน้อย 10 ข้อทุกแบบฝึกหัด
+ * - Inversion: แสดงเลขโรมันพร้อมเลขพลิกกลับใต้บรรทัด 5 เส้นแบบ Figured Bass ให้วิเคราะห์เอง
+ * - Diatonic Sub: ตัวเลือก 4 ข้อแสดงชื่อคอร์ด + โน้ตในบรรทัด 5 เส้น VexFlow
+ * - Pop-up สีสดใสเมื่อผ่าน / สีแดงเมื่อไม่ผ่าน ทุกข้อ
  */
 
 (function () {
@@ -11,19 +12,51 @@
   const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
   const BASE_SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
+  // ฐานข้อมูล 12 คีย์ Major ครบสมบูรณ์ (รองรับ Key Signature VexFlow)
+  const ALL_12_MAJOR_KEYS = [
+    { keyKey: 'C_maj',  vexKey: 'C',  label: 'C Major',  root: 'C', alter: 0,  sig: {} },
+    { keyKey: 'G_maj',  vexKey: 'G',  label: 'G Major',  root: 'G', alter: 0,  sig: { F: 1 } },
+    { keyKey: 'D_maj',  vexKey: 'D',  label: 'D Major',  root: 'D', alter: 0,  sig: { F: 1, C: 1 } },
+    { keyKey: 'A_maj',  vexKey: 'A',  label: 'A Major',  root: 'A', alter: 0,  sig: { F: 1, C: 1, G: 1 } },
+    { keyKey: 'E_maj',  vexKey: 'E',  label: 'E Major',  root: 'E', alter: 0,  sig: { F: 1, C: 1, G: 1, D: 1 } },
+    { keyKey: 'B_maj',  vexKey: 'B',  label: 'B Major',  root: 'B', alter: 0,  sig: { F: 1, C: 1, G: 1, D: 1, A: 1 } },
+    { keyKey: 'Fs_maj', vexKey: 'F#', label: 'F♯ Major', root: 'F', alter: 1,  sig: { F: 1, C: 1, G: 1, D: 1, A: 1, E: 1 } },
+    { keyKey: 'Db_maj', vexKey: 'Db', label: 'D♭ Major', root: 'D', alter: -1, sig: { B: -1, E: -1, A: -1, D: -1, G: -1 } },
+    { keyKey: 'Ab_maj', vexKey: 'Ab', label: 'A♭ Major', root: 'A', alter: -1, sig: { B: -1, E: -1, A: -1, D: -1 } },
+    { keyKey: 'Eb_maj', vexKey: 'Eb', label: 'E♭ Major', root: 'E', alter: -1, sig: { B: -1, E: -1, A: -1 } },
+    { keyKey: 'Bb_maj', vexKey: 'Bb', label: 'B♭ Major', root: 'B', alter: -1, sig: { B: -1, E: -1 } },
+    { keyKey: 'F_maj',  vexKey: 'F',  label: 'F Major',  root: 'F', alter: 0,  sig: { B: -1 } }
+  ];
+
+  // ฐานข้อมูล 12 คีย์ Minor ครบสมบูรณ์
+  const ALL_12_MINOR_KEYS = [
+    { keyKey: 'A_min',  vexKey: 'Am',  label: 'A Minor',  root: 'A', alter: 0,  sig: {} },
+    { keyKey: 'E_min',  vexKey: 'Em',  label: 'E Minor',  root: 'E', alter: 0,  sig: { F: 1 } },
+    { keyKey: 'B_min',  vexKey: 'Bm',  label: 'B Minor',  root: 'B', alter: 0,  sig: { F: 1, C: 1 } },
+    { keyKey: 'Fs_min', vexKey: 'F#m', label: 'F♯ Minor', root: 'F', alter: 1,  sig: { F: 1, C: 1, G: 1 } },
+    { keyKey: 'Cs_min', vexKey: 'C#m', label: 'C♯ Minor', root: 'C', alter: 1,  sig: { F: 1, C: 1, G: 1, D: 1 } },
+    { keyKey: 'Gs_min', vexKey: 'G#m', label: 'G♯ Minor', root: 'G', alter: 1,  sig: { F: 1, C: 1, G: 1, D: 1, A: 1 } },
+    { keyKey: 'Eb_min', vexKey: 'Ebm', label: 'E♭ Minor', root: 'E', alter: -1, sig: { B: -1, E: -1, A: -1, D: -1, G: -1, C: -1 } },
+    { keyKey: 'Bb_min', vexKey: 'Bbm', label: 'B♭ Minor', root: 'B', alter: -1, sig: { B: -1, E: -1, A: -1, D: -1, G: -1 } },
+    { keyKey: 'F_min',  vexKey: 'Fm',  label: 'F Minor',  root: 'F', alter: 0,  sig: { B: -1, E: -1, A: -1, D: -1 } },
+    { keyKey: 'C_min',  vexKey: 'Cm',  label: 'C Minor',  root: 'C', alter: 0,  sig: { B: -1, E: -1, A: -1 } },
+    { keyKey: 'G_min',  vexKey: 'Gm',  label: 'G Minor',  root: 'G', alter: 0,  sig: { B: -1, E: -1 } },
+    { keyKey: 'D_min',  vexKey: 'Dm',  label: 'D Minor',  root: 'D', alter: 0,  sig: { B: -1 } }
+  ];
+
   const TOPIC_META = {
-    modes:        { title: 'Major Mode',                 mode: 'mcq',   total: 5 },
-    chords:       { title: 'Chordtone โน้ตในคอร์ด',       mode: 'write', total: 5 },
-    inversions:   { title: 'Inversion การพลิกกลับ',       mode: 'write', total: 5 },
-    diatonicsub:  { title: 'Diatonic Substitution',       mode: 'mcq',   total: 5 },
-    cadence:      { title: 'Cadence',                     mode: 'mcq',   total: 5 },
-    dom7:         { title: 'Dominant 7th (V⁷) & vii°',    mode: 'mcq',   total: 5 },
-    basic4part:   { title: 'Basic Four-Part Writing',     mode: 'mcq',   total: 5 },
-    partwriting:  { title: 'Root Position Part Writing',  mode: 'write', total: 5 },
-    minorscale:   { title: 'Minor Scale',                 mode: 'mcq',   total: 5 },
-    melodicmodes: { title: 'Mode in Melodic Minor',       mode: 'mcq',   total: 5 },
-    secdom:       { title: 'Secondary Dominant',          mode: 'mcq',   total: 5 },
-    modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 5 }
+    modes:        { title: 'Major Mode',                 mode: 'mcq',   total: 10 },
+    chords:       { title: 'Chordtone โน้ตในคอร์ด',       mode: 'write', total: 10 },
+    inversions:   { title: 'Inversion การพลิกกลับ',       mode: 'write', total: 10 },
+    diatonicsub:  { title: 'Diatonic Substitution',       mode: 'mcq',   total: 10 },
+    cadence:      { title: 'Cadence',                     mode: 'mcq',   total: 10 },
+    dom7:         { title: 'Dominant 7th (V⁷) & vii°',    mode: 'mcq',   total: 10 },
+    basic4part:   { title: 'Basic Four-Part Writing',     mode: 'mcq',   total: 10 },
+    partwriting:  { title: 'Root Position Part Writing',  mode: 'write', total: 10 },
+    minorscale:   { title: 'Minor Scale',                 mode: 'mcq',   total: 10 },
+    melodicmodes: { title: 'Mode in Melodic Minor',       mode: 'mcq',   total: 10 },
+    secdom:       { title: 'Secondary Dominant',          mode: 'mcq',   total: 10 },
+    modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 }
   };
 
   // ==================== HELPERS ====================
@@ -91,6 +124,63 @@
     });
   }
 
+  function buildMajorScale(keyInfo, startOct = 4) {
+    return spellFromRoot(keyInfo.root, keyInfo.alter, startOct, [0,2,4,5,7,9,11], [0,1,2,3,4,5,6]);
+  }
+
+  function buildMinorScale(keyInfo, startOct = 4, harmonic = false) {
+    const iv = harmonic ? [0,2,3,5,7,8,11] : [0,2,3,5,7,8,10];
+    return spellFromRoot(keyInfo.root, keyInfo.alter, startOct, iv, [0,1,2,3,4,5,6]);
+  }
+
+  function placeNearMidi(pcNote, targetMidi) {
+    let best = { step: pcNote.step, alter: pcNote.alter || 0, octave: 4 };
+    let bestDist = 999;
+    for (let oct = 1; oct <= 6; oct++) {
+      const cand = { step: pcNote.step, alter: pcNote.alter || 0, octave: oct };
+      const dist = Math.abs(noteToMidi(cand) - targetMidi);
+      if (dist < bestDist) { bestDist = dist; best = cand; }
+    }
+    return best;
+  }
+
+  // สร้างคอร์ด SATB 4 แนวที่ถูกต้องตามระยะเสียงในคีย์ใดก็ได้ (12 คีย์)
+  function buildSATBChord(scale, degIdx, opts = {}) {
+    const inv = opts.inv || 0;
+    const is7th = !!opts.is7th;
+    const raiseThird = !!opts.raiseThird;
+    const nRoot = scale[degIdx % 7];
+    let n3rd = scale[(degIdx + 2) % 7];
+    if (raiseThird) n3rd = { step: n3rd.step, alter: (n3rd.alter || 0) + 1, octave: n3rd.octave };
+    const n5th = scale[(degIdx + 4) % 7];
+    const n7th = scale[(degIdx + 6) % 7];
+
+    const chordTones = is7th ? [nRoot, n3rd, n5th, n7th] : [nRoot, n3rd, n5th];
+    const bassTone = chordTones[inv % chordTones.length];
+    const bass = placeNearMidi(bassTone, opts.bassTarget || 45); // A2
+
+    // เลือก 3 แนวบนให้เรียง T < A < S และ spacing ถูกต้อง
+    const upperPool = is7th
+      ? chordTones.filter((_, i) => i !== (inv % 4))
+      : [nRoot, n3rd, n5th]; // ซ้ำ Root ใน triad
+
+    // วางโน้ต 3 แนวบนใกล้เป้าหมาย T~57 (A3), A~64 (E4), S~69 (A4)
+    const tenor = placeNearMidi(upperPool[0], opts.tenorTarget || 57);
+    let alto = placeNearMidi(upperPool[1], opts.altoTarget || 63);
+    if (noteToMidi(alto) < noteToMidi(tenor)) alto = { ...alto, octave: alto.octave + 1 };
+    let soprano = placeNearMidi(upperPool[2], opts.sopranoTarget || 69);
+    if (noteToMidi(soprano) < noteToMidi(alto)) soprano = { ...soprano, octave: soprano.octave + 1 };
+    if (noteToMidi(soprano) - noteToMidi(alto) > 12) soprano = { ...soprano, octave: soprano.octave - 1 };
+
+    return {
+      roman: opts.roman || '',
+      bass,
+      tenor,
+      alto,
+      soprano
+    };
+  }
+
   function shiftNoteDiatonic(n, delta, minMidi = 40, maxMidi = 84) {
     const idx = LETTERS.indexOf(n.step);
     const total = n.octave * 7 + idx + delta;
@@ -102,16 +192,14 @@
     return cand;
   }
 
-  // ==================== WEB AUDIO FALLBACK ====================
+  // ==================== WEB AUDIO ====================
   let localAudioCtx = null;
   function getCtx() {
     if (!localAudioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) localAudioCtx = new AC();
     }
-    if (localAudioCtx && localAudioCtx.state === 'suspended') {
-      localAudioCtx.resume();
-    }
+    if (localAudioCtx && localAudioCtx.state === 'suspended') localAudioCtx.resume();
     return localAudioCtx;
   }
 
@@ -148,109 +236,90 @@
 
   function playScaleSequence(notes) {
     if (!notes || !notes.length) return;
-    notes.forEach((n, i) => {
-      playNotesSimultaneous([n], 0.42, i * 0.26);
-    });
+    notes.forEach((n, i) => playNotesSimultaneous([n], 0.42, i * 0.24));
   }
 
   function playChordProgression(chords) {
     if (!chords || !chords.length) return;
     chords.forEach((ch, i) => {
       const arr = [ch.bass, ch.tenor, ch.alto, ch.soprano].filter(Boolean);
-      playNotesSimultaneous(arr, 1.05, i * 0.95);
+      playNotesSimultaneous(arr, 1.0, i * 0.9);
     });
   }
 
-  // ==================== QUESTION GENERATORS ====================
+  // ==================== 12-KEY PROCEDURAL GENERATORS (10 Qs EACH) ====================
 
-  const MAJOR_KEYS = [
-    { keyKey: 'C_maj', label: 'C Major', root: 'C', alter: 0 },
-    { keyKey: 'G_maj', label: 'G Major', root: 'G', alter: 0 },
-    { keyKey: 'D_maj', label: 'D Major', root: 'D', alter: 0 },
-    { keyKey: 'A_maj', label: 'A Major', root: 'A', alter: 0 },
-    { keyKey: 'F_maj', label: 'F Major', root: 'F', alter: 0 },
-    { keyKey: 'Bb_maj', label: 'B♭ Major', root: 'B', alter: -1 },
-    { keyKey: 'Eb_maj', label: 'E♭ Major', root: 'E', alter: -1 }
-  ];
-
-  // 1. MAJOR MODES
+  // 1. MAJOR MODES (12 คีย์, 10 ข้อ)
   function genModesQuiz(count) {
     const modeDefs = [
-      { name: 'Ionian',     iv: [0,2,4,5,7,9,11,12], half: [2,6], desc: 'โครงสร้างเดียวกับ Major Scale (ครึ่งเสียงที่ 3–4, 7–8)' },
-      { name: 'Dorian',     iv: [0,2,3,5,7,9,10,12], half: [1,5], desc: 'Minor ที่มี ♮6 (Natural 6th) สดใสกว่า Natural Minor' },
-      { name: 'Phrygian',   iv: [0,1,3,5,7,8,10,12], half: [0,4], desc: 'Minor ที่มี ♭2 เอกลักษณ์แบบสเปน/ฟลาเมงโก' },
-      { name: 'Lydian',     iv: [0,2,4,6,7,9,11,12], half: [3,6], desc: 'Major ที่มี ♯4 ให้ความรู้สึกโปร่งฝัน' },
-      { name: 'Mixolydian', iv: [0,2,4,5,7,9,10,12], half: [2,5], desc: 'Major ที่มี ♭7 เป็นเสียงของคอร์ด Dominant 7th' },
-      { name: 'Aeolian',    iv: [0,2,3,5,7,8,10,12], half: [1,4], desc: 'โครงสร้างเดียวกับ Natural Minor (ครึ่งเสียงที่ 2–3, 5–6)' },
-      { name: 'Locrian',    iv: [0,1,3,5,6,8,10,12], half: [0,3], desc: 'มี ♭2 และ ♭5 คอร์ดโทนิกเป็น Diminished' }
+      { name: 'Ionian',     iv: [0,2,4,5,7,9,11,12], half: [2,6], desc: 'โครงสร้างเดียวกับ Major Scale (ครึ่งเสียง 3–4, 7–8)' },
+      { name: 'Dorian',     iv: [0,2,3,5,7,9,10,12], half: [1,5], desc: 'Minor ที่มี ♮6 (ครึ่งเสียง 2–3, 6–7)' },
+      { name: 'Phrygian',   iv: [0,1,3,5,7,8,10,12], half: [0,4], desc: 'Minor ที่มี ♭2 (ครึ่งเสียง 1–2, 5–6)' },
+      { name: 'Lydian',     iv: [0,2,4,6,7,9,11,12], half: [3,6], desc: 'Major ที่มี ♯4 (ครึ่งเสียง 4–5, 7–8)' },
+      { name: 'Mixolydian', iv: [0,2,4,5,7,9,10,12], half: [2,5], desc: 'Major ที่มี ♭7 (ครึ่งเสียง 3–4, 6–7)' },
+      { name: 'Aeolian',    iv: [0,2,3,5,7,8,10,12], half: [1,4], desc: 'Natural Minor (ครึ่งเสียง 2–3, 5–6)' },
+      { name: 'Locrian',    iv: [0,1,3,5,6,8,10,12], half: [0,3], desc: 'มี ♭2 และ ♭5 (ครึ่งเสียง 1–2, 4–5)' }
     ];
-    const roots = [
-      { step: 'C', alter: 0, oct: 4 }, { step: 'D', alter: 0, oct: 4 },
-      { step: 'E', alter: 0, oct: 4 }, { step: 'F', alter: 0, oct: 4 },
-      { step: 'G', alter: 0, oct: 4 }, { step: 'A', alter: 0, oct: 4 },
-      { step: 'B', alter: -1, oct: 4 }
-    ];
-    const picked = shuffle(modeDefs).slice(0, count);
-    return picked.map((m, idx) => {
-      const r = pick(roots);
-      const notes = spellFromRoot(r.step, r.alter, r.oct, m.iv, [0,1,2,3,4,5,6,7]);
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const m = modeDefs[(i + Math.floor(Math.random() * modeDefs.length)) % modeDefs.length];
+      const oct = (k.root === 'A' || k.root === 'B') ? 3 : 4;
+      const notes = spellFromRoot(k.root, k.alter, oct, m.iv, [0,1,2,3,4,5,6,7]);
+      const rName = formatNote({ step: k.root, alter: k.alter, octave: oct }, false);
       const distractors = shuffle(modeDefs.filter(x => x.name !== m.name)).slice(0, 3);
-      const options = shuffle([m, ...distractors]).map(x => ({ key: x.name, label: `${x.name} Mode` }));
-      const rootName = formatNote(r, false);
-      return {
+      out.push({
         kind: 'mcq',
         renderType: 'scale',
-        keyLabel: `${rootName} Mode`,
-        badge: 'Major Mode Analysis',
-        title: `ข้อที่ ${idx + 1}: บันไดเสียงเริ่มต้นที่ ${rootName} นี้คือ Mode ใด?`,
-        subMobile: `ฟังและดูโน้ตสเกลเริ่มต้นที่ ${rootName}`,
-        desc: `สังเกตตำแหน่งครึ่งเสียงและโน้ตที่เปลี่ยนแปลงเทียบกับ Major/Minor Scale จากโน้ตเริ่มต้น ${rootName}`,
+        keyLabel: `${rName} Mode`,
+        badge: 'Major Mode (12 คีย์)',
+        title: `ข้อที่ ${i + 1}: บันไดเสียงเริ่มต้นที่ ${rName} บนบรรทัดนี้คือ Mode ใด?`,
+        subMobile: `ฟังและดูโครงสร้างสเกลเริ่มต้นที่ ${rName}`,
+        desc: `สังเกตตำแหน่งครึ่งเสียงและโน้ตที่เปลี่ยนแปลงเทียบกับ Major/Minor Scale จากโน้ต ${rName}`,
         notes,
         halfSteps: m.half,
         answer: m.name,
-        options,
-        explain: `คำตอบคือ ${rootName} ${m.name} — ${m.desc}`
-      };
-    });
+        options: shuffle([m, ...distractors]).map(x => ({ key: x.name, label: `${x.name} Mode` })),
+        explain: `คำตอบคือ ${rName} ${m.name} — ${m.desc}`
+      });
+    }
+    return out;
   }
 
-  // 2. CHORDTONE (Interactive Note-Writing)
+  // 2. CHORDTONE (12 คีย์, 10 ข้อ, โหมดเขียนโน้ต VexFlow)
   function genChordsQuiz(count) {
     const types = [
-      { id: 'maj',  label: 'Major Triad',      iv: [0,4,7],    lo: [0,2,4], sym: '' },
-      { id: 'min',  label: 'Minor Triad',      iv: [0,3,7],    lo: [0,2,4], sym: 'm' },
-      { id: 'dim',  label: 'Diminished Triad', iv: [0,3,6],    lo: [0,2,4], sym: '°' },
-      { id: 'aug',  label: 'Augmented Triad',  iv: [0,4,8],    lo: [0,2,4], sym: '+' },
-      { id: 'maj7', label: 'Major 7th',        iv: [0,4,7,11], lo: [0,2,4,6], sym: 'maj7' },
-      { id: 'dom7', label: 'Dominant 7th',     iv: [0,4,7,10], lo: [0,2,4,6], sym: '7' },
-      { id: 'min7', label: 'Minor 7th',        iv: [0,3,7,10], lo: [0,2,4,6], sym: 'm7' },
-      { id: 'hdim', label: 'Half-Dim 7th',     iv: [0,3,6,10], lo: [0,2,4,6], sym: 'ø7' }
+      { label: 'Major Triad',      iv: [0,4,7],    lo: [0,2,4], sym: '' },
+      { label: 'Minor Triad',      iv: [0,3,7],    lo: [0,2,4], sym: 'm' },
+      { label: 'Diminished Triad', iv: [0,3,6],    lo: [0,2,4], sym: '°' },
+      { label: 'Augmented Triad',  iv: [0,4,8],    lo: [0,2,4], sym: '+' },
+      { label: 'Major 7th',        iv: [0,4,7,11], lo: [0,2,4,6], sym: 'maj7' },
+      { label: 'Dominant 7th',     iv: [0,4,7,10], lo: [0,2,4,6], sym: '7' },
+      { label: 'Minor 7th',        iv: [0,3,7,10], lo: [0,2,4,6], sym: 'm7' },
+      { label: 'Half-Dim 7th',     iv: [0,3,6,10], lo: [0,2,4,6], sym: 'ø7' }
     ];
-    const roots = [
-      { step: 'C', alter: 0, oct: 4 }, { step: 'D', alter: 0, oct: 4 },
-      { step: 'E', alter: 0, oct: 4 }, { step: 'F', alter: 0, oct: 4 },
-      { step: 'G', alter: 0, oct: 4 }, { step: 'A', alter: 0, oct: 4 },
-      { step: 'B', alter: -1, oct: 4 }, { step: 'E', alter: -1, oct: 4 }
-    ];
-    const picked = shuffle(types).slice(0, count);
-    return picked.map((t, idx) => {
-      const r = pick(roots);
-      const solNotes = spellFromRoot(r.step, r.alter, r.oct, t.iv, t.lo);
-      const rootName = formatNote(r, false);
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const t = types[i % types.length];
+      const oct = (k.root === 'A' || k.root === 'B') ? 3 : 4;
+      const solNotes = spellFromRoot(k.root, k.alter, oct, t.iv, t.lo);
+      const rootName = formatNote(solNotes[0], false);
       const chordSym = `${rootName}${t.sym}`;
       const lockedNote = solNotes[0];
-      // เริ่มต้นให้ผู้ใช้ปรับโน้ตบนให้ห่างจากเฉลยเล็กน้อย
-      const initialEditable = solNotes.slice(1).map((sn, i) =>
-        shiftNoteDiatonic({ step: sn.step, alter: 0, octave: sn.octave }, i % 2 === 0 ? 1 : -1, 55, 84)
+      const initialEditable = solNotes.slice(1).map((sn, idx) =>
+        shiftNoteDiatonic({ step: sn.step, alter: 0, octave: sn.octave }, idx % 2 === 0 ? 1 : -1, 52, 84)
       );
       const voiceLabels = solNotes.length === 4 ? ['3rd', '5th', '7th'] : ['3rd', '5th'];
-      return {
+      out.push({
         kind: 'write',
         writeMode: 'single-staff',
         clef: 'treble',
         keyLabel: chordSym,
         badge: t.label,
-        title: `ข้อที่ ${idx + 1}: เขียนคอร์ด ${chordSym} (${t.label})`,
+        title: `ข้อที่ ${i + 1}: เขียนคอร์ด ${chordSym} (${t.label})`,
         subMobile: `Root ${formatNote(lockedNote)} ล็อกไว้ | ปรับโน้ตบน ${voiceLabels.join(', ')}`,
         desc: `โน้ตฐาน (Root) คือ ${formatNote(lockedNote)} ปรับโน้ตที่เหลือบนบรรทัด 5 เส้นให้ได้คอร์ด ${chordSym} (${t.label})`,
         lockedNote,
@@ -258,642 +327,680 @@
         initialEditable,
         voiceLabels,
         solutionNames: solNotes.map(n => formatNote(n, false)).join(' – ')
-      };
-    });
+      });
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
-  // 3. INVERSIONS (Interactive Note-Writing)
+  // 3. INVERSIONS (12 คีย์, 10 ข้อ — โจทย์เป็นเลขโรมัน + เลขพลิกกลับใต้บรรทัด 5 เส้นแบบ Figured Bass!)
   function genInversionsQuiz(count) {
-    const invTemplates = [
-      { label: 'Triad • 1st Inversion (6)',   iv: [0,4,7],    lo: [0,2,4], inv: 1, sym: '',  fig: '6' },
-      { label: 'Triad • 2nd Inversion (6/4)', iv: [0,4,7],    lo: [0,2,4], inv: 2, sym: '',  fig: '6/4' },
-      { label: 'Minor • 1st Inversion (6)',   iv: [0,3,7],    lo: [0,2,4], inv: 1, sym: 'm', fig: '6' },
-      { label: 'Minor • 2nd Inversion (6/4)', iv: [0,3,7],    lo: [0,2,4], inv: 2, sym: 'm', fig: '6/4' },
-      { label: 'Dom 7th • 1st Inv (6/5)',     iv: [0,4,7,10], lo: [0,2,4,6], inv: 1, sym: '7', fig: '6/5' },
-      { label: 'Dom 7th • 2nd Inv (4/3)',     iv: [0,4,7,10], lo: [0,2,4,6], inv: 2, sym: '7', fig: '4/3' },
-      { label: 'Dom 7th • 3rd Inv (4/2)',     iv: [0,4,7,10], lo: [0,2,4,6], inv: 3, sym: '7', fig: '4/2' }
+    const templates = [
+      { deg: 0, is7th: false, inv: 1, romanBase: 'I',  figures: ['6'],      badge: 'Triad • 1st Inversion (6)' },
+      { deg: 0, is7th: false, inv: 2, romanBase: 'I',  figures: ['6', '4'], badge: 'Triad • 2nd Inversion (6/4)' },
+      { deg: 3, is7th: false, inv: 1, romanBase: 'IV', figures: ['6'],      badge: 'Subdominant • 1st Inv (6)' },
+      { deg: 3, is7th: false, inv: 2, romanBase: 'IV', figures: ['6', '4'], badge: 'Subdominant • 2nd Inv (6/4)' },
+      { deg: 4, is7th: false, inv: 1, romanBase: 'V',  figures: ['6'],      badge: 'Dominant • 1st Inv (6)' },
+      { deg: 1, is7th: false, inv: 1, romanBase: 'ii', figures: ['6'],      badge: 'Supertonic • 1st Inv (6)' },
+      { deg: 4, is7th: true,  inv: 1, romanBase: 'V',  figures: ['6', '5'], badge: 'Dominant 7th • 1st Inv (6/5)' },
+      { deg: 4, is7th: true,  inv: 2, romanBase: 'V',  figures: ['4', '3'], badge: 'Dominant 7th • 2nd Inv (4/3)' },
+      { deg: 4, is7th: true,  inv: 3, romanBase: 'V',  figures: ['4', '2'], badge: 'Dominant 7th • 3rd Inv (4/2)' },
+      { deg: 1, is7th: true,  inv: 1, romanBase: 'ii', figures: ['6', '5'], badge: 'Supertonic 7th • 1st Inv (6/5)' }
     ];
-    const roots = [
-      { step: 'C', alter: 0, oct: 4 }, { step: 'F', alter: 0, oct: 4 },
-      { step: 'G', alter: 0, oct: 4 }, { step: 'D', alter: 0, oct: 4 },
-      { step: 'A', alter: 0, oct: 4 }, { step: 'B', alter: -1, oct: 3 }
-    ];
-    const picked = shuffle(invTemplates).slice(0, count);
-    return picked.map((t, idx) => {
-      const r = pick(roots);
-      const rootPos = spellFromRoot(r.step, r.alter, r.oct, t.iv, t.lo);
-      // พลิกกลับ: ย้ายโน้ตล่างขึ้นมา 1 Octave ตามจำนวน inv
-      const inverted = [...rootPos];
-      for (let k = 0; k < t.inv; k++) {
-        const bottom = inverted.shift();
-        inverted.push({ step: bottom.step, alter: bottom.alter, octave: bottom.octave + 1 });
-      }
-      // ถ้าสูงเกินไปให้ลดทั้งคอร์ดลง 1 Octave
-      if (noteToMidi(inverted[0]) >= 67) {
-        inverted.forEach(n => { n.octave -= 1; });
-      }
-      const rootName = formatNote(r, false);
-      const bassNote = inverted[0];
-      const chordSym = `${rootName}${t.sym}/${formatNote(bassNote, false)}`;
-      const voiceLabels = inverted.length === 4 ? ['โน้ต 2', 'โน้ต 3', 'โน้ต 4 (บน)'] : ['โน้ต 2', 'โน้ต 3 (บน)'];
-      const initialEditable = inverted.slice(1).map((sn, i) =>
-        shiftNoteDiatonic({ step: sn.step, alter: 0, octave: sn.octave }, i % 2 === 0 ? 1 : -1, 52, 84)
-      );
-      return {
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const tList = shuffle(templates);
+    const out = [];
+
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const t = tList[i % tList.length];
+      const scale = buildMajorScale(k, 4);
+      const nRoot = scale[t.deg % 7];
+      const n3rd = scale[(t.deg + 2) % 7];
+      const n5th = scale[(t.deg + 4) % 7];
+      const n7th = scale[(t.deg + 6) % 7];
+      const chordTones = t.is7th ? [nRoot, n3rd, n5th, n7th] : [nRoot, n3rd, n5th];
+      const bassTone = chordTones[t.inv % chordTones.length];
+      const bassNote = placeNearMidi(bassTone, 48); // ใกล้ C3
+
+      // สร้างเฉลย 3 แนวบนใน Treble Staff (เรียงจากต่ำไปสูง)
+      const upperTones = t.is7th
+        ? chordTones.filter((_, idx) => idx !== (t.inv % 4))
+        : [nRoot, n3rd, n5th];
+      const solUpper = [];
+      let prevMidi = 59; // เริ่มแถวๆ C4
+      upperTones.forEach(ut => {
+        let best = { step: ut.step, alter: ut.alter || 0, octave: 4 };
+        for (let oct = 3; oct <= 6; oct++) {
+          const cand = { step: ut.step, alter: ut.alter || 0, octave: oct };
+          if (noteToMidi(cand) > prevMidi) { best = cand; break; }
+        }
+        prevMidi = noteToMidi(best);
+        solUpper.push(best);
+      });
+
+      const initialUpper = [
+        { step: 'C', alter: k.sig['C'] || 0, octave: 4 },
+        { step: 'E', alter: k.sig['E'] || 0, octave: 4 },
+        { step: 'G', alter: k.sig['G'] || 0, octave: 4 }
+      ];
+      // ตั้งค่าเริ่มต้นให้ไม่บังเอิญตรงกับเฉลย
+      const solPcs = new Set([bassNote, ...solUpper].map(noteToPc));
+      const requiredPcs = [...solPcs];
+
+      out.push({
         kind: 'write',
-        writeMode: 'single-staff',
-        clef: 'treble',
-        keyLabel: `${chordSym} (${t.fig})`,
-        badge: t.label,
-        title: `ข้อที่ ${idx + 1}: เขียนคอร์ด ${chordSym} (${t.fig})`,
-        subMobile: `เบส ${formatNote(bassNote)} ล็อกไว้ | ปรับโน้ตด้านบนให้ครบคอร์ด`,
-        desc: `โน้ตล่างสุด (Bass) คือ ${formatNote(bassNote)} ให้ปรับโน้ตด้านบนให้ได้คอร์ด ${rootName}${t.sym} ในตำแหน่งพลิกกลับ ${t.fig}`,
-        lockedNote: bassNote,
-        solutionEditable: inverted.slice(1),
-        initialEditable,
-        voiceLabels,
-        solutionNames: inverted.map(n => formatNote(n, false)).join(' – ')
-      };
-    });
+        writeMode: 'inversion-grand',
+        keyKey: k.keyKey,
+        vexKey: k.vexKey,
+        keySig: k.sig,
+        keyLabel: k.label,
+        badge: 'Inversion Analysis',
+        title: `ข้อที่ ${i + 1}: วิเคราะห์สัญลักษณ์ใต้บรรทัด 5 เส้นในคีย์ ${k.label} แล้วเขียนโน้ต 3 แนวบน`,
+        subMobile: `คีย์ ${k.label} | วิเคราะห์เลขโรมัน + เลขพลิกกลับใต้เบสเอง`,
+        desc: `ดูคีย์ซิกเนเจอร์ โน้ตเบส และเลขโรมันพร้อมเลขพลิกกลับใต้บรรทัด 5 เส้น แล้วสร้างโน้ต 3 แนวบนให้ครบคอร์ด`,
+        bassNote,
+        romanBase: t.romanBase,
+        figures: t.figures,
+        solutionUpper: solUpper,
+        initialEditable: initialUpper,
+        requiredPcs,
+        voiceLabels: ['แนวล่าง (3)', 'แนวกลาง (2)', 'แนวบน (1)'],
+        solutionNames: `${t.romanBase} (${t.figures.join('/')}) ในคีย์ ${k.label}: เบส ${formatNote(bassNote, false)} + บน ${solUpper.map(n => formatNote(n, false)).join(' – ')}`
+      });
+    }
+    return out;
   }
 
-  // 4. DIATONIC SUBSTITUTION & CHORD SPELLING (ไม่โชว์ชื่อคอร์ดในตัวเลือกตามที่ผู้ใช้กำหนด)
+  // 4. DIATONIC SUBSTITUTION (12 คีย์, 10 ข้อ — ตัวเลือก 4 ข้อแสดงชื่อคอร์ด + โน้ตในบรรทัด 5 เส้น VexFlow!)
   function genDiatonicSubQuiz(count) {
-    const bank = [
-      {
-        key: 'C Major', badge: 'Tonic Group (T)',
-        title: 'คอร์ดใดสามารถแทนคอร์ด I (C) ในกลุ่ม Tonic ได้ดีที่สุด?',
-        notes: [{step:'A',alter:0,octave:4},{step:'C',alter:0,octave:5},{step:'E',alter:0,octave:5}],
-        answer: 'A – C – E',
-        options: ['A – C – E', 'F – A – C', 'G – B – D', 'D – F – A'],
-        explain: 'คอร์ดกลุ่ม Tonic ที่แทน I ได้คือ vi (A–C–E) เพราะมีโน้ตร่วมถึง 2 ตัวคือ C และ E'
-      },
-      {
-        key: 'G Major', badge: 'Subdominant Group (SD)',
-        title: 'คอร์ดใดสามารถแทนคอร์ด IV (C) ในกลุ่ม Subdominant ของคีย์ G Major?',
-        notes: [{step:'A',alter:0,octave:4},{step:'C',alter:0,octave:5},{step:'E',alter:0,octave:5}],
-        answer: 'A – C – E',
-        options: ['A – C – E', 'D – F♯ – A', 'G – B – D', 'F♯ – A – C'],
-        explain: 'ในคีย์ G Major คอร์ด ii (A–C–E) แทน IV (C–E–G) ได้อย่างสมบูรณ์เพราะร่วมโน้ต C และ E'
-      },
-      {
-        key: 'F Major', badge: 'Dominant Group (D)',
-        title: 'คอร์ดใดอยู่ในกลุ่ม Dominant แทนคอร์ด V (C) ในคีย์ F Major?',
-        notes: [{step:'E',alter:0,octave:4},{step:'G',alter:0,octave:4},{step:'B',alter:-1,octave:4}],
-        answer: 'E – G – B♭',
-        options: ['E – G – B♭', 'G – B♭ – D', 'D – F – A', 'B♭ – D – F'],
-        explain: 'คอร์ด vii° (E–G–B♭) มี Leading Tone (E) และโน้ตที่ 7 ของ V7 (B♭) จึงทำหน้าที่ Dominant แทน V ได้'
-      },
-      {
-        key: 'D Major', badge: 'Chord Spelling',
-        title: 'โน้ตในคอร์ด Bm7 (vi7 ในคีย์ D Major) ประกอบด้วยโน้ตใดบ้าง?',
-        notes: [{step:'B',alter:0,octave:4},{step:'D',alter:0,octave:5},{step:'F',alter:1,octave:5},{step:'A',alter:0,octave:5}],
-        answer: 'B – D – F♯ – A',
-        options: ['B – D – F♯ – A', 'B – D♯ – F♯ – A', 'B – D – F – A', 'B – D – F♯ – A♯'],
-        explain: 'Minor 7th สะกดด้วย 1 – ♭3 – 5 – ♭7 จึงได้ B – D – F♯ – A'
-      },
-      {
-        key: 'B♭ Major', badge: 'Chord Spelling',
-        title: 'โน้ตในคอร์ด F7 (V7 ในคีย์ B♭ Major) ประกอบด้วยโน้ตใดบ้าง?',
-        notes: [{step:'F',alter:0,octave:4},{step:'A',alter:0,octave:4},{step:'C',alter:0,octave:5},{step:'E',alter:-1,octave:5}],
-        answer: 'F – A – C – E♭',
-        options: ['F – A – C – E♭', 'F – A♭ – C – E♭', 'F – A – C – E', 'F – A – C♯ – E♭'],
-        explain: 'Dominant 7th สะกดด้วย 1 – 3 – 5 – ♭7 จึงได้ F – A – C – E♭'
-      },
-      {
-        key: 'A Major', badge: 'Tonic Group (T)',
-        title: 'คอร์ดใดสามารถแทนคอร์ด I (A) ในคีย์ A Major โดยมีโน้ตร่วม 2 ตัว?',
-        notes: [{step:'F',alter:1,octave:4},{step:'A',alter:0,octave:4},{step:'C',alter:1,octave:5}],
-        answer: 'F♯ – A – C♯',
-        options: ['F♯ – A – C♯', 'E – G♯ – B', 'D – F♯ – A', 'B – D – F♯'],
-        explain: 'ในคีย์ A Major คอร์ด vi (F♯–A–C♯) มีโน้ตร่วม A และ C♯ กับคอร์ด I'
-      }
+    const qualities = ['', 'm', 'm', '', '', 'm', '°'];
+    const subPairs = [
+      { origDeg: 0, subDeg: 5, group: 'Tonic (T)',        origRoman: 'I',  subRoman: 'vi',   wrongDegs: [3, 4, 1] },
+      { origDeg: 0, subDeg: 2, group: 'Tonic (T)',        origRoman: 'I',  subRoman: 'iii',  wrongDegs: [3, 4, 1] },
+      { origDeg: 3, subDeg: 1, group: 'Subdominant (SD)', origRoman: 'IV', subRoman: 'ii',   wrongDegs: [0, 4, 2] },
+      { origDeg: 4, subDeg: 6, group: 'Dominant (D)',     origRoman: 'V',  subRoman: 'vii°', wrongDegs: [0, 3, 1] }
     ];
-    return shuffle(bank).slice(0, count).map((q, idx) => ({
-      kind: 'mcq',
-      renderType: 'chord',
-      keyLabel: q.key,
-      badge: q.badge,
-      title: `ข้อที่ ${idx + 1}: ${q.title}`,
-      subMobile: `คีย์ ${q.key} | ดูโน้ตบนบรรทัด 5 เส้น`,
-      desc: q.title,
-      notes: q.notes,
-      answer: q.answer,
-      options: shuffle(q.options).map(o => ({ key: o, label: o })),
-      explain: q.explain
-    }));
+
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const sp = subPairs[i % subPairs.length];
+      const scale = buildMajorScale(k, 4);
+
+      const buildTriadInTreble = (deg) => {
+        const r = scale[deg % 7];
+        const t3 = scale[(deg + 2) % 7];
+        const t5 = scale[(deg + 4) % 7];
+        const n1 = placeNearMidi(r, 64); // ใกล้ E4
+        let n2 = placeNearMidi(t3, noteToMidi(n1) + 4);
+        if (noteToMidi(n2) <= noteToMidi(n1)) n2 = { ...n2, octave: n2.octave + 1 };
+        let n3 = placeNearMidi(t5, noteToMidi(n2) + 4);
+        if (noteToMidi(n3) <= noteToMidi(n2)) n3 = { ...n3, octave: n3.octave + 1 };
+        if (noteToMidi(n3) > 81) { n1.octave--; n2.octave--; n3.octave--; }
+        const name = `${formatNote(r, false)}${qualities[deg % 7]}`;
+        return { name, notes: [n1, n2, n3] };
+      };
+
+      const origChord = buildTriadInTreble(sp.origDeg);
+      const ansChord = buildTriadInTreble(sp.subDeg);
+      const wrongChords = sp.wrongDegs.map(d => buildTriadInTreble(d));
+
+      const opts = shuffle([ansChord, ...wrongChords]).map(c => ({
+        key: c.name,
+        label: c.name,
+        notes: c.notes
+      }));
+
+      out.push({
+        kind: 'mcq',
+        renderType: 'chord',
+        mcqStyle: 'vex-chord-cards',
+        keyLabel: k.label,
+        badge: `Diatonic Sub • ${sp.group}`,
+        title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ดใดสามารถแทนคอร์ด ${sp.origRoman} (${origChord.name}) ในกลุ่ม ${sp.group} ได้?`,
+        subMobile: `คีย์ ${k.label} | เลือกคอร์ดแทน ${sp.origRoman} (${origChord.name})`,
+        desc: `เปรียบเทียบโน้ตบนบรรทัด 5 เส้น แล้วเลือกคอร์ดที่อยู่ในกลุ่มหน้าที่ ${sp.group} เดียวกับ ${origChord.name}`,
+        notes: origChord.notes,
+        answer: ansChord.name,
+        options: opts,
+        explain: `ในคีย์ ${k.label} คอร์ด ${sp.subRoman} (${ansChord.name}) อยู่ในกลุ่ม ${sp.group} และมีโน้ตร่วมกับคอร์ด ${sp.origRoman} (${origChord.name}) ถึง 2 ตัว จึงแทนกันได้ดี`
+      });
+    }
+    return out;
   }
 
-  // 5. CADENCE (4-Part Grand Staff)
+  // 5. CADENCE (12 คีย์, 10 ข้อ)
   function genCadenceQuiz(count) {
-    const bank = [
+    const cadTypes = [
       {
-        keyKey: 'C_maj', keyLabel: 'C Major', answer: 'PAC',
-        chords: [
-          { roman: 'V', bass:{step:'G',alter:0,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-          { roman: 'I', bass:{step:'C',alter:0,octave:3}, tenor:{step:'E',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
+        key: 'PAC', label: 'PAC (Perfect Authentic)',
+        build: (scale) => [
+          buildSATBChord(scale, 4, { roman: 'V', bassTarget: 43, sopranoTarget: 71 }),
+          buildSATBChord(scale, 0, { roman: 'I', bassTarget: 48, sopranoTarget: 72 })
         ],
-        explain: 'Perfect Authentic Cadence (PAC): V → I ทั้งสองคอร์ดเป็น Root Position และ Soprano จบที่ Tonic (C5)'
+        explain: (k) => `Perfect Authentic Cadence (PAC) ในคีย์ ${k.label}: V → I ทั้งคู่เป็น Root Position และ Soprano จบที่ Tonic`
       },
       {
-        keyKey: 'G_maj', keyLabel: 'G Major', answer: 'IAC',
-        chords: [
-          { roman: 'V⁶', bass:{step:'F',alter:1,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'I',  bass:{step:'G',alter:0,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} }
+        key: 'IAC', label: 'IAC (Imperfect Authentic)',
+        build: (scale) => [
+          buildSATBChord(scale, 4, { inv: 1, roman: 'V⁶', bassTarget: 46, sopranoTarget: 74 }),
+          buildSATBChord(scale, 0, { inv: 0, roman: 'I',  bassTarget: 48, sopranoTarget: 64 })
         ],
-        explain: 'Imperfect Authentic Cadence (IAC): คอร์ด V พลิกกลับ (V⁶) และ Soprano ไม่ได้จบที่ Tonic'
+        explain: (k) => `Imperfect Authentic Cadence (IAC) ในคีย์ ${k.label}: คอร์ด V พลิกกลับเป็น V⁶ หรือ Soprano ไม่ได้จบที่ Tonic`
       },
       {
-        keyKey: 'F_maj', keyLabel: 'F Major', answer: 'Plagal',
-        chords: [
-          { roman: 'IV', bass:{step:'B',alter:-1,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'B',alter:-1,octave:4} },
-          { roman: 'I',  bass:{step:'F',alter:0,octave:2},  tenor:{step:'C',alter:0,octave:4}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'A',alter:0,octave:4} }
+        key: 'Plagal', label: 'Plagal Cadence (IV–I)',
+        build: (scale) => [
+          buildSATBChord(scale, 3, { roman: 'IV', bassTarget: 45 }),
+          buildSATBChord(scale, 0, { roman: 'I',  bassTarget: 48 })
         ],
-        explain: 'Plagal Cadence (Amen Cadence): การเคลื่อนจาก IV → I'
+        explain: (k) => `Plagal Cadence (Amen Cadence) ในคีย์ ${k.label}: การเคลื่อนจาก IV → I`
       },
       {
-        keyKey: 'D_maj', keyLabel: 'D Major', answer: 'Half',
-        chords: [
-          { roman: 'I', bass:{step:'D',alter:0,octave:3}, tenor:{step:'F',alter:1,octave:3}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'V', bass:{step:'A',alter:0,octave:2}, tenor:{step:'E',alter:0,octave:3}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'C',alter:1,octave:5} }
+        key: 'Half', label: 'Half Cadence (I–V)',
+        build: (scale) => [
+          buildSATBChord(scale, 0, { roman: 'I', bassTarget: 48 }),
+          buildSATBChord(scale, 4, { roman: 'V', bassTarget: 43 })
         ],
-        explain: 'Half Cadence (HC): หยุดพักที่คอร์ด V ให้ความรู้สึกค้างคาชั่วคราว'
+        explain: (k) => `Half Cadence (HC) ในคีย์ ${k.label}: หยุดพักชั่วคราวที่คอร์ด V`
       },
       {
-        keyKey: 'C_maj', keyLabel: 'C Major', answer: 'Deceptive',
-        chords: [
-          { roman: 'V',  bass:{step:'G',alter:0,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-          { roman: 'vi', bass:{step:'A',alter:0,octave:2}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
+        key: 'Deceptive', label: 'Deceptive Cadence (V–vi)',
+        build: (scale) => [
+          buildSATBChord(scale, 4, { roman: 'V',  bassTarget: 43 }),
+          buildSATBChord(scale, 5, { roman: 'vi', bassTarget: 45 })
         ],
-        explain: 'Deceptive Cadence (DC): คอร์ด V หักมุมไปจบที่ vi แทนที่จะเป็น I (และซ้ำตัวที่ 3 ใน vi)'
+        explain: (k) => `Deceptive Cadence (DC) ในคีย์ ${k.label}: คอร์ด V หักมุมไปจบที่ vi แทนที่จะเป็น I`
       }
     ];
-    const allOpts = [
-      { key: 'PAC', label: 'PAC (Perfect Authentic)' },
-      { key: 'IAC', label: 'IAC (Imperfect Authentic)' },
-      { key: 'Plagal', label: 'Plagal Cadence (IV–I)' },
-      { key: 'Half', label: 'Half Cadence (–V)' },
-      { key: 'Deceptive', label: 'Deceptive Cadence (V–vi)' }
-    ];
-    return shuffle(bank).slice(0, count).map((q, idx) => {
-      const distractors = shuffle(allOpts.filter(o => o.key !== q.answer)).slice(0, 3);
-      const correctOpt = allOpts.find(o => o.key === q.answer);
-      return {
+
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const ct = cadTypes[i % cadTypes.length];
+      const scale = buildMajorScale(k, 4);
+      const chords = ct.build(scale);
+      const distractors = shuffle(cadTypes.filter(x => x.key !== ct.key)).slice(0, 3);
+      out.push({
         kind: 'mcq',
         renderType: 'grand',
-        keyKey: q.keyKey,
-        keyLabel: q.keyLabel,
-        badge: 'Cadence Analysis',
-        title: `ข้อที่ ${idx + 1}: คู่คอร์ดนี้คือ Cadence ชนิดใด?`,
-        subMobile: `คีย์ ${q.keyLabel} | ฟังและดูแนว SATB`,
-        desc: `วิเคราะห์คู่คอร์ดในคีย์ ${q.keyLabel} บน Grand Staff แล้วเลือกรูปแบบ Cadence ที่ถูกต้อง`,
-        chords: q.chords,
-        answer: q.answer,
-        options: shuffle([correctOpt, ...distractors]),
-        explain: q.explain
-      };
-    });
+        keyKey: k.keyKey,
+        keyLabel: k.label,
+        badge: 'Cadence (12 คีย์)',
+        title: `ข้อที่ ${i + 1}: คู่คอร์ดในคีย์ ${k.label} บน Grand Staff นี้คือ Cadence ชนิดใด?`,
+        subMobile: `คีย์ ${k.label} | วิเคราะห์คู่คอร์ด SATB`,
+        desc: `ฟังเสียงและวิเคราะห์คู่คอร์ดในคีย์ ${k.label} บนบรรทัด 5 เส้นคู่ แล้วเลือกชนิดของ Cadence`,
+        chords,
+        answer: ct.key,
+        options: shuffle([ct, ...distractors]).map(x => ({ key: x.key, label: x.label })),
+        explain: ct.explain(k)
+      });
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
-  // 6. DOMINANT 7TH (V7) & vii°
+  // 6. DOMINANT 7TH (V7) & vii° (12 คีย์, 10 ข้อ)
   function genDom7Quiz(count) {
-    const bank = [
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'V⁷ Resolution',
-        title: 'โน้ตที่ 7 ของคอร์ด G7 (F4) ต้องคลี่คลายไปที่โน้ตใดในคอร์ด C?',
-        chords: [
-          { roman: 'V⁷', bass:{step:'G',alter:0,octave:2}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'I',  bass:{step:'C',alter:0,octave:3}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'ลงครึ่งเสียงไป E (3rd ของ I)',
-        options: ['ลงครึ่งเสียงไป E (3rd ของ I)', 'ขึ้นไป G (5th ของ I)', 'ค้างไว้ที่ F', 'กระโดดลงไป C'],
-        explain: 'Chordal 7th (ขั้นที่ 4 ของคีย์) เป็น Tendency Tone ที่ต้องคลี่คลายลงไปหาขั้นที่ 3 (F → E)'
-      },
-      {
-        keyKey: 'G_maj', keyLabel: 'G Major', badge: 'V⁷ Inversion',
-        title: 'คอร์ด D7 ที่มีโน้ต F♯ อยู่เบส มีสัญลักษณ์และแนวการคลี่คลายอย่างไร?',
-        chords: [
-          { roman: 'V⁶₅', bass:{step:'F',alter:1,octave:2}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'A',alter:0,octave:4} },
-          { roman: 'I',   bass:{step:'G',alter:0,octave:2}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'G',alter:0,octave:4} }
-        ],
-        answer: 'V⁶₅ → I (เบสขึ้นครึ่งเสียง)',
-        options: ['V⁶₅ → I (เบสขึ้นครึ่งเสียง)', 'V⁴₂ → I⁶ (เบสลง)', 'V⁴₃ → I⁶', 'V⁷ → vi'],
-        explain: 'V⁶₅ มี Leading Tone (F♯) อยู่เบส จึงคลี่คลายขึ้นครึ่งเสียงไปที่ Root ของ I (G)'
-      },
-      {
-        keyKey: 'F_maj', keyLabel: 'F Major', badge: 'V⁴₂ Resolution',
-        title: 'คอร์ด C7 ที่มีโน้ต B♭ (ตัวที่ 7) อยู่เบส จะคลี่คลายไปคอร์ดใด?',
-        chords: [
-          { roman: 'V⁴₂', bass:{step:'B',alter:-1,octave:2}, tenor:{step:'E',alter:0,octave:3}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'I⁶',  bass:{step:'A',alter:0,octave:2},  tenor:{step:'F',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'I⁶ (เบสลงไป A)',
-        options: ['I⁶ (เบสลงไป A)', 'I Root Position (เบสไป F)', 'IV (เบสค้าง B♭)', 'vi (เบสไป D)'],
-        explain: 'V⁴₂ มีตัวที่ 7 อยู่เบส จึงต้องคลี่คลายเบสลงครึ่งเสียง (B♭ → A) ส่งเข้าคอร์ด I⁶ เสมอ'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'vii°⁶ Dominant Family',
-        title: 'คอร์ด vii° (B–D–F) นิยมใช้ในตำแหน่งพลิกกลับใดมากที่สุด และซ้ำเสียงใด?',
-        chords: [
-          { roman: 'vii°⁶', bass:{step:'D',alter:0,octave:3}, tenor:{step:'F',alter:0,octave:3}, alto:{step:'B',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'I⁶',    bass:{step:'E',alter:0,octave:3}, tenor:{step:'E',alter:0,octave:3}, alto:{step:'C',alter:0,octave:5}, soprano:{step:'G',alter:0,octave:4} }
-        ],
-        answer: 'vii°⁶ และซ้ำโน้ตเบส (3rd)',
-        options: ['vii°⁶ และซ้ำโน้ตเบส (3rd)', 'vii° Root และซ้ำ Leading Tone', 'vii°⁶₄ และซ้ำ 5th', 'vii° Root และตัด 3rd ออก'],
-        explain: 'vii° นิยมใช้เป็น vii°⁶ เพื่อหลีกเลี่ยง Tritone กับเบส และซ้ำตัวที่ 3 (เบส D) ห้ามซ้ำ Leading Tone (B)'
-      },
-      {
-        keyKey: 'A_min', keyLabel: 'A Minor', badge: 'vii°⁷ in Minor',
-        title: 'คอร์ด G♯°⁷ (vii°⁷ ในคีย์ A Minor) มีระยะระหว่าง G♯–F เป็นขั้นคู่ใด?',
-        chords: [
-          { roman: 'vii°⁷', bass:{step:'G',alter:1,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-          { roman: 'i',     bass:{step:'A',alter:0,octave:2}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'A',alter:0,octave:4} }
-        ],
-        answer: 'Diminished 7th (d7)',
-        options: ['Diminished 7th (d7)', 'Minor 7th (m7)', 'Major 7th (M7)', 'Augmented 6th (A6)'],
-        explain: 'vii°⁷ ใน Harmonic Minor เกิดจากการซ้อน Minor 3rd 3 ชั้น ทำให้คู่ 7 เป็น Diminished 7th (G♯ → F)'
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const scale = buildMajorScale(k, 4);
+      const domName = `${formatNote(scale[4], false)}7`;
+      const tonicName = formatNote(scale[0], false);
+      const n4Name = formatNote(scale[3], false);
+      const n3Name = formatNote(scale[2], false);
+      const n7Name = formatNote(scale[6], false);
+      const modeIdx = i % 4;
+
+      if (modeIdx === 0) {
+        const chords = [
+          buildSATBChord(scale, 4, { is7th: true, inv: 0, roman: 'V⁷' }),
+          buildSATBChord(scale, 0, { is7th: false, inv: 0, roman: 'I' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'V⁷ Resolution (12 คีย์)',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} โน้ตที่ 7 ของคอร์ด ${domName} (${n4Name}) ต้องคลี่คลายไปโน้ตใดในคอร์ด ${tonicName}?`,
+          subMobile: `คีย์ ${k.label} | ${domName} → ${tonicName}`,
+          desc: `วิเคราะห์การคลี่คลาย Chordal 7th ของ ${domName} ในคีย์ ${k.label}`,
+          chords,
+          answer: `ลงไป ${n3Name} (3rd ของ I)`,
+          options: shuffle([
+            { key: `ลงไป ${n3Name} (3rd ของ I)`, label: `ลงไป ${n3Name} (3rd ของ I)` },
+            { key: `ขึ้นไป ${formatNote(scale[4], false)} (5th ของ I)`, label: `ขึ้นไป ${formatNote(scale[4], false)} (5th ของ I)` },
+            { key: `ค้างไว้ที่ ${n4Name}`, label: `ค้างไว้ที่ ${n4Name}` },
+            { key: `กระโดดลงไป ${tonicName}`, label: `กระโดดลงไป ${tonicName}` }
+          ]),
+          explain: `Chordal 7th (${n4Name}) เป็น Tendency Tone ขั้นที่ 4 ต้องคลี่คลายลงครึ่งเสียงไปหาขั้นที่ 3 (${n3Name})`
+        });
+      } else if (modeIdx === 1) {
+        const chords = [
+          buildSATBChord(scale, 4, { is7th: true, inv: 1, roman: 'V⁶₅' }),
+          buildSATBChord(scale, 0, { is7th: false, inv: 0, roman: 'I' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'V⁶₅ Inversion (12 คีย์)',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด ${domName} ที่มีโน้ต ${n7Name} อยู่เบสคือสัญลักษณ์ใด และคลี่คลายไปคอร์ดใด?`,
+          subMobile: `คีย์ ${k.label} | เบส ${n7Name} (Leading Tone)`,
+          desc: `สังเกตโน้ตเบส (${n7Name}) ของคอร์ด ${domName} บน Grand Staff`,
+          chords,
+          answer: 'V⁶₅ → I (เบสขึ้นครึ่งเสียง)',
+          options: shuffle([
+            { key: 'V⁶₅ → I (เบสขึ้นครึ่งเสียง)', label: 'V⁶₅ → I (เบสขึ้นครึ่งเสียง)' },
+            { key: 'V⁴₂ → I⁶ (เบสลง)', label: 'V⁴₂ → I⁶ (เบสลง)' },
+            { key: 'V⁴₃ → IV', label: 'V⁴₃ → IV' },
+            { key: 'V⁷ → vi', label: 'V⁷ → vi' }
+          ]),
+          explain: `V⁶₅ มี Leading Tone (${n7Name}) อยู่เบส จึงคลี่คลายเบสขึ้นครึ่งเสียงไปที่ Root ของ I (${tonicName})`
+        });
+      } else if (modeIdx === 2) {
+        const chords = [
+          buildSATBChord(scale, 4, { is7th: true, inv: 3, roman: 'V⁴₂' }),
+          buildSATBChord(scale, 0, { is7th: false, inv: 1, roman: 'I⁶' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'V⁴₂ Resolution (12 คีย์)',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด ${domName} ที่มีโน้ตที่ 7 (${n4Name}) อยู่เบส (V⁴₂) จะคลี่คลายไปคอร์ดใด?`,
+          subMobile: `คีย์ ${k.label} | เบส ${n4Name} (7th)`,
+          desc: `โน้ตที่ 7 (${n4Name}) อยู่เบสในตำแหน่ง V⁴₂ ต้องคลี่คลายลงเสมอ`,
+          chords,
+          answer: `I⁶ (เบสลงไป ${n3Name})`,
+          options: shuffle([
+            { key: `I⁶ (เบสลงไป ${n3Name})`, label: `I⁶ (เบสลงไป ${n3Name})` },
+            { key: `I Root Position (เบสไป ${tonicName})`, label: `I Root Position (เบสไป ${tonicName})` },
+            { key: 'IV (เบสค้าง)', label: 'IV (เบสค้าง)' },
+            { key: 'vi (เบสขึ้น)', label: 'vi (เบสขึ้น)' }
+          ]),
+          explain: `V⁴₂ มีตัวที่ 7 (${n4Name}) อยู่เบส จึงคลี่คลายเบสลงไป ${n3Name} ส่งเข้าคอร์ด I⁶ เสมอ`
+        });
+      } else {
+        const chords = [
+          buildSATBChord(scale, 6, { is7th: false, inv: 1, roman: 'vii°⁶' }),
+          buildSATBChord(scale, 0, { is7th: false, inv: 1, roman: 'I⁶' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'vii° Dominant Family',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด vii° (${n7Name}°) นิยมพลิกกลับแบบใด และควรซ้ำเสียงใด?`,
+          subMobile: `คีย์ ${k.label} | คอร์ด ${n7Name}°`,
+          desc: `วิเคราะห์การใช้คอร์ด Diminished Triad ทำหน้าที่ Dominant ในคีย์ ${k.label}`,
+          chords,
+          answer: 'vii°⁶ และซ้ำโน้ตเบส (3rd)',
+          options: shuffle([
+            { key: 'vii°⁶ และซ้ำโน้ตเบส (3rd)', label: 'vii°⁶ และซ้ำโน้ตเบส (3rd)' },
+            { key: 'vii° Root และซ้ำ Leading Tone', label: 'vii° Root และซ้ำ Leading Tone' },
+            { key: 'vii°⁶₄ และซ้ำ 5th', label: 'vii°⁶₄ และซ้ำ 5th' },
+            { key: 'vii° Root และตัด 3rd ออก', label: 'vii° Root และตัด 3rd ออก' }
+          ]),
+          explain: `คอร์ด vii° นิยมใช้ในตำแหน่ง vii°⁶ เพื่อหลีกเลี่ยง Tritone กับเบส และซ้ำตัวที่ 3 (ห้ามซ้ำ Leading Tone ${n7Name})`
+        });
       }
-    ];
-    return shuffle(bank).slice(0, count).map((q, idx) => ({
-      kind: 'mcq',
-      renderType: 'grand',
-      keyKey: q.keyKey,
-      keyLabel: q.keyLabel,
-      badge: q.badge,
-      title: `ข้อที่ ${idx + 1}: ${q.title}`,
-      subMobile: `คีย์ ${q.keyLabel} | ${q.badge}`,
-      desc: q.title,
-      chords: q.chords,
-      answer: q.answer,
-      options: shuffle(q.options).map(o => ({ key: o, label: o })),
-      explain: q.explain
-    }));
+    }
+    return out;
   }
 
-  // 7. BASIC FOUR-PART WRITING
+  // 7. BASIC FOUR-PART WRITING (12 คีย์, 10 ข้อ)
   function genBasic4PartQuiz(count) {
-    const bank = [
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Spacing Rule',
-        title: 'คอร์ดนี้มีข้อผิดพลาดเรื่องระยะห่าง (Spacing) ระหว่างแนวเสียงคู่ใด?',
-        chords: [
-          { roman: 'I (✗)', bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'C',alter:0,octave:4}, soprano:{step:'E',alter:0,octave:5} }
-        ],
-        answer: 'S–A ห่างเกิน 1 คู่แปด',
-        options: ['S–A ห่างเกิน 1 คู่แปด', 'A–T ห่างเกิน 1 คู่แปด', 'T–B ห่างเกิน 1 คู่แปด (ผิดกฎ)', 'ถูกต้องไม่มีข้อผิดพลาด'],
-        explain: 'Soprano (E5) ห่างจาก Alto (C4) เกิน 1 Octave (คู่ 10) ผิดกฎ Spacing (S–A และ A–T ห้ามเกินคู่ 8)'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Open vs Close Voicing',
-        title: 'การจัดวางโน้ต 3 แนวบน (S–A–T) ของคอร์ดนี้เป็น Voicing แบบใด?',
-        chords: [
-          { roman: 'I', bass:{step:'C',alter:0,octave:3}, tenor:{step:'E',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'Close Voicing (S–T ≤ คู่ 8)',
-        options: ['Close Voicing (S–T ≤ คู่ 8)', 'Open Voicing (S–T > คู่ 8)', 'Voice Crossing', 'Overlap'],
-        explain: 'Soprano (C5) ถึง Tenor (E4) ห่างกันเพียงคู่ 6 (ไม่เกิน 1 คู่แปด) จึงเป็น Close Voicing'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Voice Motion',
-        title: 'การเคลื่อนที่ของคู่เสียง Soprano และ Bass ในตัวอย่างนี้เป็นแบบใด?',
-        chords: [
-          { roman: 'I', bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'IV', bass:{step:'F',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'A',alter:0,octave:4} }
-        ],
-        answer: 'Contrary motion',
-        options: ['Contrary motion', 'Parallel motion', 'Oblique motion', 'Static motion'],
-        explain: 'Bass เคลื่อนขึ้น (C3 → F3) ขณะที่ Soprano เคลื่อนลง (C5 → A4) สวนทางกัน เรียกว่า Contrary motion'
-      },
-      {
-        keyKey: 'G_maj', keyLabel: 'G Major', badge: 'Doubling Rule',
-        title: 'ในคอร์ด Root Position Triad (เช่น G Major) ควรซ้ำเสียงโน้ตตัวใดเป็นอันดับแรก?',
-        chords: [
-          { roman: 'I', bass:{step:'G',alter:0,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} }
-        ],
-        answer: 'ซ้ำตัว Root (เบส)',
-        options: ['ซ้ำตัว Root (เบส)', 'ซ้ำ Leading Tone', 'ซ้ำโน้ตที่ 7', 'ห้ามซ้ำโน้ตใดเลย'],
-        explain: 'คอร์ด Root Position Triad นิยมซ้ำ Root (เบส) เป็นหลัก และห้ามซ้ำ Leading Tone เด็ดขาด'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Voice Motion',
-        title: 'หากแนวหนึ่งค้างโน้ตเดิม (Common Tone) และอีกแนวขยับขึ้น/ลง เรียกว่า Motion ใด?',
-        chords: [
-          { roman: 'I', bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'IV', bass:{step:'F',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'Oblique motion',
-        options: ['Oblique motion', 'Parallel motion', 'Contrary motion', 'Similar motion'],
-        explain: 'Soprano ค้างที่ C5 ขณะที่ Bass เคลื่อนลง C3 → F2 เรียกว่า Oblique motion'
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const scale = buildMajorScale(k, 4);
+      const qType = i % 5;
+
+      if (qType === 0) {
+        // Spacing error S-A > 8ve
+        const ch = buildSATBChord(scale, 0, { roman: 'I (✗)', tenorTarget: 55, altoTarget: 60, sopranoTarget: 76 });
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Spacing Rule (12 คีย์)',
+          title: `ข้อที่ ${i + 1}: คอร์ด I ในคีย์ ${k.label} นี้มีข้อผิดพลาดเรื่อง Spacing ระหว่างแนวใด?`,
+          subMobile: `คีย์ ${k.label} | ตรวจระยะห่าง S–A, A–T`,
+          desc: 'ตรวจระยะห่างระหว่าง Soprano–Alto และ Alto–Tenor บน Grand Staff',
+          chords: [ch],
+          answer: 'S–A ห่างเกิน 1 คู่แปด',
+          options: shuffle([
+            { key: 'S–A ห่างเกิน 1 คู่แปด', label: 'S–A ห่างเกิน 1 คู่แปด' },
+            { key: 'A–T ห่างเกิน 1 คู่แปด', label: 'A–T ห่างเกิน 1 คู่แปด' },
+            { key: 'T–B ห่างเกิน 1 คู่แปด (ผิดกฎ)', label: 'T–B ห่างเกิน 1 คู่แปด (ผิดกฎ)' },
+            { key: 'ถูกต้องไม่มีข้อผิดพลาด', label: 'ถูกต้องไม่มีข้อผิดพลาด' }
+          ]),
+          explain: 'ระยะห่างระหว่าง Soprano และ Alto เกิน 1 Octave (ผิดกฎ Spacing) ส่วน T–B สามารถห่างเกิน 1 คู่แปดได้'
+        });
+      } else if (qType === 1) {
+        // Close Voicing
+        const ch = buildSATBChord(scale, 0, { roman: 'I', tenorTarget: 62, altoTarget: 66, sopranoTarget: 70 });
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Open vs Close Voicing',
+          title: `ข้อที่ ${i + 1}: การวางโน้ต 3 แนวบน (S–A–T) ในคีย์ ${k.label} นี้เป็น Voicing แบบใด?`,
+          subMobile: `คีย์ ${k.label} | ดูระยะห่าง S–T`,
+          desc: 'สังเกตระยะห่างระหว่าง Soprano และ Tenor ว่าไม่เกิน 1 คู่แปดหรือไม่',
+          chords: [ch],
+          answer: 'Close Voicing (S–T ≤ คู่ 8)',
+          options: shuffle([
+            { key: 'Close Voicing (S–T ≤ คู่ 8)', label: 'Close Voicing (S–T ≤ คู่ 8)' },
+            { key: 'Open Voicing (S–T > คู่ 8)', label: 'Open Voicing (S–T > คู่ 8)' },
+            { key: 'Voice Crossing', label: 'Voice Crossing' },
+            { key: 'Voice Overlap', label: 'Voice Overlap' }
+          ]),
+          explain: 'Soprano และ Tenor ห่างกันไม่เกิน 1 คู่แปด จึงเป็นการวางเสียงแบบ Close Voicing'
+        });
+      } else if (qType === 2) {
+        // Contrary motion
+        const c1 = buildSATBChord(scale, 0, { roman: 'I',  bassTarget: 45, sopranoTarget: 72 });
+        const c2 = buildSATBChord(scale, 3, { roman: 'IV', bassTarget: 50, sopranoTarget: 67 });
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Voice Motion',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} แนว Bass เคลื่อนขึ้นขณะที่ Soprano เคลื่อนลง เรียกว่า Motion ใด?`,
+          subMobile: `คีย์ ${k.label} | ทิศทางสวนทางกัน`,
+          desc: 'วิเคราะห์ทิศทางการเคลื่อนที่ของแนว Soprano เทียบกับแนว Bass',
+          chords: [c1, c2],
+          answer: 'Contrary motion',
+          options: shuffle([
+            { key: 'Contrary motion', label: 'Contrary motion' },
+            { key: 'Parallel motion', label: 'Parallel motion' },
+            { key: 'Oblique motion', label: 'Oblique motion' },
+            { key: 'Static motion', label: 'Static motion' }
+          ]),
+          explain: 'แนวหนึ่งเคลื่อนขึ้นและอีกแนวเคลื่อนลงสวนทางกัน เรียกว่า Contrary motion'
+        });
+      } else if (qType === 3) {
+        // Doubling
+        const ch = buildSATBChord(scale, 0, { roman: 'I' });
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Doubling Rule',
+          title: `ข้อที่ ${i + 1}: ในคอร์ด Root Position Triad คีย์ ${k.label} ควรซ้ำเสียงโน้ตตัวใดเป็นอันดับแรก?`,
+          subMobile: `คีย์ ${k.label} | หลักการ Doubling`,
+          desc: 'เลือกโน้ตที่เหมาะสมที่สุดในการซ้ำเสียงสำหรับคอร์ด Root Position Triad',
+          chords: [ch],
+          answer: 'ซ้ำตัว Root (เบส)',
+          options: shuffle([
+            { key: 'ซ้ำตัว Root (เบส)', label: 'ซ้ำตัว Root (เบส)' },
+            { key: 'ซ้ำ Leading Tone', label: 'ซ้ำ Leading Tone' },
+            { key: 'ซ้ำโน้ตที่ 7', label: 'ซ้ำโน้ตที่ 7' },
+            { key: 'ห้ามซ้ำโน้ตใดเลย', label: 'ห้ามซ้ำโน้ตใดเลย' }
+          ]),
+          explain: 'Root Position Triad นิยมซ้ำ Root (เบส) เพื่อความมั่นคงของเสียง และห้ามซ้ำ Leading Tone เด็ดขาด'
+        });
+      } else {
+        // Tendency Tone
+        const ch = buildSATBChord(scale, 4, { roman: 'V' });
+        const n7 = formatNote(scale[6], false);
+        const n1 = formatNote(scale[0], false);
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Tendency Tone',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} โน้ต Leading Tone (${n7}) มีแนวโน้มคลี่คลายไปที่โน้ตใด?`,
+          subMobile: `คีย์ ${k.label} | ขั้นที่ 7 → 1`,
+          desc: 'หลักการเขียนทำนองและ Tendency Tone สำหรับขั้นที่ 7 ของสเกล',
+          chords: [ch, buildSATBChord(scale, 0, { roman: 'I' })],
+          answer: `ขึ้นครึ่งเสียงไป ${n1} (ขั้นที่ 1)`,
+          options: shuffle([
+            { key: `ขึ้นครึ่งเสียงไป ${n1} (ขั้นที่ 1)`, label: `ขึ้นครึ่งเสียงไป ${n1} (ขั้นที่ 1)` },
+            { key: `ลงไป ${formatNote(scale[5], false)} (ขั้นที่ 6)`, label: `ลงไป ${formatNote(scale[5], false)} (ขั้นที่ 6)` },
+            { key: `กระโดดไป ${formatNote(scale[3], false)} (ขั้นที่ 4)`, label: `กระโดดไป ${formatNote(scale[3], false)} (ขั้นที่ 4)` },
+            { key: 'ค้างไว้ไม่เปลี่ยนเสียง', label: 'ค้างไว้ไม่เปลี่ยนเสียง' }
+          ]),
+          explain: `Leading Tone (${n7}) มีแรงดึงดูดสูงให้คลี่คลายขึ้นครึ่งเสียงเข้าหา Tonic (${n1})`
+        });
       }
-    ];
-    return shuffle(bank).slice(0, count).map((q, idx) => ({
-      kind: 'mcq',
-      renderType: 'grand',
-      keyKey: q.keyKey,
-      keyLabel: q.keyLabel,
-      badge: q.badge,
-      title: `ข้อที่ ${idx + 1}: ${q.title}`,
-      subMobile: `คีย์ ${q.keyLabel} | ${q.badge}`,
-      desc: q.title,
-      chords: q.chords,
-      answer: q.answer,
-      options: shuffle(q.options).map(o => ({ key: o, label: o })),
-      explain: q.explain
-    }));
+    }
+    return out;
   }
 
-  // 8. ROOT POSITION PART WRITING (Interactive 4-Part VexFlow Note-Writing + HarmonyRules Grading!)
+  // 8. ROOT POSITION PART WRITING (12 คีย์, 10 ข้อ, โหมดเขียน 4 แนวบน VexFlow Grand Staff)
   function genPartWritingQuiz(count) {
-    const presets = [
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Bass 4th/5th (1 Common Tone)',
-        title: 'เชื่อมคอร์ด I → IV (เก็บ 1 Common Tone)',
-        desc: 'เบสกระโดดคู่ 4 (C→F) เก็บโน้ต C ไว้ในแนวเดิม แล้วขยับอีก 2 แนวเป็นขั้นคู่ 2 โดยไม่ให้เกิด Parallel 5th/8ve',
-        c1: { roman: 'I',  bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-        c2Sol: { roman: 'IV', bass:{step:'F',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-        c2Init: { roman: 'IV', bass:{step:'F',alter:0,octave:2}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} }
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Bass 4th/5th (1 Common Tone)',
-        title: 'เชื่อมคอร์ด I → V (เก็บ 1 Common Tone)',
-        desc: 'เบสเดิน C→G เก็บโน้ต G ไว้ในแนว Tenor แล้วขยับ Soprano และ Alto เป็นขั้นคู่ 2',
-        c1: { roman: 'I', bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-        c2Sol: { roman: 'V', bass:{step:'G',alter:0,octave:2}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-        c2Init: { roman: 'V', bass:{step:'G',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Bass 3rd/6th (2 Common Tones)',
-        title: 'เชื่อมคอร์ด I → vi (เก็บ 2 Common Tones)',
-        desc: 'เบสลงคู่ 3 (C→A) เก็บโน้ต C และ E ไว้ในแนวเดิม แล้วขยับแนวที่เหลือเพียง 1 ขั้น',
-        c1: { roman: 'I',  bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-        c2Sol: { roman: 'vi', bass:{step:'A',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-        c2Init: { roman: 'vi', bass:{step:'A',alter:0,octave:2}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} }
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'Bass 2nd (Contrary Motion)',
-        title: 'เชื่อมคอร์ด IV → V (3 แนวบนสวนทางเบส)',
-        desc: 'เบสขึ้นคู่ 2 (F→G) ไม่มี Common Tone ให้เคลื่อนทั้ง 3 แนวบนสวนทางลงเพื่อกัน Parallel 5th/8ve',
-        c1: { roman: 'IV', bass:{step:'F',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-        c2Sol: { roman: 'V', bass:{step:'G',alter:0,octave:2}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-        c2Init: { roman: 'V', bass:{step:'G',alter:0,octave:2}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} }
-      },
-      {
-        keyKey: 'G_maj', keyLabel: 'G Major', badge: 'Bass 4th/5th (Cadence)',
-        title: 'เชื่อมคอร์ด V → I ในคีย์ G Major',
-        desc: 'คลี่คลาย Leading Tone (F♯ → G) และเก็บ Common Tone (D) ให้ถูกต้องตามหลัก 4 แนว',
-        c1: { roman: 'V', bass:{step:'D',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'F',alter:1,octave:4} },
-        c2Sol: { roman: 'I', bass:{step:'G',alter:0,octave:2}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'G',alter:0,octave:4} },
-        c2Init: { roman: 'I', bass:{step:'G',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'F',alter:1,octave:4} }
-      }
+    const progs = [
+      { d1: 0, r1: 'I',  d2: 3, r2: 'IV', badge: 'Bass 4th/5th (1 Common Tone)', hint: 'เก็บ Common Tone 1 ตัวไว้แนวเดิม อีก 2 แนวเดินขั้นคู่ 2' },
+      { d1: 0, r1: 'I',  d2: 4, r2: 'V',  badge: 'Bass 4th/5th (1 Common Tone)', hint: 'เก็บ Common Tone 1 ตัวไว้แนวเดิม อีก 2 แนวเดินขั้นคู่ 2' },
+      { d1: 0, r1: 'I',  d2: 5, r2: 'vi', badge: 'Bass 3rd/6th (2 Common Tones)', hint: 'เก็บ Common Tones ทั้ง 2 ตัวไว้แนวเดิม แนวที่เหลือขยับ 1 ขั้น' },
+      { d1: 3, r1: 'IV', d2: 4, r2: 'V',  badge: 'Bass 2nd (Contrary Motion)', hint: 'ไม่มี Common Tone ให้ทั้ง 3 แนวบนเคลื่อนสวนทางกับเบส' },
+      { d1: 4, r1: 'V',  d2: 0, r2: 'I',  badge: 'Authentic Cadence (V → I)', hint: 'คลี่คลาย Leading Tone ขึ้นหา Tonic และเก็บ Common Tone' }
     ];
-    return shuffle(presets).slice(0, count).map((p, idx) => ({
-      kind: 'write',
-      writeMode: 'partwriting',
-      keyKey: p.keyKey,
-      keyLabel: p.keyLabel,
-      badge: p.badge,
-      title: `ข้อที่ ${idx + 1}: ${p.title}`,
-      subMobile: `คีย์ ${p.keyLabel} | ปรับ S, A, T ในคอร์ดที่ 2 (${p.c2Sol.roman})`,
-      desc: p.desc,
-      c1: JSON.parse(JSON.stringify(p.c1)),
-      c2Sol: JSON.parse(JSON.stringify(p.c2Sol)),
-      c2Init: JSON.parse(JSON.stringify(p.c2Init)),
-      voiceLabels: ['Soprano', 'Alto', 'Tenor']
-    }));
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const p = progs[i % progs.length];
+      const scale = buildMajorScale(k, 4);
+      const c1 = buildSATBChord(scale, p.d1, { roman: p.r1, bassTarget: 46 });
+      const c2Sol = buildSATBChord(scale, p.d2, { roman: p.r2, bassTarget: 45, tenorTarget: noteToMidi(c1.tenor), altoTarget: noteToMidi(c1.alto), sopranoTarget: noteToMidi(c1.soprano) });
+      const c2Init = {
+        roman: p.r2,
+        bass: { ...c2Sol.bass },
+        soprano: shiftNoteDiatonic(c2Sol.soprano, 1, 60, 81),
+        alto: shiftNoteDiatonic(c2Sol.alto, -1, 55, 74),
+        tenor: shiftNoteDiatonic(c2Sol.tenor, 1, 48, 67)
+      };
+      out.push({
+        kind: 'write',
+        writeMode: 'partwriting',
+        keyKey: k.keyKey,
+        keyLabel: k.label,
+        badge: p.badge,
+        title: `ข้อที่ ${i + 1}: เชื่อมคอร์ด ${p.r1} → ${p.r2} ในคีย์ ${k.label}`,
+        subMobile: `คีย์ ${k.label} | ปรับ S, A, T ในคอร์ดที่ 2 (${p.r2})`,
+        desc: `${p.hint} (คีย์ ${k.label})`,
+        c1,
+        c2Sol,
+        c2Init,
+        voiceLabels: ['Soprano', 'Alto', 'Tenor']
+      });
+    }
+    return out;
   }
 
-  // 9. MINOR SCALE
+  // 9. MINOR SCALE (12 คีย์ Minor, 10 ข้อ)
   function genMinorScaleQuiz(count) {
     const types = [
       { id: 'Natural Minor',  iv: [0,2,3,5,7,8,10,12], half: [1,4], desc: 'ตรงตาม Key Signature ไม่มีโน้ตยกเสียง (ครึ่งเสียง 2–3, 5–6)' },
       { id: 'Harmonic Minor', iv: [0,2,3,5,7,8,11,12], half: [1,4,6], desc: 'ยกขั้นที่ 7 ขึ้นครึ่งเสียงเพื่อสร้าง Leading Tone (มีคู่ 2nd Augmented 6–7)' },
       { id: 'Melodic Minor',  iv: [0,2,3,5,7,9,11,12], half: [1,6], desc: 'ขาขึ้นยกทั้งขั้นที่ 6 และ 7 ขึ้นครึ่งเสียงเพื่อให้ทำนองลื่นไหล' }
     ];
-    const roots = [
-      { step: 'A', alter: 0, oct: 4 }, { step: 'D', alter: 0, oct: 4 },
-      { step: 'E', alter: 0, oct: 4 }, { step: 'C', alter: 0, oct: 4 },
-      { step: 'G', alter: 0, oct: 4 }, { step: 'B', alter: 0, oct: 3 }
-    ];
+    const keys = shuffle(ALL_12_MINOR_KEYS);
     const out = [];
     for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
       const t = types[i % types.length];
-      const r = pick(roots);
-      const notes = spellFromRoot(r.step, r.alter, r.oct, t.iv, [0,1,2,3,4,5,6,7]);
-      const rName = formatNote(r, false);
-      const opts = shuffle([
-        { key: 'Natural Minor', label: 'Natural Minor' },
-        { key: 'Harmonic Minor', label: 'Harmonic Minor' },
-        { key: 'Melodic Minor', label: 'Melodic Minor (ขาขึ้น)' },
-        { key: 'Major Scale', label: 'Major Scale' }
-      ]);
+      const oct = (k.root === 'A' || k.root === 'B') ? 3 : 4;
+      const notes = spellFromRoot(k.root, k.alter, oct, t.iv, [0,1,2,3,4,5,6,7]);
+      const rName = formatNote({ step: k.root, alter: k.alter, octave: oct }, false);
       out.push({
-        kind: 'mcq',
-        renderType: 'scale',
-        keyLabel: `${rName} Minor`,
-        badge: 'Minor Scale Type',
+        kind: 'mcq', renderType: 'scale',
+        keyLabel: k.label,
+        badge: 'Minor Scale (12 คีย์)',
         title: `ข้อที่ ${i + 1}: บันไดเสียง ${rName} บนบรรทัดนี้คือ Minor ชนิดใด?`,
         subMobile: `สังเกตขั้นที่ 6 และ 7 ของสเกล ${rName}`,
         desc: `ตรวจสอบโน้ตขั้นที่ 6 และ 7 ของบันไดเสียงเริ่มต้นที่ ${rName} บนบรรทัด 5 เส้น`,
         notes,
         halfSteps: t.half,
         answer: t.id,
-        options: opts,
+        options: shuffle([
+          { key: 'Natural Minor', label: 'Natural Minor' },
+          { key: 'Harmonic Minor', label: 'Harmonic Minor' },
+          { key: 'Melodic Minor', label: 'Melodic Minor (ขาขึ้น)' },
+          { key: 'Major Scale', label: 'Major Scale' }
+        ]),
         explain: `คำตอบคือ ${rName} ${t.id} — ${t.desc}`
       });
     }
-    return shuffle(out);
+    return out;
   }
 
-  // 10. MODE IN MELODIC MINOR
+  // 10. MODE IN MELODIC MINOR (12 คีย์, 10 ข้อ)
   function genMelodicModesQuiz(count) {
     const defs = [
       { name: 'Melodic Minor',    iv: [0,2,3,5,7,9,11,12], desc: 'โหมดที่ 1: 1 – 2 – ♭3 – 4 – 5 – 6 – 7 (ใช้กับ m(maj7))' },
-      { name: 'Dorian ♭2',        iv: [0,1,3,5,7,9,10,12], desc: 'โหมดที่ 2: 1 – ♭2 – ♭3 – 4 – 5 – 6 – ♭7 (Phrygian ♮6)' },
+      { name: 'Dorian ♭2',        iv: [0,1,3,5,7,9,10,12], desc: 'โหมดที่ 2: 1 – ♭2 – ♭3 – 4 – 5 – 6 – ♭7' },
       { name: 'Lydian Augmented', iv: [0,2,4,6,8,9,11,12], desc: 'โหมดที่ 3: 1 – 2 – 3 – ♯4 – ♯5 – 6 – 7 (ใช้กับ maj7♯5)' },
       { name: 'Lydian Dominant',  iv: [0,2,4,6,7,9,10,12], desc: 'โหมดที่ 4: 1 – 2 – 3 – ♯4 – 5 – 6 – ♭7 (ใช้กับ 7♯11)' },
       { name: 'Mixolydian ♭6',    iv: [0,2,4,5,7,8,10,12], desc: 'โหมดที่ 5: 1 – 2 – 3 – 4 – 5 – ♭6 – ♭7' },
       { name: 'Locrian ♮2',       iv: [0,2,3,5,6,8,10,12], desc: 'โหมดที่ 6: 1 – 2 – ♭3 – 4 – ♭5 – ♭6 – ♭7 (ใช้กับ m7♭5)' },
       { name: 'Altered Scale',    iv: [0,1,3,4,6,8,10,12], desc: 'โหมดที่ 7 (Super Locrian): 1 – ♭2 – ♯2 – 3 – ♭5 – ♭6 – ♭7' }
     ];
-    const picked = shuffle(defs).slice(0, count);
-    return picked.map((m, idx) => {
-      const notes = spellFromRoot('C', 0, 4, m.iv, [0,1,2,3,4,5,6,7]);
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const m = defs[i % defs.length];
+      const oct = (k.root === 'A' || k.root === 'B') ? 3 : 4;
+      const notes = spellFromRoot(k.root, k.alter, oct, m.iv, [0,1,2,3,4,5,6,7]);
+      const rName = formatNote({ step: k.root, alter: k.alter, octave: oct }, false);
       const distractors = shuffle(defs.filter(x => x.name !== m.name)).slice(0, 3);
-      return {
-        kind: 'mcq',
-        renderType: 'scale',
-        keyLabel: 'Melodic Minor',
-        badge: 'Melodic Minor Mode',
-        title: `ข้อที่ ${idx + 1}: โหมดใน Melodic Minor นี้มีชื่อว่าอะไร?`,
-        subMobile: 'สังเกตโน้ตเปลี่ยนเสียงเทียบกับสเกล C',
-        desc: 'ดูโครงสร้างโน้ตบนบรรทัด 5 เส้นและฟังเสียง แล้วเลือกชื่อโหมดใน Melodic Minor ให้ถูกต้อง',
+      out.push({
+        kind: 'mcq', renderType: 'scale',
+        keyLabel: `${rName} Mode`,
+        badge: 'Melodic Minor Mode (12 คีย์)',
+        title: `ข้อที่ ${i + 1}: โหมดใน Melodic Minor เริ่มต้นที่ ${rName} นี้มีชื่อว่าอะไร?`,
+        subMobile: `สังเกตโน้ตเปลี่ยนเสียงเริ่มต้นที่ ${rName}`,
+        desc: `ดูโครงสร้างโน้ตบนบรรทัด 5 เส้นและฟังเสียง แล้วเลือกชื่อโหมดใน Melodic Minor ให้ถูกต้อง`,
         notes,
         halfSteps: [],
         answer: m.name,
         options: shuffle([m, ...distractors]).map(x => ({ key: x.name, label: x.name })),
-        explain: `${m.name} — ${m.desc}`
-      };
-    });
+        explain: `${rName} ${m.name} — ${m.desc}`
+      });
+    }
+    return out;
   }
 
-  // 11. SECONDARY DOMINANT
+  // 11. SECONDARY DOMINANT (12 คีย์, 10 ข้อ)
   function genSecDomQuiz(count) {
-    const bank = [
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'V/V → V',
-        title: 'คอร์ด D Major (ที่มีโน้ต F♯) ส่งเข้าคอร์ด G ในคีย์ C Major คือสัญลักษณ์ใด?',
-        chords: [
-          { roman: '?', bass:{step:'D',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'F',alter:1,octave:4} },
-          { roman: 'V', bass:{step:'G',alter:0,octave:2}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'G',alter:0,octave:4} }
-        ],
-        answer: 'V/V',
-        options: ['V/V', 'V/ii', 'V/vi', 'V/IV'],
-        explain: 'D Major เป็น Dominant ของคอร์ด G (V ในคีย์ C) จึงเขียนเป็น V/V (Five of Five)'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'V/ii → ii',
-        title: 'คอร์ด A7 (มีโน้ต C♯) ส่งเข้าคอร์ด Dm ในคีย์ C Major คือสัญลักษณ์ใด?',
-        chords: [
-          { roman: '?',  bass:{step:'A',alter:0,octave:2}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'C',alter:1,octave:4}, soprano:{step:'E',alter:0,octave:4} },
-          { roman: 'ii', bass:{step:'D',alter:0,octave:3}, tenor:{step:'F',alter:0,octave:3}, alto:{step:'D',alter:0,octave:4}, soprano:{step:'A',alter:0,octave:4} }
-        ],
-        answer: 'V⁷/ii',
-        options: ['V⁷/ii', 'V⁷/V', 'V⁷/vi', 'V⁷/iii'],
-        explain: 'A7 เป็น Dominant 7th ของ Dm (ii ในคีย์ C) โดยมี C♯ เป็น Secondary Leading Tone ส่งขึ้นไป D'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'V/vi → vi',
-        title: 'คอร์ด E7 (มีโน้ต G♯) ส่งเข้าคอร์ด Am ในคีย์ C Major คือสัญลักษณ์ใด?',
-        chords: [
-          { roman: '?',  bass:{step:'E',alter:0,octave:3}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:1,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-          { roman: 'vi', bass:{step:'A',alter:0,octave:2}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'E',alter:0,octave:4} }
-        ],
-        answer: 'V⁷/vi',
-        options: ['V⁷/vi', 'V⁷/V', 'V⁷/IV', 'V⁷/ii'],
-        explain: 'E7 ส่งเข้าหาคอร์ด Am (vi ในคีย์ C) จึงเรียกว่า V⁷/vi'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C Major', badge: 'V⁷/IV → IV',
-        title: 'คอร์ด C7 (มีโน้ต B♭) ส่งเข้าคอร์ด F ในคีย์ C Major คือสัญลักษณ์ใด?',
-        chords: [
-          { roman: '?',  bass:{step:'C',alter:0,octave:3}, tenor:{step:'B',alter:-1,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'G',alter:0,octave:4} },
-          { roman: 'IV', bass:{step:'F',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3},  alto:{step:'F',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'V⁷/IV',
-        options: ['V⁷/IV', 'V⁷/V', 'V⁷/ii', 'V⁷/vi'],
-        explain: 'C7 เติม ♭7 (B♭) เพื่อดึงเข้าหาคอร์ด IV (F Major) จึงเรียกว่า V⁷/IV'
-      },
-      {
-        keyKey: 'G_maj', keyLabel: 'G Major', badge: 'V/V in G Major',
-        title: 'คอร์ด A Major (มีโน้ต C♯) ส่งเข้าคอร์ด D ในคีย์ G Major คือสัญลักษณ์ใด?',
-        chords: [
-          { roman: '?', bass:{step:'A',alter:0,octave:2}, tenor:{step:'E',alter:0,octave:3}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'C',alter:1,octave:5} },
-          { roman: 'V', bass:{step:'D',alter:0,octave:3}, tenor:{step:'F',alter:1,octave:3}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} }
-        ],
-        answer: 'V/V',
-        options: ['V/V', 'V/IV', 'V/ii', 'V/vi'],
-        explain: 'ในคีย์ G Major คอร์ด V คือ D ดังนั้น A Major ที่ส่งเข้าหา D จึงเป็น V/V'
-      }
+    const targets = [
+      { sym: 'V/V',   secDeg: 1, tgtDeg: 4, tgtRoman: 'V',  raiseThird: true,  is7th: false },
+      { sym: 'V⁷/ii', secDeg: 5, tgtDeg: 1, tgtRoman: 'ii', raiseThird: true,  is7th: true  },
+      { sym: 'V⁷/vi', secDeg: 2, tgtDeg: 5, tgtRoman: 'vi', raiseThird: true,  is7th: true  },
+      { sym: 'V⁷/IV', secDeg: 0, tgtDeg: 3, tgtRoman: 'IV', raiseThird: false, is7th: true  },
+      { sym: 'V/iii', secDeg: 6, tgtDeg: 2, tgtRoman: 'iii',raiseThird: true,  is7th: false }
     ];
-    return shuffle(bank).slice(0, count).map((q, idx) => ({
-      kind: 'mcq',
-      renderType: 'grand',
-      keyKey: q.keyKey,
-      keyLabel: q.keyLabel,
-      badge: q.badge,
-      title: `ข้อที่ ${idx + 1}: ${q.title}`,
-      subMobile: `คีย์ ${q.keyLabel} | ดูโน้ตแปลงเสียงบน Grand Staff`,
-      desc: q.title,
-      chords: q.chords,
-      answer: q.answer,
-      options: shuffle(q.options).map(o => ({ key: o, label: o })),
-      explain: q.explain
-    }));
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const t = targets[i % targets.length];
+      const scale = buildMajorScale(k, 4);
+      const c1 = buildSATBChord(scale, t.secDeg, { roman: '?', raiseThird: t.raiseThird, is7th: t.is7th });
+      const c2 = buildSATBChord(scale, t.tgtDeg, { roman: t.tgtRoman });
+      const secName = `${formatNote(scale[t.secDeg], false)}${t.is7th ? '7' : ''}`;
+      const tgtName = formatNote(scale[t.tgtDeg], false);
+      const distractors = shuffle(targets.filter(x => x.sym !== t.sym)).slice(0, 3);
+      out.push({
+        kind: 'mcq', renderType: 'grand',
+        keyKey: k.keyKey,
+        keyLabel: k.label,
+        badge: 'Secondary Dominant (12 คีย์)',
+        title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด ${secName} ที่ส่งเข้าคอร์ด ${t.tgtRoman} (${tgtName}) คือสัญลักษณ์ใด?`,
+        subMobile: `คีย์ ${k.label} | ${secName} → ${t.tgtRoman}`,
+        desc: `วิเคราะห์คู่คอร์ด Secondary Dominant ในคีย์ ${k.label} บน Grand Staff`,
+        chords: [c1, c2],
+        answer: t.sym,
+        options: shuffle([t, ...distractors]).map(x => ({ key: x.sym, label: x.sym })),
+        explain: `ในคีย์ ${k.label} คอร์ด ${secName} ทำหน้าที่เป็น Dominant ส่งเข้าหา ${t.tgtRoman} (${tgtName}) จึงเขียนเป็น ${t.sym}`
+      });
+    }
+    return out;
   }
 
-  // 12. MODULATION
+  // 12. MODULATION (12 คีย์, 10 ข้อ)
   function genModulationQuiz(count) {
-    const bank = [
-      {
-        keyKey: 'C_maj', keyLabel: 'C → G Major', badge: 'Pivot Chord Modulation',
-        title: 'การเปลี่ยนคีย์ C Major → G Major คอร์ด Am ทำหน้าที่ Pivot Chord อย่างไร?',
-        chords: [
-          { roman: 'I',      bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'vi = ii',bass:{step:'A',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'V (G)',  bass:{step:'D',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:1,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'I (G)',  bass:{step:'G',alter:0,octave:2}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} }
-        ],
-        answer: 'vi ใน C = ii ใน G',
-        options: ['vi ใน C = ii ใน G', 'ii ใน C = vi ใน G', 'IV ใน C = V ใน G', 'iii ใน C = I ใน G'],
-        explain: 'Am เป็นคอร์ด vi ในคีย์ C และเป็น ii ในคีย์ G จากนั้นส่งเข้า V (D) → I (G) ยืนยันคีย์ใหม่'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C → F Major', badge: 'Pivot Chord Modulation',
-        title: 'การเปลี่ยนคีย์ C Major → F Major คอร์ด Dm ทำหน้าที่ Pivot Chord อย่างไร?',
-        chords: [
-          { roman: 'I',      bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'ii = vi',bass:{step:'D',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'V⁷ (F)', bass:{step:'C',alter:0,octave:3}, tenor:{step:'B',alter:-1,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'I (F)',  bass:{step:'F',alter:0,octave:2}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'ii ใน C = vi ใน F',
-        options: ['ii ใน C = vi ใน F', 'vi ใน C = ii ใน F', 'V ใน C = IV ใน F', 'I ใน C = ii ใน F'],
-        explain: 'Dm เป็น ii ในคีย์ C และเป็น vi ในคีย์ F แล้วตามด้วย C7 (มี B♭) → F ยืนยันคีย์ F Major'
-      },
-      {
-        keyKey: 'C_maj', keyLabel: 'C → A Minor', badge: 'Relative Minor Modulation',
-        title: 'การเปลี่ยนคีย์ C Major → A Minor โน้ตใดที่ปรากฏขึ้นเพื่อยืนยันคีย์ A Minor?',
-        chords: [
-          { roman: 'I',     bass:{step:'C',alter:0,octave:3}, tenor:{step:'G',alter:0,octave:3}, alto:{step:'E',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} },
-          { roman: 'ii = iv',bass:{step:'D',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'D',alter:0,octave:5} },
-          { roman: 'V (Am)',bass:{step:'E',alter:0,octave:3}, tenor:{step:'B',alter:0,octave:3}, alto:{step:'G',alter:1,octave:4}, soprano:{step:'E',alter:0,octave:5} },
-          { roman: 'i (Am)',bass:{step:'A',alter:0,octave:2}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'A',alter:0,octave:4}, soprano:{step:'E',alter:0,octave:5} }
-        ],
-        answer: 'G♯ (Leading Tone ของ A Minor)',
-        options: ['G♯ (Leading Tone ของ A Minor)', 'F♯ (Leading Tone ของ G)', 'B♭ (ขั้นที่ 4 ของ F)', 'C♯ (Leading Tone ของ D)'],
-        explain: 'G♯ เป็น Leading Tone ของคีย์ A Minor ในคอร์ด E (V) → Am (i)'
-      },
-      {
-        keyKey: 'G_maj', keyLabel: 'Closely Related Keys', badge: 'Closely Related Keys',
-        title: 'คีย์ใดต่อไปนี้ถือเป็น Closely Related Key ของ G Major (ต่างกันไม่เกิน 1 เครื่องหมาย)?',
-        chords: [
-          { roman: 'G (1♯)', bass:{step:'G',alter:0,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-          { roman: 'D (2♯)', bass:{step:'D',alter:0,octave:3}, tenor:{step:'A',alter:0,octave:3}, alto:{step:'F',alter:1,octave:4}, soprano:{step:'D',alter:0,octave:5} }
-        ],
-        answer: 'D Major (2♯)',
-        options: ['D Major (2♯)', 'A♭ Major (4♭)', 'E Major (4♯)', 'B♭ Major (2♭)'],
-        explain: 'G Major (1♯) มี Closely Related Keys คือ C(0♯), D(2♯), Em(1♯), Am(0♯), Bm(2♯)'
-      },
-      {
-        keyKey: 'F_maj', keyLabel: 'F → C Major', badge: 'Dominant Modulation',
-        title: 'การเปลี่ยนคีย์ F Major (1♭) → C Major (0♯/♭) ต้องใช้เครื่องหมายใดยกเลิก B♭?',
-        chords: [
-          { roman: 'I (F)', bass:{step:'F',alter:0,octave:2}, tenor:{step:'C',alter:0,octave:4}, alto:{step:'F',alter:0,octave:4}, soprano:{step:'A',alter:0,octave:4} },
-          { roman: 'V (C)', bass:{step:'G',alter:0,octave:2}, tenor:{step:'D',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'B',alter:0,octave:4} },
-          { roman: 'I (C)', bass:{step:'C',alter:0,octave:3}, tenor:{step:'E',alter:0,octave:4}, alto:{step:'G',alter:0,octave:4}, soprano:{step:'C',alter:0,octave:5} }
-        ],
-        answer: 'B♮ (Leading Tone ของ C)',
-        options: ['B♮ (Leading Tone ของ C)', 'E♭', 'F♯', 'C♯'],
-        explain: 'การเปลี่ยนจาก F Major ไป C Major ต้องใช้ B♮ เพื่อสร้าง Leading Tone ในคอร์ด G (V) → C (I)'
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const scale = buildMajorScale(k, 4);
+      const domKey = ALL_12_MAJOR_KEYS.find(x => x.root === scale[4].step && x.alter === (scale[4].alter || 0)) || ALL_12_MAJOR_KEYS[1];
+      const subKey = ALL_12_MAJOR_KEYS.find(x => x.root === scale[3].step && x.alter === (scale[3].alter || 0)) || ALL_12_MAJOR_KEYS[11];
+      const relMin = ALL_12_MINOR_KEYS.find(x => x.root === scale[5].step && x.alter === (scale[5].alter || 0)) || ALL_12_MINOR_KEYS[0];
+      const qMode = i % 3;
+
+      if (qMode === 0) {
+        const pivotName = `${formatNote(scale[5], false)}m`;
+        const chords = [
+          buildSATBChord(scale, 0, { roman: 'I' }),
+          buildSATBChord(scale, 5, { roman: 'vi = ii' }),
+          buildSATBChord(scale, 1, { roman: 'V (ใหม่)', raiseThird: true }),
+          buildSATBChord(scale, 4, { roman: 'I (ใหม่)' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${domKey.label}`,
+          badge: 'Pivot Modulation (12 คีย์)',
+          title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${domKey.label} คอร์ด ${pivotName} ทำหน้าที่ Pivot Chord อย่างไร?`,
+          subMobile: `${k.label} → ${domKey.label} | Pivot ${pivotName}`,
+          desc: `วิเคราะห์หน้าที่ของคอร์ด ${pivotName} ในคีย์เดิม (${k.label}) และคีย์ใหม่ (${domKey.label})`,
+          chords,
+          answer: `vi ใน ${k.label} = ii ใน ${domKey.label}`,
+          options: shuffle([
+            { key: `vi ใน ${k.label} = ii ใน ${domKey.label}`, label: `vi ใน ${k.label} = ii ใน ${domKey.label}` },
+            { key: `ii ใน ${k.label} = vi ใน ${domKey.label}`, label: `ii ใน ${k.label} = vi ใน ${domKey.label}` },
+            { key: `IV ใน ${k.label} = V ใน ${domKey.label}`, label: `IV ใน ${k.label} = V ใน ${domKey.label}` },
+            { key: `iii ใน ${k.label} = I ใน ${domKey.label}`, label: `iii ใน ${k.label} = I ใน ${domKey.label}` }
+          ]),
+          explain: `${pivotName} เป็นคอร์ด vi ในคีย์ ${k.label} และเป็น ii ในคีย์ ${domKey.label} จากนั้นส่งเข้า V → I เพื่อยืนยันคีย์ใหม่`
+        });
+      } else if (qMode === 1) {
+        const pivotName = `${formatNote(scale[1], false)}m`;
+        const chords = [
+          buildSATBChord(scale, 0, { roman: 'I' }),
+          buildSATBChord(scale, 1, { roman: 'ii = vi' }),
+          buildSATBChord(scale, 0, { roman: 'V⁷ (ใหม่)', is7th: true }),
+          buildSATBChord(scale, 3, { roman: 'I (ใหม่)' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${subKey.label}`,
+          badge: 'Subdominant Modulation',
+          title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${subKey.label} คอร์ด ${pivotName} ทำหน้าที่ Pivot Chord อย่างไร?`,
+          subMobile: `${k.label} → ${subKey.label} | Pivot ${pivotName}`,
+          desc: `วิเคราะห์หน้าที่ของคอร์ด ${pivotName} ในการเปลี่ยนคีย์ไปยัง Subdominant`,
+          chords,
+          answer: `ii ใน ${k.label} = vi ใน ${subKey.label}`,
+          options: shuffle([
+            { key: `ii ใน ${k.label} = vi ใน ${subKey.label}`, label: `ii ใน ${k.label} = vi ใน ${subKey.label}` },
+            { key: `vi ใน ${k.label} = ii ใน ${subKey.label}`, label: `vi ใน ${k.label} = ii ใน ${subKey.label}` },
+            { key: `V ใน ${k.label} = IV ใน ${subKey.label}`, label: `V ใน ${k.label} = IV ใน ${subKey.label}` },
+            { key: `I ใน ${k.label} = ii ใน ${subKey.label}`, label: `I ใน ${k.label} = ii ใน ${subKey.label}` }
+          ]),
+          explain: `${pivotName} เป็น ii ในคีย์ ${k.label} และเป็น vi ในคีย์ ${subKey.label}`
+        });
+      } else {
+        const minScale = buildMinorScale(relMin, 4, true);
+        const ltName = formatNote(minScale[6], false);
+        const chords = [
+          buildSATBChord(scale, 0, { roman: 'I' }),
+          buildSATBChord(scale, 1, { roman: 'ii = iv' }),
+          buildSATBChord(minScale, 4, { roman: 'V (ใหม่)' }),
+          buildSATBChord(minScale, 0, { roman: 'i (ใหม่)' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: `${k.label} → ${relMin.label}`,
+          badge: 'Relative Minor Modulation',
+          title: `ข้อที่ ${i + 1}: การเปลี่ยนคีย์ ${k.label} → ${relMin.label} โน้ตใดเป็น Leading Tone ยืนยันคีย์ ${relMin.label}?`,
+          subMobile: `${k.label} → ${relMin.label}`,
+          desc: `สังเกตเครื่องหมายแปลงเสียงที่ปรากฏขึ้นในคอร์ด V ของ ${relMin.label}`,
+          chords,
+          answer: `${ltName} (Leading Tone ของ ${relMin.label})`,
+          options: shuffle([
+            { key: `${ltName} (Leading Tone ของ ${relMin.label})`, label: `${ltName} (Leading Tone ของ ${relMin.label})` },
+            { key: `${formatNote(scale[6], false)} (ขั้นที่ 7 ของ ${k.label})`, label: `${formatNote(scale[6], false)} (ขั้นที่ 7 ของ ${k.label})` },
+            { key: `${formatNote(scale[3], false)} (ขั้นที่ 4 ของ ${k.label})`, label: `${formatNote(scale[3], false)} (ขั้นที่ 4 ของ ${k.label})` },
+            { key: `${formatNote(scale[0], false)} (Tonic เดิม)`, label: `${formatNote(scale[0], false)} (Tonic เดิม)` }
+          ]),
+          explain: `โน้ต ${ltName} เป็น Leading Tone (ขั้นที่ 7 ยกเสียง) ในคอร์ด V ของ ${relMin.label} เพื่อยืนยันคีย์ใหม่`
+        });
       }
-    ];
-    return shuffle(bank).slice(0, count).map((q, idx) => ({
-      kind: 'mcq',
-      renderType: 'grand',
-      keyKey: q.keyKey,
-      keyLabel: q.keyLabel,
-      badge: q.badge,
-      title: `ข้อที่ ${idx + 1}: ${q.title}`,
-      subMobile: `${q.keyLabel} | ${q.badge}`,
-      desc: q.title,
-      chords: q.chords,
-      answer: q.answer,
-      options: shuffle(q.options).map(o => ({ key: o, label: o })),
-      explain: q.explain
-    }));
+    }
+    return out;
   }
 
-  function generateQuestionsForTopic(topic, count = 5) {
+  function generateQuestionsForTopic(topic, count = 10) {
     switch (topic) {
       case 'modes':        return genModesQuiz(count);
       case 'chords':       return genChordsQuiz(count);
@@ -922,11 +1029,10 @@
   let isSubmitted = false;
   let isViewingSolution = false;
 
-  // State สำหรับโหมดเขียนโน้ต (chords, inversions, partwriting)
-  let editableNotes = []; // array of note objects
+  let editableNotes = [];
   let selectedVoiceIdx = 0;
 
-  // ==================== RENDER STAFF (VEXFLOW 4.2.2) ====================
+  // ==================== RENDER VEXFLOW STAFF ====================
   function renderCurrentStaff() {
     const q = questions[currentIndex];
     const container = document.getElementById('staff-container');
@@ -939,13 +1045,13 @@
       } else if (q.renderType === 'chord') {
         StaffRenderer.renderLessonExamples(container, [{ notes: q.notes, label: '', sublabel: '' }], '', 'treble');
       } else if (q.renderType === 'grand') {
-        const r = new StaffRenderer(container, { chordWidth: q.chords.length > 2 ? 96 : 120, colorCoded: true, showErrors: false });
+        const r = new StaffRenderer(container, { chordWidth: q.chords.length > 2 ? 92 : 120, colorCoded: true, showErrors: false });
         r.render(q.chords, q.keyKey || 'C_maj', null);
       }
       return;
     }
 
-    // WRITE MODE
+    // WRITE MODE 1: Single-Staff (Chords)
     if (q.writeMode === 'single-staff') {
       const VF = Vex.Flow;
       container.innerHTML = '';
@@ -961,27 +1067,18 @@
 
       const upper = isViewingSolution ? q.solutionEditable : editableNotes;
       const all = [q.lockedNote, ...upper];
-      // จัดเรียงตาม midi เพื่อไม่ให้ VexFlow crash แต่จำ index เดิมไว้ลงสี
       const indexed = all.map((n, i) => ({ note: n, origIdx: i, midi: noteToMidi(n) }))
         .sort((a, b) => a.midi - b.midi);
 
       const specs = indexed.map(item => StaffRenderer.noteToVexSpec(item.note, null));
-      const sn = new VF.StaveNote({
-        clef: q.clef || 'treble',
-        keys: specs.map(s => s.vexKey),
-        duration: 'w'
-      });
+      const sn = new VF.StaveNote({ clef: q.clef || 'treble', keys: specs.map(s => s.vexKey), duration: 'w' });
 
       indexed.forEach((item, idx) => {
         if (specs[idx].explicitAcc) sn.addModifier(new VF.Accidental(specs[idx].explicitAcc), idx);
         let color = '#1e293b';
-        if (isViewingSolution) {
-          color = item.origIdx === 0 ? '#0f172a' : '#059669';
-        } else if (item.origIdx === 0) {
-          color = '#0f172a';
-        } else if (!isSubmitted && (item.origIdx - 1) === selectedVoiceIdx) {
-          color = '#4f46e5';
-        }
+        if (isViewingSolution) color = item.origIdx === 0 ? '#0f172a' : '#059669';
+        else if (item.origIdx === 0) color = '#0f172a';
+        else if (!isSubmitted && (item.origIdx - 1) === selectedVoiceIdx) color = '#4f46e5';
         sn.setKeyStyle(idx, { fillStyle: color, strokeStyle: color });
       });
 
@@ -990,10 +1087,110 @@
       voice.draw(context, stave);
 
       const svg = container.querySelector('svg');
+      if (svg) svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+      return;
+    }
+
+    // WRITE MODE 2: Inversion Grand Staff (เลขโรมัน + เลขพลิกกลับใต้บรรทัด 5 เส้นแบบ Figured Bass!)
+    if (q.writeMode === 'inversion-grand') {
+      const VF = Vex.Flow;
+      container.innerHTML = '';
+      const svgWidth = 440;
+      const svgHeight = 290;
+      const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
+      renderer.resize(svgWidth, svgHeight);
+      const context = renderer.getContext();
+
+      const trebleStave = new VF.Stave(36, 18, 370);
+      trebleStave.addClef('treble');
+      if (q.vexKey !== 'C' && q.vexKey !== 'Am') trebleStave.addKeySignature(q.vexKey);
+      trebleStave.setContext(context).draw();
+
+      const bassStave = new VF.Stave(36, 128, 370);
+      bassStave.addClef('bass');
+      if (q.vexKey !== 'C' && q.vexKey !== 'Am') bassStave.addKeySignature(q.vexKey);
+      bassStave.setContext(context).draw();
+
+      new VF.StaveConnector(trebleStave, bassStave).setType(VF.StaveConnector.type.BRACE).setContext(context).draw();
+      new VF.StaveConnector(trebleStave, bassStave).setType(VF.StaveConnector.type.SINGLE_LEFT).setContext(context).draw();
+      new VF.StaveConnector(trebleStave, bassStave).setType(VF.StaveConnector.type.SINGLE_RIGHT).setContext(context).draw();
+
+      const upper = isViewingSolution ? q.solutionUpper : editableNotes;
+      const indexedUpper = upper.map((n, i) => ({ note: n, origIdx: i, midi: noteToMidi(n) }))
+        .sort((a, b) => a.midi - b.midi);
+
+      const trebleSpecs = indexedUpper.map(item => StaffRenderer.noteToVexSpec(item.note, q.keySig));
+      const trebleNote = new VF.StaveNote({
+        clef: 'treble',
+        keys: trebleSpecs.map(s => s.vexKey),
+        duration: 'w'
+      });
+      indexedUpper.forEach((item, idx) => {
+        if (trebleSpecs[idx].explicitAcc) trebleNote.addModifier(new VF.Accidental(trebleSpecs[idx].explicitAcc), idx);
+        let color = '#1e293b';
+        if (isViewingSolution) color = '#059669';
+        else if (!isSubmitted && item.origIdx === selectedVoiceIdx) color = '#4f46e5';
+        trebleNote.setKeyStyle(idx, { fillStyle: color, strokeStyle: color });
+      });
+
+      const bassSpec = StaffRenderer.noteToVexSpec(q.bassNote, q.keySig);
+      const bassNote = new VF.StaveNote({ clef: 'bass', keys: [bassSpec.vexKey], duration: 'w' });
+      if (bassSpec.explicitAcc) bassNote.addModifier(new VF.Accidental(bassSpec.explicitAcc), 0);
+      bassNote.setStyle({ fillStyle: '#0f172a', strokeStyle: '#0f172a' });
+
+      const vTreble = new VF.Voice({ num_beats: 4, beat_value: 4 }).setStrict(false).addTickables([trebleNote]);
+      const vBass = new VF.Voice({ num_beats: 4, beat_value: 4 }).setStrict(false).addTickables([bassNote]);
+      const startX = Math.max(trebleStave.getNoteStartX(), bassStave.getNoteStartX());
+      trebleStave.setNoteStartX(startX);
+      bassStave.setNoteStartX(startX);
+      new VF.Formatter().joinVoices([vTreble]).joinVoices([vBass]).format([vTreble, vBass], 200);
+      vTreble.draw(context, trebleStave);
+      vBass.draw(context, bassStave);
+
+      // วาดเลขโรมันพร้อมเลขพลิกกลับใต้บรรทัด Bass โดยคำนวณตำแหน่งไม่ให้ชนโน้ตเบส
+      const svg = container.querySelector('svg');
       if (svg) {
-        svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+        let bassBottomY = 216;
+        try {
+          const bb = bassNote.getBoundingBox();
+          if (bb) bassBottomY = Math.max(bassBottomY, bb.getY() + bb.getH());
+        } catch (e) {}
+
+        const cx = bassNote.getAbsoluteX() + 7;
+        const baseY = Math.ceil(bassBottomY + 26);
+
+        // เลขโรมันอยู่ด้านซ้ายเล็กน้อย + เลขพลิกกลับซ้อนแนวตั้งด้านขวา (เหมือน Figured Bass + Roman Numeral)
+        svg.appendChild(StaffRenderer.createSvgEl('text', {
+          x: cx - 10,
+          y: baseY + (q.figures.length > 1 ? 6 : 2),
+          'text-anchor': 'end',
+          'font-family': "Georgia, 'Times New Roman', serif",
+          'font-size': '22',
+          'font-weight': '700',
+          fill: '#1e1b4b'
+        }, q.romanBase));
+
+        q.figures.forEach((fig, fIdx) => {
+          svg.appendChild(StaffRenderer.createSvgEl('text', {
+            x: cx + 2,
+            y: baseY - (q.figures.length > 1 ? 6 : 0) + fIdx * 17,
+            'text-anchor': 'start',
+            'font-family': "'Inter', sans-serif",
+            'font-size': '15',
+            'font-weight': '800',
+            fill: '#4f46e5'
+          }, fig));
+        });
+
+        const finalH = baseY + (q.figures.length > 1 ? 26 : 16);
+        svg.setAttribute('height', String(finalH));
+        svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalH}`);
       }
-    } else if (q.writeMode === 'partwriting') {
+      return;
+    }
+
+    // WRITE MODE 3: Root Position Part Writing (Grand Staff)
+    if (q.writeMode === 'partwriting') {
       const c2 = isViewingSolution
         ? q.c2Sol
         : {
@@ -1025,6 +1222,9 @@
     } else if (q.writeMode === 'single-staff') {
       const upper = isViewingSolution ? q.solutionEditable : editableNotes;
       playNotesSimultaneous([q.lockedNote, ...upper], 1.4);
+    } else if (q.writeMode === 'inversion-grand') {
+      const upper = isViewingSolution ? q.solutionUpper : editableNotes;
+      playNotesSimultaneous([q.bassNote, ...upper], 1.4);
     } else if (q.writeMode === 'partwriting') {
       const c2 = isViewingSolution
         ? q.c2Sol
@@ -1033,12 +1233,75 @@
     }
   }
 
+  // ==================== VIBRANT PASS / FAIL POP-UP ====================
+  function showResultPopup(isCorrect, title, detail) {
+    const popup = document.getElementById('result-popup');
+    const card = document.getElementById('result-popup-card');
+    const header = document.getElementById('result-popup-header');
+    const emoji = document.getElementById('result-popup-emoji');
+    const tEl = document.getElementById('result-popup-title');
+    const dEl = document.getElementById('result-popup-detail');
+    const nextBtn = document.getElementById('btn-popup-next');
+
+    card.className = 'bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 animate-pop text-center ' +
+      (isCorrect ? 'border-emerald-300' : 'border-rose-300');
+    header.className = 'px-5 py-5 text-white ' +
+      (isCorrect
+        ? 'bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500'
+        : 'bg-gradient-to-r from-rose-500 via-red-500 to-red-600');
+    nextBtn.className = 'w-full py-3 px-5 rounded-xl font-bold text-sm text-white shadow-md transition ' +
+      (isCorrect
+        ? 'bg-emerald-500 hover:bg-emerald-600'
+        : 'bg-rose-600 hover:bg-rose-700');
+
+    emoji.textContent = isCorrect ? pick(['🎉', '🌟', '🎵', '✨']) : '❌';
+    tEl.textContent = title;
+    dEl.textContent = detail;
+    nextBtn.textContent = currentIndex < questions.length - 1 ? 'ข้อถัดไป ➔' : 'ดูสรุปคะแนน 🎓';
+
+    popup.classList.remove('hidden');
+    popup.classList.add('flex');
+  }
+
+  function hideResultPopup() {
+    const popup = document.getElementById('result-popup');
+    popup.classList.add('hidden');
+    popup.classList.remove('flex');
+  }
+
+  function showInlineFeedback(isCorrect, title, detail) {
+    const box = document.getElementById('feedback-box');
+    const icon = document.getElementById('feedback-icon');
+    const tEl = document.getElementById('feedback-title');
+    const dEl = document.getElementById('feedback-detail');
+    box.classList.remove('hidden', 'bg-emerald-50/95', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50/95', 'border-rose-300', 'text-rose-900');
+    if (isCorrect) {
+      box.classList.add('bg-emerald-50/95', 'border-emerald-300', 'text-emerald-900');
+      icon.textContent = '🎉';
+    } else {
+      box.classList.add('bg-rose-50/95', 'border-rose-300', 'text-rose-900');
+      icon.textContent = '❌';
+    }
+    tEl.textContent = title;
+    dEl.textContent = detail;
+  }
+
+  function hideInlineFeedback() {
+    document.getElementById('feedback-box').classList.add('hidden');
+  }
+
   // ==================== UI UPDATES ====================
   function updateWriteDockUI() {
     const q = questions[currentIndex];
     const grid = document.getElementById('voice-buttons-grid');
     const hint = document.getElementById('write-target-hint');
-    const activeNotes = isViewingSolution ? (q.writeMode === 'partwriting' ? [q.c2Sol.soprano, q.c2Sol.alto, q.c2Sol.tenor] : q.solutionEditable) : editableNotes;
+
+    let activeNotes = editableNotes;
+    if (isViewingSolution) {
+      if (q.writeMode === 'partwriting') activeNotes = [q.c2Sol.soprano, q.c2Sol.alto, q.c2Sol.tenor];
+      else if (q.writeMode === 'inversion-grand') activeNotes = q.solutionUpper;
+      else activeNotes = q.solutionEditable;
+    }
 
     grid.className = `grid gap-1.5 ${activeNotes.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`;
     grid.innerHTML = '';
@@ -1085,32 +1348,13 @@
     document.getElementById('btn-show-solution').textContent = isViewingSolution ? 'กลับไปดูคำตอบของคุณ' : 'ดูเฉลยบนบรรทัด';
   }
 
-  function showFeedback(isCorrect, title, detail) {
-    const box = document.getElementById('feedback-box');
-    const icon = document.getElementById('feedback-icon');
-    const tEl = document.getElementById('feedback-title');
-    const dEl = document.getElementById('feedback-detail');
-    box.classList.remove('hidden', 'bg-emerald-50/95', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50/95', 'border-rose-300', 'text-rose-900');
-    if (isCorrect) {
-      box.classList.add('bg-emerald-50/95', 'border-emerald-300', 'text-emerald-900');
-      icon.textContent = '✅';
-    } else {
-      box.classList.add('bg-rose-50/95', 'border-rose-300', 'text-rose-900');
-      icon.textContent = '❌';
-    }
-    tEl.textContent = title;
-    dEl.textContent = detail;
-  }
-
-  function hideFeedback() {
-    document.getElementById('feedback-box').classList.add('hidden');
-  }
-
   function loadQuestion(index) {
     currentIndex = index;
     isSubmitted = false;
     isViewingSolution = false;
     selectedVoiceIdx = 0;
+    hideResultPopup();
+    hideInlineFeedback();
 
     const q = questions[currentIndex];
     document.getElementById('q-current').textContent = String(currentIndex + 1);
@@ -1120,7 +1364,6 @@
     document.getElementById('q-title').textContent = q.title;
     document.getElementById('q-sub-mobile').textContent = q.subMobile;
     document.getElementById('q-desc').textContent = q.desc;
-    hideFeedback();
 
     const dockWrite = document.getElementById('dock-write');
     const dockMcq = document.getElementById('dock-mcq');
@@ -1133,14 +1376,14 @@
       dockMcq.classList.remove('flex');
       if (legend) legend.classList.remove('lg:hidden');
 
-      if (q.writeMode === 'single-staff') {
-        editableNotes = q.initialEditable.map(n => ({ ...n }));
-      } else {
+      if (q.writeMode === 'partwriting') {
         editableNotes = [
           { ...q.c2Init.soprano },
           { ...q.c2Init.alto },
           { ...q.c2Init.tenor }
         ];
+      } else {
+        editableNotes = q.initialEditable.map(n => ({ ...n }));
       }
       updateWriteDockUI();
       renderCurrentStaff();
@@ -1158,12 +1401,28 @@
 
       const optGrid = document.getElementById('mcq-options-grid');
       optGrid.innerHTML = '';
+
       q.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.val = opt.key;
-        btn.className = 'choice-btn py-3 px-2.5 lg:py-4 lg:px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 font-bold text-xs lg:text-sm text-center';
-        btn.textContent = opt.label;
+
+        if (q.mcqStyle === 'vex-chord-cards' && opt.notes) {
+          // ปุ่มตัวเลือก Diatonic Sub: ชื่อคอร์ด + บรรทัด 5 เส้น VexFlow ของคอร์ดนั้น!
+          btn.className = 'choice-btn p-1.5 lg:p-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 flex flex-col items-center justify-center gap-0.5 shadow-xs';
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'text-xs lg:text-sm font-extrabold text-indigo-700';
+          titleSpan.textContent = opt.label;
+          const staffWrap = document.createElement('div');
+          staffWrap.className = 'w-full flex items-center justify-center pointer-events-none';
+          staffWrap.innerHTML = StaffRenderer.renderMiniChordSvg(opt.notes, 'treble');
+          btn.appendChild(titleSpan);
+          btn.appendChild(staffWrap);
+        } else {
+          btn.className = 'choice-btn py-2.5 px-2.5 lg:py-3.5 lg:px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 font-bold text-xs lg:text-sm text-center';
+          btn.textContent = opt.label;
+        }
+
         btn.addEventListener('click', () => handleMcqAnswer(opt.key));
         optGrid.appendChild(btn);
       });
@@ -1184,19 +1443,22 @@
     document.querySelectorAll('#mcq-options-grid .choice-btn').forEach(btn => {
       btn.disabled = true;
       const v = btn.dataset.val;
-      btn.classList.remove('bg-slate-50', 'hover:bg-indigo-50', 'border-slate-200', 'text-slate-800');
+      btn.classList.remove('bg-slate-50', 'bg-white', 'hover:bg-indigo-50', 'border-slate-200', 'text-slate-800');
       if (v === q.answer) {
-        btn.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-2', 'ring-emerald-400', 'text-emerald-900');
       } else if (v === val && !isCorrect) {
-        btn.classList.add('bg-rose-500', 'border-rose-500', 'text-white');
+        btn.classList.add('bg-rose-50', 'border-rose-500', 'ring-2', 'ring-rose-400', 'text-rose-900');
       } else {
-        btn.classList.add('bg-slate-100', 'border-slate-200', 'text-slate-400');
+        btn.classList.add('bg-slate-100', 'border-slate-200', 'opacity-55');
       }
     });
 
-    document.getElementById('mcq-status-hint').textContent = isCorrect ? 'ตอบถูกต้อง!' : 'ลองดูเฉลยด้านบน';
+    document.getElementById('mcq-status-hint').textContent = isCorrect ? 'ผ่านแล้ว!' : 'ยังไม่ผ่าน';
     document.getElementById('btn-next-mcq').disabled = false;
-    showFeedback(isCorrect, isCorrect ? 'ถูกต้อง! เยี่ยมมาก' : 'ยังไม่ถูกต้อง', q.explain);
+
+    const title = isCorrect ? 'ยอดเยี่ยม! ผ่านข้อนี้แล้ว!' : 'ยังไม่ผ่าน ลองดูเฉลยนะ';
+    showInlineFeedback(isCorrect, title, q.explain);
+    showResultPopup(isCorrect, title, q.explain);
     renderCurrentStaff();
     playCurrentAudio();
   }
@@ -1213,12 +1475,22 @@
       const userAll = [q.lockedNote, ...editableNotes];
       const userSet = new Set(userAll.map(noteToPc));
       const sameSet = targetSet.size === userSet.size && [...targetSet].every(pc => userSet.has(pc));
-      // ตรวจสอบว่าโน้ตล่างสุดยังคงเป็น lockedNote (สำคัญสำหรับ Inversion)
       const bassLowest = editableNotes.every(n => noteToMidi(n) > noteToMidi(q.lockedNote));
       isCorrect = sameSet && bassLowest;
       detail = isCorrect
         ? `โน้ตครบสมบูรณ์: ${q.solutionNames}`
-        : `เฉลยที่ถูกต้องคือ ${q.solutionNames} (กด "ดูเฉลยบนบรรทัด" เพื่อเปรียบเทียบ)`;
+        : `เฉลยที่ถูกต้องคือ ${q.solutionNames} (กด "ดูบรรทัด 5 เส้น / เฉลย" เพื่อเปรียบเทียบ)`;
+    } else if (q.writeMode === 'inversion-grand') {
+      const userAll = [q.bassNote, ...editableNotes];
+      const userSet = new Set(userAll.map(noteToPc));
+      const reqSet = new Set(q.requiredPcs);
+      const allValid = [...userSet].every(pc => reqSet.has(pc));
+      const allPresent = [...reqSet].every(pc => userSet.has(pc));
+      const bassLowest = editableNotes.every(n => noteToMidi(n) > noteToMidi(q.bassNote));
+      isCorrect = allValid && allPresent && bassLowest;
+      detail = isCorrect
+        ? `วิเคราะห์และเขียนโน้ตถูกต้อง! ${q.solutionNames}`
+        : `เฉลยที่ถูกต้อง: ${q.solutionNames}`;
     } else if (q.writeMode === 'partwriting') {
       const c2 = {
         roman: q.c2Sol.roman,
@@ -1246,13 +1518,16 @@
     }
 
     document.getElementById('btn-next-write').textContent = currentIndex < questions.length - 1 ? 'ข้อถัดไป ➔' : 'ดูสรุปคะแนน 🎓';
-    showFeedback(isCorrect, isCorrect ? 'ถูกต้อง! ยอดเยี่ยมมาก' : 'ยังไม่ผ่านเกณฑ์ ลองดูเฉลย', detail);
+    const title = isCorrect ? 'ยอดเยี่ยม! ผ่านข้อนี้แล้ว!' : 'ยังไม่ผ่าน ลองดูเฉลยนะ';
+    showInlineFeedback(isCorrect, title, detail);
+    showResultPopup(isCorrect, title, detail);
     updateWriteDockUI();
     renderCurrentStaff();
     playCurrentAudio();
   }
 
   function showFinalSummary() {
+    hideResultPopup();
     const total = questions.length;
     document.getElementById('final-score').textContent = String(score);
     document.getElementById('final-total').textContent = String(total);
@@ -1260,7 +1535,7 @@
     const ratio = score / total;
     document.getElementById('final-message').textContent =
       ratio === 1 ? 'สมบูรณ์แบบ! คุณเข้าใจบทเรียนนี้ได้อย่างแม่นยำ 100%'
-      : ratio >= 0.6 ? 'ทำได้ดีมาก! ฝึกเพิ่มอีกนิดจะยิ่งคล่องแคล่วขึ้น'
+      : ratio >= 0.7 ? 'ทำได้ดีมาก! ฝึกเพิ่มอีกนิดจะยิ่งคล่องแคล่วขึ้น'
       : 'ลองทบทวนบทเรียนแล้วกลับมาทำแบบฝึกหัดใหม่อีกครั้งนะครับ';
 
     const modal = document.getElementById('summary-modal');
@@ -1285,6 +1560,7 @@
   }
 
   function goNext() {
+    hideResultPopup();
     if (currentIndex < questions.length - 1) {
       loadQuestion(currentIndex + 1);
     } else {
@@ -1320,6 +1596,8 @@
     });
     document.getElementById('btn-next-write').addEventListener('click', goNext);
     document.getElementById('btn-next-mcq').addEventListener('click', goNext);
+    document.getElementById('btn-popup-next').addEventListener('click', goNext);
+    document.getElementById('btn-popup-inspect').addEventListener('click', hideResultPopup);
 
     document.getElementById('btn-restart').addEventListener('click', () => {
       score = 0;

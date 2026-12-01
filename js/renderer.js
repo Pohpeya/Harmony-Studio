@@ -245,7 +245,20 @@ class StaffRenderer {
 
     const svg = this.container.querySelector('svg');
     if (svg) {
-      svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+      // คำนวณขอบล่างสุดของโน้ตและก้านโน้ตฝั่ง Bass จริงๆ เพื่อวางชื่อคอร์ดไม่ให้ชนโน้ตเด็ดขาด
+      let lowestY = 216;
+      [...bNotes, ...tNotes].forEach(sn => {
+        try {
+          const bb = sn.getBoundingBox();
+          if (bb && typeof bb.getY === 'function' && typeof bb.getH === 'function') {
+            lowestY = Math.max(lowestY, bb.getY() + bb.getH());
+          }
+        } catch (e) {}
+      });
+      const labelY = Math.ceil(lowestY + 24);
+      const finalSvgH = labelY + 18;
+      svg.setAttribute('height', String(finalSvgH));
+      svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalSvgH}`);
       svg.setAttribute('class', 'grand-staff-svg vexflow-staff-svg');
       svg.style.width = '100%';
       svg.style.maxWidth = `${svgWidth}px`;
@@ -253,7 +266,7 @@ class StaffRenderer {
       svg.style.display = 'block';
       svg.style.margin = '0 auto';
 
-      // วาดชื่อคอร์ด/เลขโรมันใต้บรรทัด Bass ให้ตรงตำแหน่งโน้ตทุกคอร์ด
+      // วาดชื่อคอร์ด/เลขโรมันใต้บรรทัด Bass ให้ตรงตำแหน่งโน้ตทุกคอร์ดโดยไม่ชนโน้ต
       this.lastChords.forEach((ch, idx) => {
         const refNote = ch.bass ? bNotes[idx] : (ch.soprano ? sNotes[idx] : tNotes[idx]);
         const x = refNote ? (refNote.getAbsoluteX() + 5) : (startX + idx * chordCol + 20);
@@ -264,7 +277,7 @@ class StaffRenderer {
           const fill = isBad ? '#dc2626' : (isGood ? '#059669' : '#1e293b');
           svg.appendChild(StaffRenderer.createSvgEl('text', {
             x,
-            y: 242,
+            y: labelY,
             'text-anchor': 'middle',
             'font-family': "'Plus Jakarta Sans', 'Prompt', sans-serif",
             'font-size': label.length > 10 ? '11' : '13',
@@ -279,7 +292,7 @@ class StaffRenderer {
             x: x - 26,
             y: 16,
             width: 52,
-            height: 210,
+            height: finalSvgH - 24,
             rx: 8,
             fill: idx === this.selectedChordIndex ? 'rgba(79, 70, 229, 0.08)' : 'transparent',
             stroke: idx === this.selectedChordIndex ? 'rgba(79, 70, 229, 0.35)' : 'none',
@@ -353,7 +366,21 @@ StaffRenderer.renderLessonExamples = function(containerId, examples, playFnName,
 
   const svg = container.querySelector('svg');
   if (svg) {
-    svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+    let lowestY = 114;
+    staveNotes.forEach(sn => {
+      try {
+        const bb = sn.getBoundingBox();
+        if (bb) lowestY = Math.max(lowestY, bb.getY() + bb.getH());
+      } catch (e) {}
+    });
+    const labelY = Math.ceil(lowestY + 22);
+    const sublabelY = labelY + 18;
+    const hasSub = examples.some(ex => !!ex.sublabel);
+    const hasLab = examples.some(ex => !!ex.label);
+    const finalH = hasSub ? (sublabelY + 14) : (hasLab ? (labelY + 16) : Math.ceil(lowestY + 18));
+
+    svg.setAttribute('height', String(finalH));
+    svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalH}`);
     svg.setAttribute('class', 'grand-staff-svg vexflow-staff-svg');
     svg.style.width = '100%';
     svg.style.maxWidth = `${svgWidth}px`;
@@ -371,14 +398,14 @@ StaffRenderer.renderLessonExamples = function(containerId, examples, playFnName,
         x: x - 40,
         y: 8,
         width: 80,
-        height: svgHeight - 12,
+        height: finalH - 12,
         rx: 8,
         fill: 'transparent'
       }));
       if (ex.label) {
         g.appendChild(StaffRenderer.createSvgEl('text', {
           x,
-          y: 132,
+          y: labelY,
           'text-anchor': 'middle',
           'font-family': "'Plus Jakarta Sans', 'Prompt', sans-serif",
           'font-size': ex.label.length > 10 ? '11.5' : '13',
@@ -389,7 +416,7 @@ StaffRenderer.renderLessonExamples = function(containerId, examples, playFnName,
       if (ex.sublabel) {
         g.appendChild(StaffRenderer.createSvgEl('text', {
           x,
-          y: 150,
+          y: sublabelY,
           'text-anchor': 'middle',
           'font-family': "'Prompt', sans-serif",
           'font-size': '10.5',
@@ -445,7 +472,17 @@ StaffRenderer.renderScaleSvg = function(notes, halfStepIndices = []) {
 
   const svg = tmp.querySelector('svg');
   if (svg) {
-    svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+    let lowestY = 104;
+    staveNotes.forEach(sn => {
+      try {
+        const bb = sn.getBoundingBox();
+        if (bb) lowestY = Math.max(lowestY, bb.getY() + bb.getH());
+      } catch (e) {}
+    });
+    const labelY = Math.ceil(lowestY + 20);
+    const finalH = labelY + 14;
+    svg.setAttribute('height', String(finalH));
+    svg.setAttribute('viewBox', `0 0 ${svgWidth} ${finalH}`);
     svg.setAttribute('class', 'vexflow-staff-svg');
     svg.style.width = '100%';
     svg.style.maxWidth = `${svgWidth}px`;
@@ -461,7 +498,7 @@ StaffRenderer.renderScaleSvg = function(notes, halfStepIndices = []) {
         : `${n.step}${StaffRenderer.alterToAccStr(n.alter || 0)}`;
       svg.appendChild(StaffRenderer.createSvgEl('text', {
         x,
-        y: 120,
+        y: labelY,
         'text-anchor': 'middle',
         'font-family': "'Plus Jakarta Sans', sans-serif",
         'font-size': '11.5',
@@ -474,7 +511,7 @@ StaffRenderer.renderScaleSvg = function(notes, halfStepIndices = []) {
         const midX = (x + nextX) / 2;
         svg.appendChild(StaffRenderer.createSvgEl('text', {
           x: midX,
-          y: 120,
+          y: labelY,
           'text-anchor': 'middle',
           'font-family': 'sans-serif',
           'font-size': '12',
@@ -483,6 +520,55 @@ StaffRenderer.renderScaleSvg = function(notes, halfStepIndices = []) {
         }, '^'));
       }
     });
+  }
+  return tmp.innerHTML;
+};
+
+/**
+ * วาดคอร์ดเดี่ยวขนาดกะทัดรัดบนบรรทัด 5 เส้น VexFlow (สำหรับปุ่มตัวเลือก Diatonic Sub 4 ข้อ)
+ */
+StaffRenderer.renderMiniChordSvg = function(notes, clef = 'treble') {
+  if (!Array.isArray(notes) || notes.length === 0 || typeof Vex === 'undefined' || !Vex.Flow) return '';
+  const VF = Vex.Flow;
+  const tmp = document.createElement('div');
+  const svgWidth = 148;
+  const svgHeight = 96;
+
+  const renderer = new VF.Renderer(tmp, VF.Renderer.Backends.SVG);
+  renderer.resize(svgWidth, svgHeight);
+  const context = renderer.getContext();
+
+  const stave = new VF.Stave(6, -6, svgWidth - 12);
+  stave.addClef(clef);
+  stave.setContext(context).draw();
+
+  const sorted = [...notes].sort((a, b) => {
+    const ma = (a.octave + 1) * 12 + ({ C:0,D:2,E:4,F:5,G:7,A:9,B:11 }[a.step] || 0) + (a.alter || 0);
+    const mb = (b.octave + 1) * 12 + ({ C:0,D:2,E:4,F:5,G:7,A:9,B:11 }[b.step] || 0) + (b.alter || 0);
+    return ma - mb;
+  });
+  const specs = sorted.map(n => StaffRenderer.noteToVexSpec(n, null));
+  const sn = new VF.StaveNote({
+    clef,
+    keys: specs.map(s => s.vexKey),
+    duration: 'w'
+  });
+  specs.forEach((s, idx) => {
+    if (s.explicitAcc) sn.addModifier(new VF.Accidental(s.explicitAcc), idx);
+  });
+
+  const voice = new VF.Voice({ num_beats: 4, beat_value: 4 }).setStrict(false).addTickables([sn]);
+  new VF.Formatter().joinVoices([voice]).format([voice], 72);
+  voice.draw(context, stave);
+
+  const svg = tmp.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+    svg.style.width = '100%';
+    svg.style.maxWidth = '136px';
+    svg.style.height = 'auto';
+    svg.style.display = 'block';
+    svg.style.margin = '0 auto';
   }
   return tmp.innerHTML;
 };
