@@ -59,7 +59,10 @@
     modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 },
     tension:      { title: 'Tension Chords',              mode: 'mcq',   total: 10 },
     scalemove:    { title: 'Scale Movement & Chords',     mode: 'mcq',   total: 10 },
-    nct:          { title: 'Non-Chord Tones (N.C.T.)',    mode: 'mcq',   total: 10 }
+    nct:          { title: 'Non-Chord Tones (N.C.T.)',    mode: 'mcq',   total: 10 },
+    predom:       { title: 'Pre-dominant',                mode: 'mcq',   total: 10 },
+    aug6:         { title: 'Augmented 6th Chords',        mode: 'mcq',   total: 10 },
+    neap:         { title: 'Neapolitan 6th Chord (N⁶)',   mode: 'mcq',   total: 10 }
   };
 
   // ==================== HELPERS ====================
@@ -1799,6 +1802,330 @@
     return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
   }
 
+  // 16. PRE-DOMINANT (12 คีย์, 10 ข้อ)
+  function genPredomQuiz(count) {
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const scale = buildMajorScale(k, 4);
+      const iiName = `${formatNote(scale[1], false)}m7`;
+      const ivName = `${formatNote(scale[3], false)}maj7`;
+      const vName = `${formatNote(scale[4], false)}7`;
+      const n3Name = formatNote(scale[2], false);
+      const n2Name = formatNote(scale[1], false);
+      const qMode = i % 5;
+
+      if (qMode === 0) {
+        const chords = [buildSATBChord(scale, 1, { is7th: true, roman: 'ii⁷' }), buildSATBChord(scale, 4, { is7th: true, roman: 'V⁷' }), buildSATBChord(scale, 0, { roman: 'I' })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Pre-dominant Function',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด Pre-dominant มีหน้าที่หลักทางเสียงประสานอย่างไร?`,
+          subMobile: `${k.label} | หน้าที่ของ Pre-dominant`,
+          desc: 'ทบทวนนิยามและตำแหน่งของคอร์ด Pre-dominant ในประโยคเพลง',
+          chords,
+          answer: 'วางอยู่ก่อนคอร์ด V (Dominant) เพื่อส่งเข้าจุดพัก',
+          options: shuffle([
+            { key: 'วางอยู่ก่อนคอร์ด V (Dominant) เพื่อส่งเข้าจุดพัก', label: 'วางอยู่ก่อนคอร์ด V (Dominant) เพื่อส่งเข้าจุดพัก' },
+            { key: 'จบเพลงแทนคอร์ด Tonic (I)', label: 'จบเพลงแทนคอร์ด Tonic (I)' },
+            { key: 'วางหลังคอร์ด V⁷ เพื่อยืดเวลาจบ', label: 'วางหลังคอร์ด V⁷ เพื่อยืดเวลาจบ' },
+            { key: 'ใช้เฉพาะท่อนขึ้นต้นเท่านั้น', label: 'ใช้เฉพาะท่อนขึ้นต้นเท่านั้น' }
+          ]),
+          explain: 'Pre-dominant คือคอร์ดที่วางอยู่ก่อนคอร์ด V (Dominant) เพื่อสร้างแรงส่งจาก Tonic ไปสู่ Dominant'
+        });
+      } else if (qMode === 1) {
+        const chords = [buildSATBChord(scale, 1, { is7th: true, roman: 'ii⁷' }), buildSATBChord(scale, 4, { is7th: true, inv: 2, roman: 'V⁴₃' })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Diatonic Pre-dominant',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด Pre-dominant หลักคือ ${iiName} (ii⁷) สามารถใช้คอร์ดใดแทนได้?`,
+          subMobile: `${k.label} | ${iiName} ➔ ${vName}`,
+          desc: `หาคอร์ด Diatonic ที่มีโน้ตร่วมกับ ${iiName} ถึง 3 ตัว`,
+          chords,
+          answer: `${ivName} (IVmaj7)`,
+          options: shuffle([
+            { key: `${ivName} (IVmaj7)`, label: `${ivName} (IVmaj7)` },
+            { key: `${formatNote(scale[2], false)}m7 (iii7)`, label: `${formatNote(scale[2], false)}m7 (iii7)` },
+            { key: `${vName} (V7)`, label: `${vName} (V7)` },
+            { key: `${formatNote(scale[6], false)}ø7 (viiø7)`, label: `${formatNote(scale[6], false)}ø7 (viiø7)` }
+          ]),
+          explain: `ในคีย์ ${k.label} คอร์ด ${ivName} (IVmaj7) มีโน้ตร่วมกับ ${iiName} (ii⁷) ถึง 3 ตัว จึงแทนกันในตำแหน่ง Pre-dominant ได้ดี`
+        });
+      } else if (qMode === 2) {
+        const chords = [buildSATBChord(scale, 3, { is7th: true, inv: 3, roman: 'IV⁴₂' }), buildSATBChord(scale, 4, { is7th: true, inv: 2, roman: 'V⁴₃' })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Bass Motion IV⁴₂ ➔ V⁴₃',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} เมื่อเคลื่อนจาก ${ivName} (IV⁴₂) ไปสู่ ${vName} (V⁴₃) แนวเบสเคลื่อนที่อย่างไร?`,
+          subMobile: `${k.label} | เบส ${n3Name} ➔ ${n2Name}`,
+          desc: 'สังเกตแนวเบสของ IV⁴₂ (โน้ตที่ 7 อยู่เบส) เคลื่อนเข้าสู่ V⁴₃',
+          chords,
+          answer: `เบสลงเป็นขั้นจาก ${n3Name} สู่ ${n2Name}`,
+          options: shuffle([
+            { key: `เบสลงเป็นขั้นจาก ${n3Name} สู่ ${n2Name}`, label: `เบสลงเป็นขั้นจาก ${n3Name} สู่ ${n2Name}` },
+            { key: `เบสกระโดดขึ้นคู่ 5`, label: `เบสกระโดดขึ้นคู่ 5` },
+            { key: `เบสค้างอยู่ที่ ${formatNote(scale[4], false)}`, label: `เบสค้างอยู่ที่ ${formatNote(scale[4], false)}` },
+            { key: `เบสเคลื่อนขึ้นครึ่งเสียง`, label: `เบสเคลื่อนขึ้นครึ่งเสียง` }
+          ]),
+          explain: `IV⁴₂ มีตัวที่ 7 (${n3Name}) อยู่เบส จึงเคลื่อนลงเป็นขั้นสู่โน้ตที่ 5 ของ V⁷ (${n2Name}) ในคอร์ด V⁴₃ อย่างราบรื่น`
+        });
+      } else if (qMode === 3) {
+        const chords = [buildSATBChord(scale, 1, { roman: 'ii' }), buildSATBChord(scale, 4, { roman: 'V' }), buildSATBChord(scale, 0, { roman: 'I' })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Harmonic Progression',
+          title: `ข้อที่ ${i + 1}: ลำดับหน้าที่ทางเสียงประสาน (Harmonic Function) มาตรฐานก่อนจบประโยคเพลงคือข้อใด?`,
+          subMobile: 'Tonic ➔ Pre-dominant ➔ Dominant ➔ Tonic',
+          desc: 'โครงสร้างมาตรฐาน T – PD – D – T',
+          chords,
+          answer: 'Tonic ➔ Pre-dominant ➔ Dominant ➔ Tonic',
+          options: shuffle([
+            { key: 'Tonic ➔ Pre-dominant ➔ Dominant ➔ Tonic', label: 'Tonic ➔ Pre-dominant ➔ Dominant ➔ Tonic' },
+            { key: 'Dominant ➔ Pre-dominant ➔ Tonic', label: 'Dominant ➔ Pre-dominant ➔ Tonic' },
+            { key: 'Pre-dominant ➔ Tonic ➔ Dominant', label: 'Pre-dominant ➔ Tonic ➔ Dominant' },
+            { key: 'Tonic ➔ Dominant ➔ Pre-dominant', label: 'Tonic ➔ Dominant ➔ Pre-dominant' }
+          ]),
+          explain: 'วงจรฮาร์โมนีมาตรฐานคือ Tonic (I) ➔ Pre-dominant (ii/IV) ➔ Dominant (V) ➔ Tonic (I)'
+        });
+      } else {
+        const chords = [buildSATBChord(scale, 1, { is7th: true, roman: 'ii⁷' }), buildSATBChord(scale, 4, { is7th: true, roman: 'V⁷' })];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Chromatic Pre-dominant',
+          title: `ข้อที่ ${i + 1}: นอกจาก ii และ IV แล้ว คอร์ดนอกคีย์ (Chromatic Pre-dominant) 2 กลุ่มใหญ่ที่ส่งเข้า V คือข้อใด?`,
+          subMobile: 'Chromatic Pre-dominant 2 กลุ่มใหญ่',
+          desc: 'คอร์ดนอกคีย์ที่เพิ่มแรงดึงดูดก่อนเข้าสู่คอร์ด V',
+          chords,
+          answer: 'Augmented 6th และ Neapolitan 6th (N⁶)',
+          options: shuffle([
+            { key: 'Augmented 6th และ Neapolitan 6th (N⁶)', label: 'Augmented 6th และ Neapolitan 6th (N⁶)' },
+            { key: 'Major7 และ Minor7', label: 'Major7 และ Minor7' },
+            { key: 'Plagal และ Deceptive', label: 'Plagal และ Deceptive' },
+            { key: 'Passing Tone และ Neighbor Tone', label: 'Passing Tone และ Neighbor Tone' }
+          ]),
+          explain: 'คอร์ด Chromatic Pre-dominant ที่สำคัญที่สุด 2 กลุ่มคือ Augmented 6th Chords (It⁶, Fr⁶, Ger⁶) และ Neapolitan 6th (N⁶)'
+        });
+      }
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
+  }
+
+  // 17. AUGMENTED 6TH CHORDS (12 คีย์, 10 ข้อ)
+  function genAug6Quiz(count) {
+    const keys = shuffle(ALL_12_MAJOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const scale = buildMajorScale(k, 4);
+      const b6 = { step: scale[5].step, alter: (scale[5].alter || 0) - 1, octave: 4 };
+      const t1 = { step: scale[0].step, alter: scale[0].alter || 0, octave: 5 };
+      const s4 = { step: scale[3].step, alter: (scale[3].alter || 0) + 1, octave: 5 };
+      const n2 = { step: scale[1].step, alter: scale[1].alter || 0, octave: 5 };
+      const b3 = { step: scale[2].step, alter: (scale[2].alter || 0) - 1, octave: 5 };
+      const b6Name = formatNote(b6, false), t1Name = formatNote(t1, false), s4Name = formatNote(s4, false), n2Name = formatNote(n2, false), b3Name = formatNote(b3, false);
+      const qMode = i % 5;
+
+      if (qMode === 0) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: k.label,
+          badge: 'Aug 6th Core Notes',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} โน้ตหลัก 3 ตัวของคอร์ด Augmented 6th ทุกชนิด (♭6 – 1 – ♯4) ได้แก่โน้ตใดบ้าง?`,
+          subMobile: `${k.label} | 3 โน้ตหลัก (♭6 – 1 – ♯4)`,
+          desc: '♭6 สูงกว่า V ครึ่งเสียง, Tonic (1) และ ♯4 ต่ำกว่า V ครึ่งเสียง',
+          notes: [b6, t1, s4],
+          answer: `${b6Name} – ${t1Name} – ${s4Name}`,
+          options: shuffle([
+            { key: `${b6Name} – ${t1Name} – ${s4Name}`, label: `${b6Name} – ${t1Name} – ${s4Name}` },
+            { key: `${formatNote(scale[5], false)} – ${t1Name} – ${formatNote(scale[3], false)}`, label: `${formatNote(scale[5], false)} – ${t1Name} – ${formatNote(scale[3], false)}` },
+            { key: `${t1Name} – ${formatNote(scale[2], false)} – ${formatNote(scale[4], false)}`, label: `${t1Name} – ${formatNote(scale[2], false)} – ${formatNote(scale[4], false)}` },
+            { key: `${n2Name} – ${formatNote(scale[3], false)} – ${formatNote(scale[5], false)}`, label: `${n2Name} – ${formatNote(scale[3], false)} – ${formatNote(scale[5], false)}` }
+          ]),
+          explain: `ในคีย์ ${k.label} โน้ตหลัก 3 ตัวคือ ♭6 (${b6Name}), Tonic (${t1Name}) และ ♯4 (${s4Name})`
+        });
+      } else if (qMode === 1) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${k.label} • It⁶`,
+          badge: 'Italian 6th (It⁶)',
+          title: `ข้อที่ ${i + 1}: คอร์ด Italian 6th (It⁶) ในคีย์ ${k.label} เพิ่มโน้ตตัวใดจาก 3 โน้ตหลัก (${b6Name}–${t1Name}–${s4Name})?`,
+          subMobile: `${k.label} | Italian 6th (It⁶)`,
+          desc: 'จำลักษณะเด่นของ It⁶ เทียบกับ Fr⁶ และ Ger⁶',
+          notes: [{ ...t1, octave: 4 }, b6, t1, s4],
+          answer: `เพิ่ม Tonic (${t1Name}) — Double Tonic`,
+          options: shuffle([
+            { key: `เพิ่ม Tonic (${t1Name}) — Double Tonic`, label: `เพิ่ม Tonic (${t1Name}) — Double Tonic` },
+            { key: `เพิ่ม Supertonic (${n2Name})`, label: `เพิ่ม Supertonic (${n2Name})` },
+            { key: `เพิ่ม ♭3 (${b3Name})`, label: `เพิ่ม ♭3 (${b3Name})` },
+            { key: `เพิ่ม 5th (${formatNote(scale[4], false)})`, label: `เพิ่ม 5th (${formatNote(scale[4], false)})` }
+          ]),
+          explain: `Italian 6th (It⁶) เพิ่มโน้ต Tonic (${t1Name}) เป็น Double Tonic ได้ ${b6Name} – ${t1Name} – ${t1Name} – ${s4Name}`
+        });
+      } else if (qMode === 2) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${k.label} • Fr⁶`,
+          badge: 'French 6th (Fr⁶)',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${b6Name} – ${t1Name} – ${n2Name} – ${s4Name} ในคีย์ ${k.label} (เพิ่ม Supertonic ตัวที่ 2) คือชนิดใด?`,
+          subMobile: `${k.label} | เพิ่มโน้ต ${n2Name} (2)`,
+          desc: 'แยกชนิด Augmented 6th จากโน้ตตัวที่ 4',
+          notes: [b6, t1, n2, s4],
+          answer: 'French 6th (Fr⁶)',
+          options: shuffle([
+            { key: 'French 6th (Fr⁶)', label: 'French 6th (Fr⁶)' },
+            { key: 'Italian 6th (It⁶)', label: 'Italian 6th (It⁶)' },
+            { key: 'German 6th (Ger⁶)', label: 'German 6th (Ger⁶)' },
+            { key: 'Neapolitan 6th (N⁶)', label: 'Neapolitan 6th (N⁶)' }
+          ]),
+          explain: `French 6th (Fr⁶) เพิ่มโน้ต Supertonic ตัวที่ 2 (${n2Name}) เข้าไปใน 3 โน้ตหลัก`
+        });
+      } else if (qMode === 3) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: `${k.label} • Ger⁶`,
+          badge: 'German 6th (Ger⁶)',
+          title: `ข้อที่ ${i + 1}: คอร์ด ${b6Name} – ${t1Name} – ${b3Name} – ${s4Name} ในคีย์ ${k.label} (เพิ่ม ♭3) คือชนิดใด?`,
+          subMobile: `${k.label} | เพิ่มโน้ต ${b3Name} (♭3)`,
+          desc: 'ให้เสียงเข้มข้นคล้าย Dominant 7th',
+          notes: [b6, t1, b3, s4],
+          answer: 'German 6th (Ger⁶)',
+          options: shuffle([
+            { key: 'German 6th (Ger⁶)', label: 'German 6th (Ger⁶)' },
+            { key: 'French 6th (Fr⁶)', label: 'French 6th (Fr⁶)' },
+            { key: 'Italian 6th (It⁶)', label: 'Italian 6th (It⁶)' },
+            { key: 'ii⁴₃ (Minor 7th)', label: 'ii⁴₃ (Minor 7th)' }
+          ]),
+          explain: `German 6th (Ger⁶) เพิ่มโน้ต ♭3 (${b3Name}) เข้าไปใน 3 โน้ตหลัก`
+        });
+      } else {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: k.label,
+          badge: 'Half-step Voice Leading',
+          title: `ข้อที่ ${i + 1}: เมื่อเคลื่อนเข้าสู่ V⁷ คอร์ดใดมีจำนวนโน้ตที่เคลื่อนที่ด้วยระยะครึ่งเสียงมากที่สุด (4 ตำแหน่ง)?`,
+          subMobile: 'เปรียบเทียบ ii⁷, It⁶, Fr⁶, Ger⁶ ➔ V⁷',
+          desc: 'ii⁷ = 1 ตำแหน่ง, It⁶/Fr⁶ = 3 ตำแหน่ง, Ger⁶ = 4 ตำแหน่ง',
+          notes: [b6, t1, b3, s4],
+          answer: 'German 6th (Ger⁶) — 4 ตำแหน่ง',
+          options: shuffle([
+            { key: 'German 6th (Ger⁶) — 4 ตำแหน่ง', label: 'German 6th (Ger⁶) — 4 ตำแหน่ง' },
+            { key: 'Italian 6th (It⁶) — 3 ตำแหน่ง', label: 'Italian 6th (It⁶) — 3 ตำแหน่ง' },
+            { key: 'French 6th (Fr⁶) — 3 ตำแหน่ง', label: 'French 6th (Fr⁶) — 3 ตำแหน่ง' },
+            { key: 'ii⁷ (Pre-dominant ปกติ) — 1 ตำแหน่ง', label: 'ii⁷ (Pre-dominant ปกติ) — 1 ตำแหน่ง' }
+          ]),
+          explain: 'German 6th (Ger⁶) เคลื่อนด้วยระยะครึ่งเสียงเข้าสู่ V⁷ ครบทั้ง 4 แนว (♭6➔5, 1➔7, ♭3➔2, ♯4➔5)'
+        });
+      }
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
+  }
+
+  // 18. NEAPOLITAN 6TH CHORD (12 คีย์ Minor, 10 ข้อ)
+  function genNeapQuiz(count) {
+    const keys = shuffle(ALL_12_MINOR_KEYS);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const k = keys[i % keys.length];
+      const minNat = buildMinorScale(k, 4, false);
+      const minHarm = buildMinorScale(k, 4, true);
+      const b2 = { step: minNat[1].step, alter: (minNat[1].alter || 0) - 1, octave: 4 };
+      const n4 = { step: minNat[3].step, alter: minNat[3].alter || 0, octave: 4 };
+      const b6 = { step: minNat[5].step, alter: minNat[5].alter || 0, octave: 4 };
+      const b2Name = formatNote(b2, false), n4Name = formatNote(n4, false), b6Name = formatNote(b6, false);
+      const qMode = i % 5;
+
+      if (qMode === 0) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: k.label,
+          badge: 'Neapolitan 6th Structure',
+          title: `ข้อที่ ${i + 1}: คอร์ด Neapolitan 6th (♭IIb หรือ N⁶) มีโครงสร้างทางทฤษฎีอย่างไร?`,
+          subMobile: `${k.label} | โครงสร้าง ♭IIb / N⁶`,
+          desc: 'ทบทวนคุณภาพและการพลิกกลับของคอร์ด Neapolitan 6th',
+          notes: [n4, b6, { ...b2, octave: 5 }],
+          answer: '♭II Major Triad พลิกกลับขั้นที่ 1 (First Inversion)',
+          options: shuffle([
+            { key: '♭II Major Triad พลิกกลับขั้นที่ 1 (First Inversion)', label: '♭II Major Triad พลิกกลับขั้นที่ 1 (First Inversion)' },
+            { key: 'ii° Diminished Triad ในรูป Root Position', label: 'ii° Diminished Triad ในรูป Root Position' },
+            { key: 'VI Minor Triad พลิกกลับขั้นที่ 2', label: 'VI Minor Triad พลิกกลับขั้นที่ 2' },
+            { key: 'V⁷ ที่ตัด Root ออก', label: 'V⁷ ที่ตัด Root ออก' }
+          ]),
+          explain: 'Neapolitan 6th คือคอร์ด Major Triad บนขั้นที่ 2 ลดเสียง (♭II) ในรูปพลิกกลับขั้นที่ 1 เขียนเป็น ♭IIb หรือ N⁶'
+        });
+      } else if (qMode === 1) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: k.label,
+          badge: 'Spell N⁶ in 12 Keys',
+          title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด Neapolitan 6th (N⁶) คือคอร์ดใด และโน้ตตัวใดอยู่แนวเบส?`,
+          subMobile: `${k.label} | สะกดคอร์ด N⁶`,
+          desc: `ลดโน้ตขั้นที่ 2 ลงครึ่งเสียงเป็น ${b2Name} Major แล้วพลิกกลับขั้นที่ 1`,
+          notes: [n4, b6, { ...b2, octave: 5 }],
+          answer: `${b2Name} Major (${b2Name}–${n4Name}–${b6Name}) เบส ${n4Name}`,
+          options: shuffle([
+            { key: `${b2Name} Major (${b2Name}–${n4Name}–${b6Name}) เบส ${n4Name}`, label: `${b2Name} Major (${b2Name}–${n4Name}–${b6Name}) เบส ${n4Name}` },
+            { key: `${formatNote(minNat[1], false)} Major เบส ${formatNote(minNat[1], false)}`, label: `${formatNote(minNat[1], false)} Major เบส ${formatNote(minNat[1], false)}` },
+            { key: `${formatNote(minNat[4], false)} Major เบส ${formatNote(minNat[4], false)}`, label: `${formatNote(minNat[4], false)} Major เบส ${formatNote(minNat[4], false)}` },
+            { key: `${b6Name} Major เบส ${b6Name}`, label: `${b6Name} Major เบส ${b6Name}` }
+          ]),
+          explain: `ในคีย์ ${k.label} ขั้นที่ 2 ลดเสียงคือ ${b2Name} ได้คอร์ด ${b2Name} Major (${b2Name}–${n4Name}–${b6Name}) พลิกกลับขั้นที่ 1 จึงมีเบสเป็น ${n4Name}`
+        });
+      } else if (qMode === 2) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: k.label,
+          badge: 'Why Minor Key?',
+          title: `ข้อที่ ${i + 1}: เหตุใดคอร์ด Neapolitan 6th (N⁶) จึงนิยมใช้ในคีย์ Minor มากกว่าคีย์ Major?`,
+          subMobile: 'Minor ปรับเพียง 1 ตัว vs Major 2 ตัว',
+          desc: 'เปรียบเทียบจำนวนโน้ตที่ต้องแปลงเสียงระหว่าง Minor และ Major',
+          notes: [n4, b6, { ...b2, octave: 5 }],
+          answer: 'Minor ลดเพียง Root (♭2) ตัวเดียวก็ได้ Major Triad แล้ว',
+          options: shuffle([
+            { key: 'Minor ลดเพียง Root (♭2) ตัวเดียวก็ได้ Major Triad แล้ว', label: 'Minor ลดเพียง Root (♭2) ตัวเดียวก็ได้ Major Triad แล้ว' },
+            { key: 'Major ไม่มีโน้ตขั้นที่ 2', label: 'Major ไม่มีโน้ตขั้นที่ 2' },
+            { key: 'N⁶ เป็นคอร์ด Minor Triad', label: 'N⁶ เป็นคอร์ด Minor Triad' },
+            { key: 'คีย์ Minor ไม่มีคอร์ด ii°', label: 'คีย์ Minor ไม่มีคอร์ด ii°' }
+          ]),
+          explain: 'ในคีย์ Minor ลดเสียงเพียง Root (♭2) ตัวเดียวก็ได้ Major Triad ทันที ส่วนคีย์ Major ต้องลดทั้ง ♭2 และ ♭6 (2 ตัว)'
+        });
+      } else if (qMode === 3) {
+        out.push({
+          kind: 'mcq', renderType: 'chord', keyLabel: k.label,
+          badge: '4-Part Writing Rules',
+          title: `ข้อที่ ${i + 1}: ในการเขียน 4 แนวของ N⁶ คีย์ ${k.label} นิยม Double โน้ตตัวใด และโน้ต ♭2 (${b2Name}) เคลื่อนที่อย่างไร?`,
+          subMobile: `Double เบส (${n4Name}) + ${b2Name} ลง`,
+          desc: 'กฎ 2 ข้อของการเขียน 4 แนวสำหรับ Neapolitan 6th',
+          notes: [n4, b6, { ...b2, octave: 5 }],
+          answer: `Double ตัวที่ 3 (${n4Name} เบส) และ ${b2Name} เคลื่อนลงใกล้ๆ`,
+          options: shuffle([
+            { key: `Double ตัวที่ 3 (${n4Name} เบส) และ ${b2Name} เคลื่อนลงใกล้ๆ`, label: `Double ตัวที่ 3 (${n4Name} เบส) และ ${b2Name} เคลื่อนลงใกล้ๆ` },
+            { key: `Double Root (${b2Name}) และกระโดดขึ้นคู่ 5`, label: `Double Root (${b2Name}) และกระโดดขึ้นคู่ 5` },
+            { key: `Double ตัวที่ 5 (${b6Name}) และค้างไว้`, label: `Double ตัวที่ 5 (${b6Name}) และค้างไว้` },
+            { key: 'ห้าม Double โน้ตตัวใดเลย', label: 'ห้าม Double โน้ตตัวใดเลย' }
+          ]),
+          explain: `N⁶ นิยม Double ตัวที่ 3 ของคอร์ด (${n4Name} ในแนวเบส) และให้โน้ต ♭2 (${b2Name}) เคลื่อนลงใกล้ๆ เข้าสู่ Leading Note (${formatNote(minHarm[6], false)}) ในคอร์ด V`
+        });
+      } else {
+        const chords = [
+          buildSATBChord(minHarm, 0, { roman: 'i' }),
+          buildSATBChord(minHarm, 0, { inv: 2, roman: 'ic' }),
+          buildSATBChord(minHarm, 4, { is7th: true, roman: 'V⁷' }),
+          buildSATBChord(minHarm, 0, { roman: 'i' })
+        ];
+        out.push({
+          kind: 'mcq', renderType: 'grand', keyKey: k.keyKey, keyLabel: k.label,
+          badge: 'Cadence Area Usage',
+          title: `ข้อที่ ${i + 1}: นอกจากวางหน้า V โดยตรงแล้ว N⁶ สามารถวางหน้าคอร์ดใดในบริเวณ Cadence ได้ (เช่น Mozart K488)?`,
+          subMobile: `${k.label} | N⁶ – ic – V⁷ – i`,
+          desc: 'รูปแบบการวาง N⁶ หน้า Cadential 6/4',
+          chords,
+          answer: 'Cadential 6/4 (ic) เช่น N⁶ – ic – V⁷ – i',
+          options: shuffle([
+            { key: 'Cadential 6/4 (ic) เช่น N⁶ – ic – V⁷ – i', label: 'Cadential 6/4 (ic) เช่น N⁶ – ic – V⁷ – i' },
+            { key: 'คอร์ด I Root Position เพื่อจบเพลงทันที', label: 'คอร์ด I Root Position เพื่อจบเพลงทันที' },
+            { key: 'คอร์ด v (Minor Dominant)', label: 'คอร์ด v (Minor Dominant)' },
+            { key: 'คอร์ด iii ในคีย์ Major', label: 'คอร์ด iii ในคีย์ Major' }
+          ]),
+          explain: 'N⁶ สามารถวางหน้า Cadential 6/4 (ic) เป็น N⁶ – ic – V⁷ – i ได้อย่างนุ่มนวล (เช่น Mozart K488)'
+        });
+      }
+    }
+    return shuffle(out).map((q, idx) => ({ ...q, title: q.title.replace(/^ข้อที่ \d+:/, `ข้อที่ ${idx + 1}:`) }));
+  }
+
   function generateQuestionsForTopic(topic, count = 10) {
     switch (topic) {
       case 'modes':        return genModesQuiz(count);
@@ -1816,6 +2143,9 @@
       case 'tension':      return genTensionQuiz(count);
       case 'scalemove':    return genScaleMoveQuiz(count);
       case 'nct':          return genNctQuiz(count);
+      case 'predom':       return genPredomQuiz(count);
+      case 'aug6':         return genAug6Quiz(count);
+      case 'neap':         return genNeapQuiz(count);
       default:             return genModesQuiz(count);
     }
   }
