@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261124f">
+  <link rel="stylesheet" href="css/style.css?v=20261201a">
 </head>
 <body class="is-home">
 
@@ -843,25 +843,22 @@
         </div>
       </div>
 
-      <!-- ส่วนที่ 4: แบบฝึกหัด Figured Bass -->
+      <!-- ส่วนที่ 4: ลิงก์ไปหน้าแบบฝึกหัด Figured Bass (แยกหน้า) -->
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border-color: #fbcfe8;">
+        <div class="question-banner" style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
-              <span>🎯 แบบฝึกหัด: ถอดความหมาย Figured Bass และ Accidentals</span>
+              <span>🎯 แบบฝึกหัด Figured Bass (Grand Staff)</span>
             </div>
-            <div class="question-banner-subtitle">วิเคราะห์ตัวเลข Shortcut, ขั้นคู่เหนือเบส และกฎเครื่องหมายแปลงเสียงจากโจทย์ด้านล่าง</div>
+            <div class="question-banner-subtitle">ฝึกเขียนโน้ต 3 แนวบน Grand Staff ตามโน้ตเบสและเลขกำกับ Figured Bass พร้อมระบบฟังเสียงคอร์ดและตรวจคำตอบอัตโนมัติ (สุ่มโจทย์ครบ 21 คีย์ Major/Minor)</div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="fb-stats-badge" style="background:#fce7f3; color:#be185d; padding:5px 12px; border-radius:999px; font-weight:700; font-size:0.84rem; border:1px solid #fbcfe8;">คะแนนสะสม: 0 / 0 ข้อ</span>
-            <button class="btn btn-success btn-sm" onclick="window.theoryPages.playCurrentFbQuiz()">🔊 ฟังเสียงคอร์ดตัวอย่าง</button>
-            <button class="btn btn-primary btn-sm" onclick="window.theoryPages.nextFiguredBassQuiz()">🎲 ข้อถัดไป</button>
+            <a href="figured-bass-quiz.html" class="btn btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>𝄞 เริ่มทำแบบฝึกหัด Figured Bass</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
-
-        <div id="fb-quiz-prompt" style="font-size:1rem; font-weight:700; color:#0f172a; margin:14px 0;"></div>
-        <div id="fb-quiz-options" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:10px; margin-bottom:14px;"></div>
-        <div id="fb-quiz-feedback"></div>
       </div>
     </div>
   </section>
@@ -2178,17 +2175,17 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/theory.js?v=20261124f"></script>
-  <script src="js/rules.js?v=20261124f"></script>
-  <script src="js/renderer.js?v=20261124f"></script>
-  <script src="js/audio.js?v=20261124f"></script>
-  <script src="js/presets.js?v=20261124f"></script>
-  <script src="js/chords-lab.js?v=20261124f"></script>
-  <script src="js/cadence-lab.js?v=20261124f"></script>
-  <script src="js/theory-pages.js?v=20261124f"></script>
-  <script src="js/theory-pages-advanced.js?v=20261124f"></script>
-  <script src="js/basic4part-page.js?v=20261124f"></script>
-  <script src="js/dom7-page.js?v=20261124f"></script>
-  <script src="js/app.js?v=20261124f"></script>
+  <script src="js/theory.js?v=20261201a"></script>
+  <script src="js/rules.js?v=20261201a"></script>
+  <script src="js/renderer.js?v=20261201a"></script>
+  <script src="js/audio.js?v=20261201a"></script>
+  <script src="js/presets.js?v=20261201a"></script>
+  <script src="js/chords-lab.js?v=20261201a"></script>
+  <script src="js/cadence-lab.js?v=20261201a"></script>
+  <script src="js/theory-pages.js?v=20261201a"></script>
+  <script src="js/theory-pages-advanced.js?v=20261201a"></script>
+  <script src="js/basic4part-page.js?v=20261201a"></script>
+  <script src="js/dom7-page.js?v=20261201a"></script>
+  <script src="js/app.js?v=20261201a"></script>
 </body>
 </html>

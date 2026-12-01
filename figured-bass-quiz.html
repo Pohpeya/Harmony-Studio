@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบข้อสอบทฤษฎีดนตรี: Figured Bass (Grand Staff)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- VexFlow 4.2.2 for Music Notation Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      touch-action: manipulation; /* ป้องกันการซูมเวลาแตะปุ่มรัวๆ บนมือถือ */
+    }
+    /* ปรับแต่ง Canvas/SVG ของ VexFlow ให้ยืดหยุ่นและพอดีกับความสูงหน้าจอมือถือ */
+    #staff-container svg {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 215px;
+      max-width: 520px;
+      margin: 0 auto;
+      display: block;
+    }
+    @media (min-width: 1024px) {
+      #staff-container svg {
+        max-height: 290px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-[100dvh] lg:min-h-screen lg:h-auto flex flex-col overflow-hidden lg:overflow-auto select-none">
+
+  <!-- Slim Top Bar (Mobile-First Ultra-Compact Header) -->
+  <header class="bg-white border-b border-slate-200 shrink-0 z-20 px-3 py-2 lg:py-3.5 shadow-xs">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="index.html#figuredbass" title="กลับหน้าบทเรียน Figured Bass"
+          class="inline-flex items-center gap-1 px-2 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-xs lg:text-sm font-bold shrink-0 transition">
+          <span>←</span>
+          <span class="hidden sm:inline">บทเรียน</span>
+        </a>
+        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-lg lg:rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base lg:text-xl shrink-0">
+          𝄞
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm lg:text-lg font-bold text-slate-900 truncate">Figured Bass</h1>
+            <span id="q-key-pill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+              C Major
+            </span>
+          </div>
+          <p id="q-sub-mobile" class="text-[11px] text-slate-500 truncate lg:hidden">
+            เบส E3 | เลขกำกับ 6
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Counters & Quick Audio Button -->
+      <div class="flex items-center gap-1.5 lg:gap-3 shrink-0">
+        <button id="btn-play-chord-top" type="button" title="ฟังเสียงคอร์ด"
+          class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 active:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
+          <span>🔊</span>
+          <span>ฟัง</span>
+        </button>
+        <div class="bg-slate-100 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-semibold text-slate-700">
+          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">5</span>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-bold text-emerald-700">
+          <span id="score-display">0</span> คะแนน
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Split Top (Staff) & Bottom (Thumb Dock) on Mobile -->
+  <main class="flex-1 min-h-0 max-w-5xl w-full mx-auto flex flex-col lg:grid lg:grid-cols-12 lg:gap-6 lg:px-4 lg:py-6">
+
+    <!-- Top / Left Panel: Compact Grand Staff Viewport -->
+    <section class="flex-1 min-h-0 lg:flex-none lg:col-span-7 bg-white lg:rounded-2xl border-b lg:border border-slate-200 lg:shadow-sm px-3 py-2 lg:p-5 flex flex-col justify-between relative">
+      <!-- Question Prompt (Compact on Mobile, Full on Desktop) -->
+      <div class="flex items-start justify-between gap-2 pb-1 lg:pb-3 lg:border-b lg:border-slate-100 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="q-badge" class="inline-block px-2 py-0.5 rounded text-[10px] lg:text-xs font-bold bg-indigo-50 text-indigo-700">
+              Triad - 1st Inversion
+            </span>
+            <h2 id="q-title" class="text-xs sm:text-sm lg:text-lg font-bold text-slate-900 truncate">
+              ข้อที่ 1: คอร์ด I⁶ ในคีย์ C Major
+            </h2>
+          </div>
+          <p id="q-desc" class="hidden lg:block text-sm text-slate-600 mt-1">
+            คีย์ C Major | โน้ตเบสคือ E3 มีเลขกำกับ 6 (พลิกกลับครั้งที่ 1) จงวางโน้ตอีก 3 แนวให้ครบองค์ประกอบคอร์ด
+          </p>
+        </div>
+
+        <!-- Desktop Play Audio Button -->
+        <button id="btn-play-chord" type="button"
+          class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" />
+          </svg>
+          ฟังเสียงคอร์ด
+        </button>
+      </div>
+
+      <!-- Grand Staff Render Container (Auto-scales cleanly inside remaining top height) -->
+      <div class="flex-1 min-h-0 my-1 lg:my-4 bg-slate-50/80 rounded-xl border border-slate-200/80 px-2 py-1 lg:p-3 flex flex-col items-center justify-center relative overflow-hidden">
+        <div id="staff-container" class="w-full h-full flex items-center justify-center"></div>
+
+        <!-- Compact Legend -->
+        <div class="flex items-center justify-center gap-3 text-[10px] lg:text-xs text-slate-500 shrink-0 pb-0.5">
+          <span class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-900 inline-block"></span> เบส (โจทย์)
+          </span>
+          <span class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> กำลังเลือก
+          </span>
+          <span class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> เฉลย
+          </span>
+        </div>
+
+        <!-- Compact Overlay Feedback Banner (Does NOT push bottom controls off-screen!) -->
+        <div id="feedback-box" class="hidden absolute inset-x-2 bottom-2 z-10 rounded-xl p-2.5 lg:p-3.5 border shadow-lg text-xs lg:text-sm backdrop-blur-md transition-all"></div>
+      </div>
+    </section>
+
+    <!-- Bottom / Right Panel: Thumb-Friendly Control Dock -->
+    <section class="shrink-0 lg:col-span-5 bg-white lg:rounded-2xl lg:border border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] lg:shadow-sm px-3 pt-2.5 pb-3 lg:p-5 flex flex-col gap-2.5 lg:gap-4 z-10">
+
+      <!-- Row 1: Compact Horizontal Pill Tabs for Voice 1 / 2 / 3 -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] lg:text-xs font-bold text-slate-500 uppercase tracking-wider">1. เลือกแนวเสียง</span>
+          <span id="selected-note-badge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] lg:text-xs font-bold">
+            เสียง 1: C5
+          </span>
+        </div>
+        <div class="grid grid-cols-3 gap-2" id="voice-selector-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Row 2: Thumb Pad (Up / Down Pitch Buttons + Play Chord) -->
+      <div class="grid grid-cols-12 gap-2">
+        <button id="btn-pitch-down" type="button"
+          class="col-span-5 flex items-center justify-center gap-1.5 py-3 lg:py-3.5 px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 active:bg-indigo-100 text-slate-900 border border-slate-300 font-bold text-sm lg:text-base shadow-xs transition active:scale-95">
+          <span class="text-indigo-600 text-base lg:text-lg">▼</span> เลื่อนลง
+        </button>
+        <button id="btn-pitch-up" type="button"
+          class="col-span-5 flex items-center justify-center gap-1.5 py-3 lg:py-3.5 px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 active:bg-indigo-100 text-slate-900 border border-slate-300 font-bold text-sm lg:text-base shadow-xs transition active:scale-95">
+          <span class="text-indigo-600 text-base lg:text-lg">▲</span> เลื่อนขึ้น
+        </button>
+        <button id="btn-play-chord-dock" type="button" title="ฟังเสียงคอร์ดรวม"
+          class="col-span-2 flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-100 active:bg-amber-200 text-amber-800 border border-amber-200 font-bold text-[10px] lg:text-xs transition active:scale-95">
+          <span class="text-base leading-none">🔊</span>
+          <span class="mt-0.5">คอร์ด</span>
+        </button>
+      </div>
+
+      <!-- Row 3: Single-Row Accidental Bar -->
+      <div>
+        <div class="grid grid-cols-5 gap-1.5 lg:gap-2" id="accidental-buttons">
+          <button type="button" data-acc="" class="acc-btn py-2.5 lg:py-3 rounded-xl bg-white border border-slate-300 font-bold text-base lg:text-lg hover:bg-indigo-50 transition active:scale-95" title="Natural / ปกติ">♮</button>
+          <button type="button" data-acc="#" class="acc-btn py-2.5 lg:py-3 rounded-xl bg-white border border-slate-300 font-bold text-base lg:text-lg hover:bg-indigo-50 transition active:scale-95" title="Sharp">♯</button>
+          <button type="button" data-acc="b" class="acc-btn py-2.5 lg:py-3 rounded-xl bg-white border border-slate-300 font-bold text-base lg:text-lg hover:bg-indigo-50 transition active:scale-95" title="Flat">♭</button>
+          <button type="button" data-acc="##" class="acc-btn py-2.5 lg:py-3 rounded-xl bg-white border border-slate-300 font-bold text-base lg:text-lg hover:bg-indigo-50 transition active:scale-95" title="Double Sharp">𝄪</button>
+          <button type="button" data-acc="bb" class="acc-btn py-2.5 lg:py-3 rounded-xl bg-white border border-slate-300 font-bold text-base lg:text-lg hover:bg-indigo-50 transition active:scale-95" title="Double Flat">𝄫</button>
+        </div>
+      </div>
+
+      <!-- Row 4: Compact Bottom Action Bar -->
+      <div class="pt-0.5">
+        <button id="btn-submit" type="button"
+          class="w-full py-3 lg:py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm lg:text-base shadow-md shadow-indigo-200 transition active:scale-98">
+          ตรวจคำตอบ (Check Answer)
+        </button>
+
+        <div class="grid grid-cols-2 gap-2 hidden" id="post-submit-actions">
+          <button id="btn-show-solution" type="button"
+            class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold text-xs lg:text-sm border border-slate-300 transition">
+            ดูเฉลยบนบรรทัด
+          </button>
+          <button id="btn-next" type="button"
+            class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs lg:text-sm shadow-sm transition">
+            ข้อถัดไป ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Final Summary Modal -->
+  <div id="summary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mx-auto mb-4">
+        🎓
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-1">สรุปผลการทำข้อสอบ</h2>
+      <p class="text-sm text-slate-500 mb-6">คุณทำแบบทดสอบ Figured Bass ครบทั้ง 5 ข้อเรียบร้อยแล้ว</p>
+
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-6">
+        <div class="text-sm text-slate-500 font-medium mb-1">คะแนนรวมของคุณ</div>
+        <div class="text-4xl font-extrabold text-indigo-600">
+          <span id="final-score">0</span> <span class="text-xl text-slate-400 font-semibold">/ 5</span>
+        </div>
+        <p id="final-message" class="text-sm font-medium text-slate-700 mt-3"></p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-restart" type="button"
+          class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md transition">
+          ทำข้อสอบใหม่อีกครั้ง
+        </button>
+        <a href="index.html#figuredbass"
+          class="w-full py-3 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition inline-block">
+          ← กลับหน้าบทเรียน Figured Bass
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. ระบบสุ่มสร้างโจทย์ Figured Bass อัตโนมัติ (Procedural Music Theory Engine)
+     *    สุ่มทั้ง 12 คีย์ (Major / Minor) และชนิด/การพลิกกลับของคอร์ดไม่ซ้ำกันทุกครั้ง
+     * ============================================================================
+     */
+    const LETTERS = ["C", "D", "E", "F", "G", "A", "B"];
+    const BASE_SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+    // ฐานข้อมูลคีย์ทั้งหมด (Major และ Minor ที่รองรับ Key Signature มาตรฐานใน VexFlow)
+    const KEY_DATABASE = [
+      { keySpec: "C",  label: "C Major",  tonic: "C",  mode: "major", sig: {} },
+      { keySpec: "G",  label: "G Major",  tonic: "G",  mode: "major", sig: { F: "#" } },
+      { keySpec: "D",  label: "D Major",  tonic: "D",  mode: "major", sig: { F: "#", C: "#" } },
+      { keySpec: "A",  label: "A Major",  tonic: "A",  mode: "major", sig: { F: "#", C: "#", G: "#" } },
+      { keySpec: "E",  label: "E Major",  tonic: "E",  mode: "major", sig: { F: "#", C: "#", G: "#", D: "#" } },
+      { keySpec: "B",  label: "B Major",  tonic: "B",  mode: "major", sig: { F: "#", C: "#", G: "#", D: "#", A: "#" } },
+      { keySpec: "F",  label: "F Major",  tonic: "F",  mode: "major", sig: { B: "b" } },
+      { keySpec: "Bb", label: "B♭ Major", tonic: "Bb", mode: "major", sig: { B: "b", E: "b" } },
+      { keySpec: "Eb", label: "E♭ Major", tonic: "Eb", mode: "major", sig: { B: "b", E: "b", A: "b" } },
+      { keySpec: "Ab", label: "A♭ Major", tonic: "Ab", mode: "major", sig: { B: "b", E: "b", A: "b", D: "b" } },
+      { keySpec: "Db", label: "D♭ Major", tonic: "Db", mode: "major", sig: { B: "b", E: "b", A: "b", D: "b", G: "b" } },
+      { keySpec: "Gb", label: "G♭ Major", tonic: "Gb", mode: "major", sig: { B: "b", E: "b", A: "b", D: "b", G: "b", C: "b" } },
+      // Minor Keys
+      { keySpec: "Am", label: "A Minor",  tonic: "A",  mode: "minor", sig: {} },
+      { keySpec: "Em", label: "E Minor",  tonic: "E",  mode: "minor", sig: { F: "#" } },
+      { keySpec: "Bm", label: "B Minor",  tonic: "B",  mode: "minor", sig: { F: "#", C: "#" } },
+      { keySpec: "F#m",label: "F♯ Minor", tonic: "F#", mode: "minor", sig: { F: "#", C: "#", G: "#" } },
+      { keySpec: "C#m",label: "C♯ Minor", tonic: "C#", mode: "minor", sig: { F: "#", C: "#", G: "#", D: "#" } },
+      { keySpec: "Dm", label: "D Minor",  tonic: "D",  mode: "minor", sig: { B: "b" } },
+      { keySpec: "Gm", label: "G Minor",  tonic: "G",  mode: "minor", sig: { B: "b", E: "b" } },
+      { keySpec: "Cm", label: "C Minor",  tonic: "C",  mode: "minor", sig: { B: "b", E: "b", A: "b" } },
+      { keySpec: "Fm", label: "F Minor",  tonic: "F",  mode: "minor", sig: { B: "b", E: "b", A: "b", D: "b" } }
+    ];
+
+    // แมป KeySpec สำหรับฟังก์ชันตรวจคำตอบ
+    const KEY_SIG_MAP = Object.fromEntries(KEY_DATABASE.map(k => [k.keySpec, k.sig]));
+
+    // เทมเพลตชนิดคอร์ดและการพลิกกลับ (Chord Functions & Inversions)
+    const CHORD_TEMPLATES = [
+      // Triads
+      { degree: 0, type: "triad", inv: 0, figures: ["5", "3"], badge: "Triad • Root Position (5/3)", romanMajor: "I", romanMinor: "i" },
+      { degree: 0, type: "triad", inv: 1, figures: ["6"],      badge: "Triad • 1st Inversion (6)",   romanMajor: "I⁶", romanMinor: "i⁶" },
+      { degree: 0, type: "triad", inv: 2, figures: ["6", "4"], badge: "Triad • 2nd Inversion (6/4)", romanMajor: "I⁶₄", romanMinor: "i⁶₄" },
+      { degree: 3, type: "triad", inv: 0, figures: ["5", "3"], badge: "Subdominant • Root (5/3)",    romanMajor: "IV", romanMinor: "iv" },
+      { degree: 3, type: "triad", inv: 1, figures: ["6"],      badge: "Subdominant • 1st Inv (6)",   romanMajor: "IV⁶", romanMinor: "iv⁶" },
+      { degree: 4, type: "triad", inv: 0, figures: ["5", "3"], badge: "Dominant • Root (5/3)",       romanMajor: "V", romanMinor: "V" },
+      { degree: 4, type: "triad", inv: 1, figures: ["6"],      badge: "Dominant • 1st Inv (6)",      romanMajor: "V⁶", romanMinor: "V⁶" },
+      { degree: 1, type: "triad", inv: 1, figures: ["6"],      badge: "Supertonic • 1st Inv (6)",    romanMajor: "ii⁶", romanMinor: "ii°⁶" },
+      // Seventh Chords (Dominant 7th & Supertonic 7th)
+      { degree: 4, type: "7th",   inv: 0, figures: ["7"],      badge: "Dominant 7th • Root (7)",     romanMajor: "V⁷", romanMinor: "V⁷" },
+      { degree: 4, type: "7th",   inv: 1, figures: ["6", "5"], badge: "Dominant 7th • 1st Inv (6/5)",romanMajor: "V⁶₅", romanMinor: "V⁶₅" },
+      { degree: 4, type: "7th",   inv: 2, figures: ["4", "3"], badge: "Dominant 7th • 2nd Inv (4/3)",romanMajor: "V⁴₃", romanMinor: "V⁴₃" },
+      { degree: 4, type: "7th",   inv: 3, figures: ["4", "2"], badge: "Dominant 7th • 3rd Inv (4/2)",romanMajor: "V⁴₂", romanMinor: "V⁴₂" },
+      { degree: 1, type: "7th",   inv: 1, figures: ["6", "5"], badge: "Supertonic 7th • 1st Inv (6/5)", romanMajor: "ii⁶₅", romanMinor: "iiø⁶₅" }
+    ];
+
+    function parsePitchClass(pc) {
+      return { letter: pc[0], acc: pc.slice(1) };
+    }
+
+    function accToOffset(acc) {
+      if (acc === "#") return 1;
+      if (acc === "b") return -1;
+      if (acc === "##") return 2;
+      if (acc === "bb") return -2;
+      return 0;
+    }
+
+    function offsetToAcc(offset) {
+      if (offset === 1) return "#";
+      if (offset === -1) return "b";
+      if (offset === 2) return "##";
+      if (offset === -2) return "bb";
+      return "";
+    }
+
+    // สร้างสเกล 7 ตัวของคีย์ (รองรับ Harmonic Minor สำหรับคอร์ด V)
+    function buildScale(keyInfo) {
+      const { letter: tonicLetter, acc: tonicAcc } = parsePitchClass(keyInfo.tonic);
+      const tonicIdx = LETTERS.indexOf(tonicLetter);
+      const tonicSemi = (BASE_SEMITONES[tonicLetter] + accToOffset(tonicAcc) + 12) % 12;
+      const intervals = keyInfo.mode === "major" ? [0, 2, 4, 5, 7, 9, 11] : [0, 2, 3, 5, 7, 8, 10];
+
+      return intervals.map((iv, deg) => {
+        const l = LETTERS[(tonicIdx + deg) % 7];
+        const targetSemi = (tonicSemi + iv) % 12;
+        let diff = (targetSemi - BASE_SEMITONES[l] + 12) % 12;
+        if (diff > 6) diff -= 12;
+        return `${l}${offsetToAcc(diff)}`;
+      });
+    }
+
+    // แปลง PitchClass เป็นอ็อบเจกต์โน้ตพร้อมออกเตฟ และตรวจว่าต้องแสดงเครื่องหมายแปลงเสียงเพิ่มจาก Key Signature หรือไม่
+    function makeNoteObject(pc, octave, keySig) {
+      const { letter, acc } = parsePitchClass(pc);
+      const sigAcc = keySig[letter] || "";
+      if (acc === sigAcc) {
+        return { letter, octave, acc: "", explicitNatural: false };
+      } else if (acc === "" && sigAcc !== "") {
+        return { letter, octave, acc: "", explicitNatural: true };
+      } else {
+        return { letter, octave, acc, explicitNatural: false };
+      }
+    }
+
+    // สร้างชุดข้อสอบใหม่ 5 ข้อแบบสุ่มทั้งหมด (ไม่ซ้ำคีย์และไม่ซ้ำชนิดคอร์ด)
+    function generateRandomQuiz(count = 5) {
+      const shuffledKeys = [...KEY_DATABASE].sort(() => Math.random() - 0.5);
+      const shuffledTemplates = [...CHORD_TEMPLATES].sort(() => Math.random() - 0.5);
+
+      const questions = [];
+      for (let i = 0; i < count; i++) {
+        const keyInfo = shuffledKeys[i % shuffledKeys.length];
+        const tpl = shuffledTemplates[i % shuffledTemplates.length];
+        const scale = buildScale(keyInfo);
+
+        // ปรับ Leading Tone (โน้ตตัวที่ 7 ของสเกล) ให้สูงขึ้นครึ่งเสียงเมื่อเป็นคอร์ด Dominant (V หรือ V7) ในคีย์ Minor
+        if (keyInfo.mode === "minor" && tpl.degree === 4) {
+          const { letter: l7, acc: a7 } = parsePitchClass(scale[6]);
+          scale[6] = `${l7}${offsetToAcc(accToOffset(a7) + 1)}`;
+        }
+
+        // สร้างสมาชิกโน้ตในคอร์ด (Root, 3rd, 5th และ 7th)
+        const chordIndices = tpl.type === "triad" ? [0, 2, 4] : [0, 2, 4, 6];
+        const chordTones = chordIndices.map(offset => scale[(tpl.degree + offset) % 7]);
+
+        // หาโน้ตเบสตามการพลิกกลับ (Inversion)
+        const bassPC = chordTones[tpl.inv];
+        const { letter: bassLetter } = parsePitchClass(bassPC);
+        // เลือกออกเตฟของเบสให้อยู่ในช่วง G2 - F3 เพื่อให้อ่านง่ายบนกุญแจฟา
+        const bassOctave = ["G", "A", "B"].includes(bassLetter) ? 2 : 3;
+        const bassObj = makeNoteObject(bassPC, bassOctave, keyInfo.sig);
+
+        // จัดการตัวเลข Figured Bass ในคีย์ Minor กรณีติด Leading Tone (เช่น ♯, ♯6/5, 4/♯3, ♯4/2)
+        let displayFigures = [...tpl.figures];
+        if (keyInfo.mode === "minor" && tpl.degree === 4) {
+          const ltPC = scale[6];
+          const { letter: ltL, acc: ltA } = parsePitchClass(ltPC);
+          const sigA = keyInfo.sig[ltL] || "";
+          const chromSymbol = ltA === "" && sigA === "b" ? "♮" : "♯";
+
+          if (tpl.type === "triad" && tpl.inv === 0) {
+            displayFigures = [chromSymbol];
+          } else if (tpl.type === "7th" && tpl.inv === 0) {
+            displayFigures = ["7", chromSymbol];
+          } else if (tpl.type === "7th" && tpl.inv === 2) {
+            displayFigures = ["4", `${chromSymbol}3`];
+          } else if (tpl.type === "7th" && tpl.inv === 3) {
+            displayFigures = [`${chromSymbol}4`, "2"];
+          }
+        }
+
+        // สร้างเฉลย 3 แนวเสียงด้านบน (Soprano, Alto, Tenor) ให้ครบทุกสมาชิกของคอร์ด
+        const upperTones = chordTones.filter((_, idx) => idx !== tpl.inv);
+        if (upperTones.length === 2) {
+          // กรณี Triad เพิ่ม Root (หรือโน้ตหลัก) อีก 1 ตัวให้ครบ 3 แนวเสียงด้านบน
+          upperTones.push(chordTones[0]);
+        }
+
+        const solutionVoices = [
+          makeNoteObject(upperTones[0], 4, keyInfo.sig), // เสียง 1 (บน)
+          makeNoteObject(upperTones[1], 4, keyInfo.sig), // เสียง 2 (กลาง)
+          makeNoteObject(upperTones[2], 3, keyInfo.sig)  // เสียง 3 (ล่าง)
+        ];
+
+        // สุ่มตำแหน่งเริ่มต้นของหัวโน้ตผู้เรียน (ให้อยู่ใกล้เคียงช่วงเสียงที่เล่นง่าย)
+        const initialVoices = [
+          { letter: LETTERS[Math.floor(Math.random() * 7)], octave: 4, acc: "", explicitNatural: false },
+          { letter: LETTERS[Math.floor(Math.random() * 7)], octave: 4, acc: "", explicitNatural: false },
+          { letter: LETTERS[Math.floor(Math.random() * 7)], octave: 3, acc: "", explicitNatural: false }
+        ];
+
+        const roman = keyInfo.mode === "major" ? tpl.romanMajor : tpl.romanMinor;
+        const symbolMap = { "#": "♯", "b": "♭", "##": "𝄪", "bb": "𝄫", "": "" };
+        const bassReadable = `${bassObj.letter}${symbolMap[parsePitchClass(bassPC).acc] || ""}${bassObj.octave}`;
+
+        questions.push({
+          id: i + 1,
+          badge: tpl.badge,
+          title: `ข้อที่ ${i + 1}: คอร์ด ${roman} ในคีย์ ${keyInfo.label}`,
+          description: `คีย์ ${keyInfo.label} | โน้ตเบสคือ ${bassReadable} มีเลขกำกับ ${displayFigures.join("/")} จงวางโน้ตอีก 3 แนวให้ครบองค์ประกอบคอร์ด`,
+          keySignature: keyInfo.keySpec,
+          keyLabel: keyInfo.label,
+          bass: bassObj,
+          figures: displayFigures,
+          requiredPitchClasses: chordTones,
+          chordName: `คอร์ด ${roman} (${chordTones.map(t => t.replace("#", "♯").replace("b", "♭")).join(" - ")})`,
+          sampleSolution: solutionVoices,
+          initialVoices: initialVoices
+        });
+      }
+      return questions;
+    }
+
+    let QUIZ_QUESTIONS = generateRandomQuiz(5);
+
+    /**
+     * ============================================================================
+     * 2. ค่าคงที่ทางทฤษฎีดนตรีและ State ของแอปพลิเคชัน
+     * ============================================================================
+     */
+
+    // ขอบเขตระดับเสียงที่อนุญาตให้เลื่อนบน Grand Staff
+    const MIN_STEP = 2 * 7 + 4; // G2
+    const MAX_STEP = 5 * 7 + 5; // A5
+
+    // State ของแอปพลิเคชัน
+    let currentIndex = 0;
+    let score = 0;
+    let selectedVoiceIdx = 0; // 0 = เสียง 1 (บน), 1 = เสียง 2 (กลาง), 2 = เสียง 3 (ล่าง)
+    let userVoices = [];
+    let isSubmitted = false;
+    let isViewingSolution = false;
+
+    // Web Audio API Context สำหรับสังเคราะห์เสียงเปียโนนุ่มๆ
+    let audioCtx = null;
+
+    /**
+     * ============================================================================
+     * 3. ฟังก์ชันคำนวณระดับเสียงและเครื่องหมายแปลงเสียง
+     * ============================================================================
+     */
+    function getEffectiveAccidental(noteObj, keySig) {
+      // หากผู้เรียนกดระบุเครื่องหมายกำกับเอง (รวมถึงกด 'n' หรือปุ่มธรรมชาติเพื่อล้างค่า)
+      if (noteObj.explicitNatural) return "";
+      if (noteObj.acc && noteObj.acc !== "") return noteObj.acc;
+      const keyDefaults = KEY_SIG_MAP[keySig] || {};
+      return keyDefaults[noteObj.letter] || "";
+    }
+
+    function getNoteDisplayString(noteObj, keySig) {
+      const effAcc = getEffectiveAccidental(noteObj, keySig);
+      const symbolMap = { "#": "♯", "b": "♭", "##": "𝄪", "bb": "𝄫", "": "" };
+      return `${noteObj.letter}${symbolMap[effAcc] || ""}${noteObj.octave}`;
+    }
+
+    function getPitchClassString(noteObj, keySig) {
+      const effAcc = getEffectiveAccidental(noteObj, keySig);
+      return `${noteObj.letter}${effAcc}`; // เช่น "G#", "Bb", "C"
+    }
+
+    function noteToMidi(noteObj, keySig) {
+      const effAcc = getEffectiveAccidental(noteObj, keySig);
+      let offset = 0;
+      if (effAcc === "#") offset = 1;
+      else if (effAcc === "b") offset = -1;
+      else if (effAcc === "##") offset = 2;
+      else if (effAcc === "bb") offset = -2;
+      return (noteObj.octave + 1) * 12 + BASE_SEMITONES[noteObj.letter] + offset;
+    }
+
+    function playFrequency(freq, duration = 0.6, delay = 0) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "triangle"; // เสียงนุ่มคล้าย Electric Piano / Flute
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      } catch (err) {
+        console.warn("Audio playback skipped:", err);
+      }
+    }
+
+    function playSingleNote(noteObj, keySig) {
+      const midi = noteToMidi(noteObj, keySig);
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      playFrequency(freq, 0.45, 0);
+    }
+
+    function playCurrentChord() {
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const activeSet = isViewingSolution ? q.sampleSolution : userVoices;
+      const allNotes = [q.bass, ...activeSet];
+      // เรียงจากเสียงต่ำไปสูงเพื่อดีด Arpeggio สั้นๆ แล้วค้างเป็นคอร์ด
+      const sortedMidi = allNotes
+        .map(n => noteToMidi(n, q.keySignature))
+        .sort((a, b) => a - b);
+
+      sortedMidi.forEach((midi, idx) => {
+        const freq = 440 * Math.pow(2, (midi - 69) / 12);
+        playFrequency(freq, 1.3, idx * 0.08);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 4. ระบบวาดบรรทัด 5 เส้น (Grand Staff) ด้วย VexFlow
+     * ============================================================================
+     */
+    function renderGrandStaff() {
+      const container = document.getElementById("staff-container");
+      container.innerHTML = "";
+
+      const VF = Vex.Flow;
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const voicesToRender = isViewingSolution ? q.sampleSolution : userVoices;
+
+      const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
+      renderer.resize(520, 270);
+      const context = renderer.getContext();
+
+      // สร้างบรรทัดกุญแจซอล (Treble) และกุญแจฟา (Bass)
+      const trebleStave = new VF.Stave(35, 25, 450);
+      trebleStave.addClef("treble").addKeySignature(q.keySignature).addTimeSignature("4/4");
+      trebleStave.setContext(context).draw();
+
+      const bassStave = new VF.Stave(35, 145, 450);
+      bassStave.addClef("bass").addKeySignature(q.keySignature).addTimeSignature("4/4");
+      bassStave.setContext(context).draw();
+
+      // เชื่อมสองบรรทัดด้วยปีกกา (Brace) และเส้นกั้นห้อง (Connector)
+      const brace = new VF.StaveConnector(trebleStave, bassStave);
+      brace.setType(VF.StaveConnector.type.BRACE);
+      brace.setContext(context).draw();
+
+      const lineLeft = new VF.StaveConnector(trebleStave, bassStave);
+      lineLeft.setType(VF.StaveConnector.type.SINGLE_LEFT);
+      lineLeft.setContext(context).draw();
+
+      const lineRight = new VF.StaveConnector(trebleStave, bassStave);
+      lineRight.setType(VF.StaveConnector.type.BOLD_DOUBLE_RIGHT);
+      lineRight.setContext(context).draw();
+
+      // แยกโน้ตของผู้เรียนว่าตัวไหนควรอยู่ Treble (C4 ขึ้นไป) หรือ Bass (ต่ำกว่า C4)
+      const trebleIndices = [];
+      const bassIndices = [];
+
+      voicesToRender.forEach((v, idx) => {
+        const step = v.octave * 7 + LETTERS.indexOf(v.letter);
+        const c4Step = 4 * 7 + 0; // Middle C
+        if (step >= c4Step) {
+          trebleIndices.push(idx);
+        } else {
+          bassIndices.push(idx);
+        }
+      });
+
+      // สร้างโน้ตฝั่ง Treble Staff
+      let trebleStaveNote;
+      if (trebleIndices.length > 0) {
+        // เรียงโน้ตจากต่ำไปสูงตามมาตรฐาน VexFlow StaveNote
+        const sortedTreble = trebleIndices
+          .map(idx => ({ idx, note: voicesToRender[idx] }))
+          .sort((a, b) => (a.note.octave * 7 + LETTERS.indexOf(a.note.letter)) - (b.note.octave * 7 + LETTERS.indexOf(b.note.letter)));
+
+        const keys = sortedTreble.map(item => `${item.note.letter.toLowerCase()}/${item.note.octave}`);
+        trebleStaveNote = new VF.StaveNote({
+          clef: "treble",
+          keys: keys,
+          duration: "w"
+        });
+
+        sortedTreble.forEach((item, keyPos) => {
+          // ใส่เครื่องหมายแปลงเสียงถ้ามี
+          if (item.note.acc) {
+            trebleStaveNote.addModifier(new VF.Accidental(item.note.acc), keyPos);
+          } else if (item.note.explicitNatural) {
+            trebleStaveNote.addModifier(new VF.Accidental("n"), keyPos);
+          }
+
+          // ไฮไลต์สีหัวโน้ตที่กำลังเลือกปรับ (ถ้ายังไม่ได้กดส่ง)
+          if (!isSubmitted && !isViewingSolution && item.idx === selectedVoiceIdx) {
+            trebleStaveNote.setKeyStyle(keyPos, { fillStyle: "#4f46e5", strokeStyle: "#4f46e5" });
+          } else if (isViewingSolution) {
+            trebleStaveNote.setKeyStyle(keyPos, { fillStyle: "#059669", strokeStyle: "#059669" });
+          }
+        });
+      } else {
+        // กรณีไม่มีโน้ตฝั่งกุญแจซอล ให้ใส่ตัวหยุดเต็มห้องแบบโปร่งใส
+        trebleStaveNote = new VF.StaveNote({ clef: "treble", keys: ["b/4"], duration: "wr" });
+        trebleStaveNote.setStyle({ fillStyle: "transparent", strokeStyle: "transparent" });
+      }
+
+      // สร้างโน้ตฝั่ง Bass Staff (รวมโน้ตเบสโจทย์ + โน้ตผู้เรียนที่อยู่ต่ำกว่า C4)
+      const bassItems = [{ isBassPrompt: true, idx: -1, note: q.bass }];
+      bassIndices.forEach(idx => {
+        bassItems.push({ isBassPrompt: false, idx, note: voicesToRender[idx] });
+      });
+
+      // เรียงโน้ตจากต่ำไปสูง
+      bassItems.sort((a, b) => (a.note.octave * 7 + LETTERS.indexOf(a.note.letter)) - (b.note.octave * 7 + LETTERS.indexOf(b.note.letter)));
+
+      const bassKeys = bassItems.map(item => `${item.note.letter.toLowerCase()}/${item.note.octave}`);
+      const bassStaveNote = new VF.StaveNote({
+        clef: "bass",
+        keys: bassKeys,
+        duration: "w"
+      });
+
+      bassItems.forEach((item, keyPos) => {
+        if (item.note.acc) {
+          bassStaveNote.addModifier(new VF.Accidental(item.note.acc), keyPos);
+        } else if (item.note.explicitNatural) {
+          bassStaveNote.addModifier(new VF.Accidental("n"), keyPos);
+        }
+
+        if (item.isBassPrompt) {
+          bassStaveNote.setKeyStyle(keyPos, { fillStyle: "#0f172a", strokeStyle: "#0f172a" });
+        } else if (!isSubmitted && !isViewingSolution && item.idx === selectedVoiceIdx) {
+          bassStaveNote.setKeyStyle(keyPos, { fillStyle: "#4f46e5", strokeStyle: "#4f46e5" });
+        } else if (isViewingSolution) {
+          bassStaveNote.setKeyStyle(keyPos, { fillStyle: "#059669", strokeStyle: "#059669" });
+        }
+      });
+
+      // จัดตำแหน่งโน้ตให้ตรงกันแนวตั้ง (Formatter)
+      const trebleVoice = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables([trebleStaveNote]);
+      const bassVoice = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables([bassStaveNote]);
+
+      new VF.Formatter()
+        .joinVoices([trebleVoice])
+        .joinVoices([bassVoice])
+        .format([trebleVoice, bassVoice], 260);
+
+      trebleVoice.draw(context, trebleStave);
+      bassVoice.draw(context, bassStave);
+
+      // วาดตัวเลข Figured Bass ใต้โน้ตเบสโดยตรง
+      const noteX = bassStaveNote.getAbsoluteX() + 10;
+      const baseTextY = bassStave.getYForLine(4) + 28;
+
+      context.save();
+      context.font = "bold 17px 'Inter', serif";
+      context.fillStyle = "#1e293b";
+      context.textAlign = "center";
+
+      q.figures.forEach((fig, i) => {
+        context.fillText(fig, noteX, baseTextY + i * 20);
+      });
+      context.restore();
+    }
+
+    /**
+     * ============================================================================
+     * 5. อัปเดต UI แผงควบคุมและปุ่มเลือกแนวเสียง
+     * ============================================================================
+     */
+    function updateControlsUI() {
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const grid = document.getElementById("voice-selector-grid");
+      grid.innerHTML = "";
+
+      const labels = ["เสียง 1", "เสียง 2", "เสียง 3"];
+      const activeSet = isViewingSolution ? q.sampleSolution : userVoices;
+
+      activeSet.forEach((v, idx) => {
+        const isSelected = idx === selectedVoiceIdx && !isSubmitted && !isViewingSolution;
+        const noteText = getNoteDisplayString(v, q.keySignature);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `py-2 px-2 lg:p-3 rounded-xl border text-center transition flex items-center justify-center gap-1.5 lg:flex-col lg:gap-0.5 active:scale-95 ${
+          isSelected
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200"
+        }`;
+        btn.innerHTML = `
+          <span class="text-[11px] font-medium ${isSelected ? "text-indigo-100" : "text-slate-500"}">${labels[idx]}:</span>
+          <span class="text-sm lg:text-base font-extrabold tracking-tight">${noteText}</span>
+        `;
+        btn.onclick = () => {
+          if (isSubmitted) return;
+          selectedVoiceIdx = idx;
+          playSingleNote(userVoices[selectedVoiceIdx], q.keySignature);
+          updateControlsUI();
+          renderGrandStaff();
+        };
+        grid.appendChild(btn);
+      });
+
+      // อัปเดตป้ายชื่อโน้ตปัจจุบันตรงหัวข้อเลื่อนระดับเสียง
+      const currentNote = activeSet[selectedVoiceIdx];
+      document.getElementById("selected-note-badge").textContent =
+        `${labels[selectedVoiceIdx]}: ${getNoteDisplayString(currentNote, q.keySignature)}`;
+
+      // ไฮไลต์ปุ่มเครื่องหมายแปลงเสียงที่ตรงกับโน้ตที่เลือกอยู่
+      document.querySelectorAll(".acc-btn").forEach(btn => {
+        const accVal = btn.getAttribute("data-acc");
+        const isMatch = (currentNote.acc || "") === accVal;
+        if (isMatch) {
+          btn.classList.add("bg-indigo-600", "text-white", "border-indigo-600");
+          btn.classList.remove("bg-white", "text-slate-800", "border-slate-300");
+        } else {
+          btn.classList.remove("bg-indigo-600", "text-white", "border-indigo-600");
+          btn.classList.add("bg-white", "text-slate-800", "border-slate-300");
+        }
+        btn.disabled = isSubmitted;
+      });
+
+      document.getElementById("btn-pitch-up").disabled = isSubmitted;
+      document.getElementById("btn-pitch-down").disabled = isSubmitted;
+    }
+
+    /**
+     * ============================================================================
+     * 6. ฟังก์ชันเลื่อนโน้ตขึ้น-ลง และใส่เครื่องหมายแปลงเสียง
+     * ============================================================================
+     */
+    function moveSelectedPitch(delta) {
+      if (isSubmitted) return;
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const note = userVoices[selectedVoiceIdx];
+
+      let currentStep = note.octave * 7 + LETTERS.indexOf(note.letter);
+      let nextStep = currentStep + delta;
+
+      if (nextStep < MIN_STEP || nextStep > MAX_STEP) return;
+
+      note.octave = Math.floor(nextStep / 7);
+      note.letter = LETTERS[nextStep % 7];
+      // เมื่อเลื่อนตำแหน่งใหม่ ให้ล้างเครื่องหมายแปลงเสียงเฉพาะตัวเพื่อให้ยึดตาม Key Signature
+      note.acc = "";
+      note.explicitNatural = false;
+
+      playSingleNote(note, q.keySignature);
+      updateControlsUI();
+      renderGrandStaff();
+    }
+
+    function setSelectedAccidental(accSymbol) {
+      if (isSubmitted) return;
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const note = userVoices[selectedVoiceIdx];
+
+      if (accSymbol === "") {
+        // กดปุ่ม Natural (♮)
+        const keyDefault = (KEY_SIG_MAP[q.keySignature] || {})[note.letter];
+        note.acc = "";
+        note.explicitNatural = Boolean(keyDefault); // แสดงเครื่องหมาย ♮ เพื่อหักล้าง Key Signature
+      } else {
+        // กดซ้ำปุ่มเดิมเพื่อยกเลิก
+        if (note.acc === accSymbol) {
+          note.acc = "";
+          note.explicitNatural = false;
+        } else {
+          note.acc = accSymbol;
+          note.explicitNatural = false;
+        }
+      }
+
+      playSingleNote(note, q.keySignature);
+      updateControlsUI();
+      renderGrandStaff();
+    }
+
+    /**
+     * ============================================================================
+     * 7. ระบบตรวจคำตอบ (Enharmonic-Aware Pitch Set Grading)
+     * ============================================================================
+     */
+    function checkAnswer() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const allPlacedNotes = [q.bass, ...userVoices];
+
+      // ดึงชื่อโน้ตจริง (คำนึงถึง Key Signature + เครื่องหมายแปลงเสียงที่ผู้เรียนใส่)
+      const studentPitchClasses = allPlacedNotes.map(n => getPitchClassString(n, q.keySignature));
+      const uniqueStudentSet = new Set(studentPitchClasses);
+      const requiredSet = new Set(q.requiredPitchClasses);
+
+      // เงื่อนไขที่ 1: โน้ตที่วางต้องไม่หลุดออกนอกสมาชิกคอร์ดที่กำหนด
+      const allBelongToChord = [...uniqueStudentSet].every(pc => requiredSet.has(pc));
+      // เงื่อนไขที่ 2: ต้องมีโน้ตครบทุกตัวของคอร์ด (เช่น คอร์ด 7th ต้องมีครบ 4 เสียง ไม่ขาดตัวใดตัวหนึ่ง)
+      const hasAllRequiredTones = [...requiredSet].every(pc => uniqueStudentSet.has(pc));
+
+      const isCorrect = allBelongToChord && hasAllRequiredTones;
+
+      if (isCorrect) {
+        score++;
+        document.getElementById("score-display").textContent = score;
+      }
+
+      // แสดงกล่องผลลัพธ์แบบ Compact Overlay ด้านล่างของพื้นที่บรรทัด 5 เส้น (ไม่ดันปุ่มควบคุมตกขอบจอ)
+      const fb = document.getElementById("feedback-box");
+      fb.classList.remove("hidden", "bg-emerald-50/95", "border-emerald-300", "text-emerald-950", "bg-rose-50/95", "border-rose-300", "text-rose-950");
+
+      const studentNotesReadable = userVoices.map(v => getNoteDisplayString(v, q.keySignature)).join(", ");
+
+      if (isCorrect) {
+        fb.classList.add("bg-emerald-50/95", "border-emerald-300", "text-emerald-950");
+        fb.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2">
+              <span class="text-base lg:text-lg leading-none mt-0.5">✅</span>
+              <div>
+                <h4 class="font-bold text-xs lg:text-sm text-emerald-900">ถูกต้อง! ${q.chordName}</h4>
+                <p class="text-[11px] lg:text-xs text-emerald-800 mt-0.5">โน้ตที่วาง: ${studentNotesReadable} (เบส ${getNoteDisplayString(q.bass, q.keySignature)})</p>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('feedback-box').classList.add('hidden')" class="text-emerald-700 font-bold px-1.5 text-sm">✕</button>
+          </div>
+        `;
+      } else {
+        fb.classList.add("bg-rose-50/95", "border-rose-300", "text-rose-950");
+        fb.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2">
+              <span class="text-base lg:text-lg leading-none mt-0.5">❌</span>
+              <div>
+                <h4 class="font-bold text-xs lg:text-sm text-rose-900">ยังไม่ถูก • เฉลย: ${q.requiredPitchClasses.join(" - ")}</h4>
+                <p class="text-[11px] lg:text-xs text-rose-800 mt-0.5">ของคุณ: ${studentNotesReadable} (เบส ${getPitchClassString(q.bass, q.keySignature)})</p>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('feedback-box').classList.add('hidden')" class="text-rose-700 font-bold px-1.5 text-sm">✕</button>
+          </div>
+        `;
+      }
+
+      // สลับปุ่ม Action
+      document.getElementById("btn-submit").classList.add("hidden");
+      document.getElementById("post-submit-actions").classList.remove("hidden");
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = currentIndex === QUIZ_QUESTIONS.length - 1 ? "ดูสรุปคะแนน ➔" : "ข้อถัดไป ➔";
+
+      playCurrentChord();
+      updateControlsUI();
+      renderGrandStaff();
+    }
+
+    /**
+     * ============================================================================
+     * 8. โหลดโจทย์แต่ละข้อ & จัดการลำดับข้อสอบ
+     * ============================================================================
+     */
+    function loadQuestion(index) {
+      currentIndex = index;
+      isSubmitted = false;
+      isViewingSolution = false;
+      selectedVoiceIdx = 0;
+
+      const q = QUIZ_QUESTIONS[currentIndex];
+      userVoices = q.initialVoices.map(v => ({ ...v, explicitNatural: false }));
+
+      document.getElementById("q-current").textContent = currentIndex + 1;
+      document.getElementById("q-total").textContent = QUIZ_QUESTIONS.length;
+      document.getElementById("q-key-pill").textContent = q.keyLabel;
+      document.getElementById("q-sub-mobile").textContent = `เบส ${getNoteDisplayString(q.bass, q.keySignature)} | เลขกำกับ ${q.figures.join("/")}`;
+      document.getElementById("q-badge").textContent = q.badge;
+      document.getElementById("q-title").textContent = q.title;
+      document.getElementById("q-desc").textContent = q.description;
+
+      document.getElementById("feedback-box").classList.add("hidden");
+      document.getElementById("btn-submit").classList.remove("hidden");
+      document.getElementById("post-submit-actions").classList.add("hidden");
+      document.getElementById("btn-show-solution").textContent = "ดูเฉลยบนบรรทัด";
+
+      updateControlsUI();
+      renderGrandStaff();
+    }
+
+    function showFinalSummary() {
+      const modal = document.getElementById("summary-modal");
+      document.getElementById("final-score").textContent = score;
+
+      let msg = "";
+      if (score === 5) msg = "ยอดเยี่ยมมาก! คุณแม่นยำเรื่อง Figured Bass และการสะกดคอร์ดทุกข้อ";
+      else if (score >= 3) msg = "ทำได้ดีมาก! ทบทวนเรื่องการพลิกกลับของคอร์ดทบเจ็ดอีกนิดจะสมบูรณ์แบบ";
+      else msg = "ลองทบทวนคู่เสียงจากตัวเลข Figured Bass และ Key Signature แล้วลองใหม่อีกครั้งนะครับ";
+
+      document.getElementById("final-message").textContent = msg;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // Event Listeners
+    document.getElementById("btn-pitch-up").addEventListener("click", () => moveSelectedPitch(1));
+    document.getElementById("btn-pitch-down").addEventListener("click", () => moveSelectedPitch(-1));
+
+    document.querySelectorAll(".acc-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setSelectedAccidental(btn.getAttribute("data-acc"));
+      });
+    });
+
+    document.getElementById("btn-play-chord").addEventListener("click", playCurrentChord);
+    document.getElementById("btn-play-chord-top").addEventListener("click", playCurrentChord);
+    document.getElementById("btn-play-chord-dock").addEventListener("click", playCurrentChord);
+    document.getElementById("btn-submit").addEventListener("click", checkAnswer);
+
+    document.getElementById("btn-show-solution").addEventListener("click", () => {
+      isViewingSolution = !isViewingSolution;
+      document.getElementById("btn-show-solution").textContent = isViewingSolution
+        ? "กลับไปดูคำตอบของคุณ"
+        : "ดูเฉลยบนบรรทัด";
+      playCurrentChord();
+      updateControlsUI();
+      renderGrandStaff();
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (currentIndex < QUIZ_QUESTIONS.length - 1) {
+        loadQuestion(currentIndex + 1);
+      } else {
+        showFinalSummary();
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      score = 0;
+      document.getElementById("score-display").textContent = "0";
+      // สุ่มชุดข้อสอบใหม่ทั้งหมด (ทั้งคีย์และชนิดคอร์ด) ทุกครั้งที่กดเริ่มใหม่
+      QUIZ_QUESTIONS = generateRandomQuiz(5);
+      const modal = document.getElementById("summary-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      loadQuestion(0);
+    });
+
+    // รองรับการกดปุ่มลูกศรขึ้น-ลงบนคีย์บอร์ด
+    window.addEventListener("keydown", (e) => {
+      if (isSubmitted) return;
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        moveSelectedPitch(1);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        moveSelectedPitch(-1);
+      }
+    });
+
+    // เริ่มต้นโหลดข้อแรกเมื่อหน้าเว็บพร้อม
+    window.addEventListener("DOMContentLoaded", () => {
+      loadQuestion(0);
+    });
+  </script>
+</body>
+</html>

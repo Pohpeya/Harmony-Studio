@@ -865,5 +865,7 @@ window.addEventListener('DOMContentLoaded', () => {
     window.dom7Page.init();
   }
 
-  window.switchAppView('home');
+  const hashView = (window.location.hash || '').replace(/^#/, '').trim();
+  const initialView = (hashView && document.getElementById(`view-${hashView}`)) ? hashView : 'home';
+  window.switchAppView(initialView);
 });
