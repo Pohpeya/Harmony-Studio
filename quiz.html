@@ -45,7 +45,7 @@
     #staff-container svg {
       width: 100% !important;
       height: auto !important;
-      max-height: 215px;
+      max-height: 185px;
       max-width: 560px;
       margin: 0 auto;
       display: block;
@@ -88,12 +88,12 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="header-topic-title" class="text-sm lg:text-lg font-extrabold tracking-tight text-zinc-950 truncate">แบบฝึกหัด</h1>
+            <h1 id="header-topic-title" class="text-sm lg:text-lg font-extrabold tracking-tight text-zinc-950 leading-tight break-words">แบบฝึกหัด</h1>
             <span id="q-key-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200 shrink-0">
               C Major
             </span>
           </div>
-          <p id="q-sub-mobile" class="text-[11px] text-zinc-500 truncate lg:hidden">
+          <p id="q-sub-mobile" class="text-[11px] text-zinc-500 leading-snug break-words lg:hidden">
             กำลังโหลดโจทย์...
           </p>
         </div>
@@ -120,17 +120,17 @@
   <main class="flex-1 min-h-0 max-w-5xl w-full mx-auto flex flex-col lg:grid lg:grid-cols-12 lg:gap-5 lg:px-4 lg:py-4 overflow-hidden">
 
     <!-- Top / Left Panel: Compact VexFlow Staff Viewport -->
-    <section class="flex-1 min-h-0 lg:col-span-7 bg-white lg:rounded-3xl border-b lg:border border-zinc-200 lg:shadow-sm px-3 py-2 lg:p-5 flex flex-col justify-between relative overflow-hidden">
+    <section class="flex-1 min-h-0 lg:col-span-7 bg-white lg:rounded-3xl border-b lg:border border-zinc-200 lg:shadow-sm px-3 py-2 lg:p-5 flex flex-col justify-between relative overflow-y-auto overflow-x-hidden">
       <!-- Editorial Topic Title Strip (Compact on Mobile, Bold on Desktop) -->
       <div class="pb-1.5 mb-1.5 lg:pb-3 lg:mb-3 border-b border-zinc-100 shrink-0">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></span>
-            <span class="text-[10px] lg:text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 truncate">Harmony Principle 101 · แบบฝึกหัด</span>
+            <span class="text-[10px] lg:text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Harmony Principle 101 · แบบฝึกหัด</span>
           </div>
           <span class="text-[10px] lg:text-[11px] font-bold text-orange-600 shrink-0">10 ข้อ · สุ่ม 12 คีย์</span>
         </div>
-        <h2 id="quiz-hero-title" class="text-base sm:text-lg lg:text-2xl font-extrabold tracking-tight text-zinc-950 leading-tight truncate mt-0.5">
+        <h2 id="quiz-hero-title" class="text-base sm:text-lg lg:text-2xl font-extrabold tracking-tight text-zinc-950 leading-tight break-words mt-0.5">
           แบบฝึกหัดทฤษฎีดนตรี
         </h2>
       </div>
@@ -160,8 +160,8 @@
         <div id="staff-container"></div>
       </div>
 
-      <!-- Compact Overlay Feedback Banner (No Page Scroll) -->
-      <div id="feedback-box" class="hidden absolute inset-x-2.5 bottom-2 z-10 p-2.5 lg:p-3.5 rounded-xl border text-xs lg:text-sm shadow-lg backdrop-blur-md">
+      <!-- Compact Inline Feedback Banner (Never overlaps staff or text) -->
+      <div id="feedback-box" class="hidden shrink-0 mt-1.5 p-2.5 lg:p-3 rounded-xl border text-xs lg:text-sm shadow-xs">
         <div class="flex items-start gap-2">
           <span id="feedback-icon" class="text-base lg:text-lg leading-none mt-0.5 shrink-0"></span>
           <div class="min-w-0 flex-1">
