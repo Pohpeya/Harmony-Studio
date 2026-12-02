@@ -3182,3 +3182,90 @@ body.is-home .header-home-cta {
     border-radius: 18px !important;
   }
 }
+
+/* ============================================================================
+   5. UNIFIED HARMONY PRINCIPLE 101 BUTTON PALETTE (ALL PAGES & INTERACTIVE LABS)
+   - Primary Action: Jet Black (#0a0a0a) Pill
+   - Secondary / Outline / Info: Pure White (#ffffff) Pill with Hairline Border
+   - Audio / Listen Buttons: Soft Coral Tint (#fff7ed / #c2410c / #fed7aa) Pill
+   - Conversion / Quiz CTA: Warm Coral Gradient (#fb923c -> #ea580c) Pill
+   - Validation Feedback (.btn-success / .btn-danger on choices): Crisp Emerald / Rose
+   ============================================================================ */
+.btn-audio,
+.btn-play,
+button[onclick*="play"].btn-success,
+button[onclick*="Play"].btn-success,
+.mode-row-play-btn.btn-success {
+  background: #fff7ed !important;
+  color: #c2410c !important;
+  border: 1px solid #fed7aa !important;
+  box-shadow: 0 2px 6px -2px rgba(234, 88, 12, 0.14) !important;
+}
+
+.btn-audio:hover,
+.btn-play:hover,
+button[onclick*="play"].btn-success:hover,
+button[onclick*="Play"].btn-success:hover,
+.mode-row-play-btn.btn-success:hover {
+  background: #ffedd5 !important;
+  color: #9a3412 !important;
+  border-color: #fb923c !important;
+  box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.24) !important;
+}
+
+.btn-info {
+  background: #f4f4f5 !important;
+  color: #0a0a0a !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: none !important;
+}
+
+.btn-info:hover {
+  background: #e4e4e7 !important;
+  border-color: #d4d4d8 !important;
+}
+
+.btn-warning,
+.btn-coral {
+  background: var(--accent-coral-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -6px rgba(234, 88, 12, 0.45) !important;
+}
+
+.btn-warning:hover,
+.btn-coral:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 12px 22px -6px rgba(234, 88, 12, 0.55) !important;
+}
+
+/* Keep .btn-success / .btn-danger crisp for interactive quiz answer feedback */
+.btn-success:not([onclick*="play"]):not([onclick*="Play"]):not(.mode-row-play-btn) {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: 1px solid #059669 !important;
+  box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.35) !important;
+}
+
+.btn-danger {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #dc2626 !important;
+  box-shadow: 0 4px 12px -4px rgba(220, 38, 38, 0.32) !important;
+}
+
+/* Uniform small/compact pill sizing inside tables & labs */
+.btn-sm,
+.btn-xs {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+}
+
+/* Active toggle pills inside labs (mode, scale, chord labs) */
+.voice-btn.active,
+.acc-pill.active,
+.preset-pill.active {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #0a0a0a !important;
+}

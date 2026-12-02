@@ -2443,8 +2443,8 @@
       btn.type = 'button';
       btn.className = `py-2 px-2 rounded-xl border text-xs lg:text-sm font-bold flex flex-col items-center justify-center transition ${
         isSelected
-          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-          : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+          ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm'
+          : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border-zinc-200'
       }`;
       btn.innerHTML = `<span class="text-[10px] opacity-80">${q.voiceLabels[idx] || `โน้ต ${idx + 2}`}</span><span>${formatNote(n)}</span>`;
       btn.disabled = isSubmitted;
@@ -2468,8 +2468,8 @@
       btn.disabled = isSubmitted;
       btn.className = `acc-btn py-2 rounded-xl border text-xs lg:text-sm font-bold transition ${
         isAct
-          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-          : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 disabled:opacity-50'
+          ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm'
+          : 'bg-white hover:bg-zinc-50 text-zinc-800 border-zinc-200 disabled:opacity-50'
       }`;
     });
 
@@ -2540,10 +2540,10 @@
         btn.dataset.val = opt.key;
 
         if (q.mcqStyle === 'vex-chord-cards' && opt.notes) {
-          // ปุ่มตัวเลือก Diatonic Sub: ชื่อคอร์ด + บรรทัด 5 เส้น VexFlow ของคอร์ดนั้น!
-          btn.className = 'choice-btn p-1.5 lg:p-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 flex flex-col items-center justify-center gap-0.5 shadow-xs';
+          // ปุ่มตัวเลือก Diatonic Sub: ชื่อคอร์ด + บรรทัด 5 เส้นของคอร์ดนั้น!
+          btn.className = 'choice-btn p-1.5 lg:p-2 rounded-xl border border-zinc-200 bg-white hover:bg-orange-50 hover:border-orange-300 text-zinc-900 flex flex-col items-center justify-center gap-0.5 shadow-xs';
           const titleSpan = document.createElement('span');
-          titleSpan.className = 'text-xs lg:text-sm font-extrabold text-indigo-700';
+          titleSpan.className = 'text-xs lg:text-sm font-extrabold text-zinc-950';
           titleSpan.textContent = opt.label;
           const staffWrap = document.createElement('div');
           staffWrap.className = 'w-full flex items-center justify-center pointer-events-none';
@@ -2551,7 +2551,7 @@
           btn.appendChild(titleSpan);
           btn.appendChild(staffWrap);
         } else {
-          btn.className = 'choice-btn py-2.5 px-2.5 lg:py-3.5 lg:px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 font-bold text-xs lg:text-sm text-center';
+          btn.className = 'choice-btn py-2.5 px-2.5 lg:py-3.5 lg:px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-orange-50 hover:border-orange-300 text-zinc-900 font-bold text-xs lg:text-sm text-center';
           btn.textContent = opt.label;
         }
 
@@ -2575,7 +2575,7 @@
     document.querySelectorAll('#mcq-options-grid .choice-btn').forEach(btn => {
       btn.disabled = true;
       const v = btn.dataset.val;
-      btn.classList.remove('bg-slate-50', 'bg-white', 'hover:bg-indigo-50', 'border-slate-200', 'text-slate-800');
+      btn.classList.remove('bg-zinc-50', 'bg-white', 'hover:bg-orange-50', 'hover:border-orange-300', 'border-zinc-200', 'text-zinc-900');
       if (v === q.answer) {
         btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-2', 'ring-emerald-400', 'text-emerald-900');
       } else if (v === val && !isCorrect) {
