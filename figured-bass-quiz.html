@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบข้อสอบทฤษฎีดนตรี: Figured Bass (Grand Staff)</title>
+  <title>แบบฝึกหัด Figured Bass (Grand Staff) • Harmony Principle 101</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- VexFlow 4.2.2 for Music Notation Rendering -->
-  <script src="js/vexflow.js"></script>
-  <!-- Google Fonts: Inter & Noto Sans Thai -->
+  <script src="js/vexflow.js?v=20261202f"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       touch-action: manipulation; /* ป้องกันการซูมเวลาแตะปุ่มรัวๆ บนมือถือ */
-      background-color: #f4f6fb;
-      background-image:
-        radial-gradient(at 12% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
-        radial-gradient(at 92% 10%, rgba(14, 165, 233, 0.08) 0px, transparent 44%);
+      background-color: #fafafa;
+      background-image: linear-gradient(135deg, #ffffff 0%, #fafafa 52%, #f4f4f5 100%);
+      color: #0a0a0a;
       -webkit-font-smoothing: antialiased;
     }
     /* ปรับแต่ง Canvas/SVG ของ VexFlow ให้ยืดหยุ่นและพอดีกับความสูงหน้าจอมือถือ */
@@ -48,26 +47,26 @@
 </head>
 <body class="bg-slate-100 text-slate-800 h-[100dvh] lg:min-h-screen lg:h-auto flex flex-col overflow-hidden lg:overflow-auto select-none">
 
-  <!-- Slim Frosted Glass Top Bar (2026 Mobile-First Header) -->
-  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 shrink-0 z-20 px-3 py-2 lg:py-3.5 shadow-xs">
+  <!-- Slim Swiss-Editorial Top Bar (Harmony Principle 101) -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-zinc-200/80 shrink-0 z-20 px-3 py-2 lg:py-3.5">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <a href="index.html#figuredbass" title="กลับหน้าบทเรียน Figured Bass"
-          class="inline-flex items-center gap-1 px-2 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-xs lg:text-sm font-bold shrink-0 transition">
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-full border border-zinc-300 bg-white hover:bg-zinc-950 hover:text-white hover:border-zinc-950 text-zinc-900 text-xs lg:text-sm font-bold shrink-0 transition">
           <span>←</span>
           <span class="hidden sm:inline">บทเรียน</span>
         </a>
-        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-lg lg:rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base lg:text-xl shrink-0">
+        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-bold text-base lg:text-xl shrink-0">
           𝄞
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm lg:text-lg font-bold text-slate-900 truncate">Figured Bass</h1>
-            <span id="q-key-pill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+            <h1 class="text-sm lg:text-lg font-extrabold tracking-tight text-zinc-950 truncate">Figured Bass</h1>
+            <span id="q-key-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200 shrink-0">
               C Major
             </span>
           </div>
-          <p id="q-sub-mobile" class="text-[11px] text-slate-500 truncate lg:hidden">
+          <p id="q-sub-mobile" class="text-[11px] text-zinc-500 truncate lg:hidden">
             เบส E3 | เลขกำกับ 6
           </p>
         </div>
@@ -76,14 +75,14 @@
       <!-- Compact Counters & Quick Audio Button -->
       <div class="flex items-center gap-1.5 lg:gap-3 shrink-0">
         <button id="btn-play-chord-top" type="button" title="ฟังเสียงคอร์ด"
-          class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 active:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
+          class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-orange-50 active:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold">
           <span>🔊</span>
           <span>ฟัง</span>
         </button>
-        <div class="bg-slate-100 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-semibold text-slate-700">
-          <span id="q-current" class="font-bold text-indigo-600">1</span>/<span id="q-total">10</span>
+        <div class="bg-zinc-100 border border-zinc-200/80 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-xs lg:text-sm font-semibold text-zinc-700">
+          <span id="q-current" class="font-extrabold text-zinc-950">1</span>/<span id="q-total">10</span>
         </div>
-        <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl text-xs lg:text-sm font-bold text-emerald-700">
+        <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-xs lg:text-sm font-bold text-emerald-700">
           <span id="score-display">0</span> คะแนน
         </div>
       </div>

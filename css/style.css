@@ -2093,69 +2093,278 @@ svg {
 }
 
 /* ============================================================================
-   2026 MODERN EDITORIAL & BENTO DESIGN SYSTEM OVERHAUL
-   Inspired by DesignRush Best Modern Website Designs (2026):
-   - Modular Bento Grids & Clean Whitespace
-   - Expressive Fluid Typography & High Contrast Hierarchy
-   - Frosted Glass Navigation & Purposeful Micro-Interactions
-   - Conversion-Focused Contextual Exercise CTAs
+   HARMONY PRINCIPLE 101 — 2026 ULTRA-MODERN SWISS-EDITORIAL DESIGN SYSTEM
+   Inspired by Adtriox Media (Afnan Mishu) & Neuropelvic Surgery (DD.NYC®):
+   - Pure White & Alabaster Architectural Canvas with Hairline Borders
+   - Ultra-Crisp Jet-Black Display Typography & Generous Whitespace
+   - Signature Pill Buttons with Circular Arrow Badges (Black & Warm Coral)
+   - Minimalist Light Translucent Topbar & Monochrome Lesson Hierarchy
    ============================================================================ */
 
 :root {
-  --bg-main: #f4f6fb;
+  --bg-main: #fafafa;
+  --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --border-color: rgba(15, 23, 42, 0.08);
-  --text-main: #0b1120;
-  --text-muted: #526075;
-  --radius-bento: 22px;
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-bento: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -12px rgba(15, 23, 42, 0.08);
-  --shadow-bento-hover: 0 6px 16px -4px rgba(37, 99, 235, 0.14), 0 18px 36px -14px rgba(15, 23, 42, 0.14);
+  --bg-subtle: #f4f4f5;
+  --border-color: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-main: #0a0a0a;
+  --text-body: #27272a;
+  --text-muted: #71717a;
+  --accent-ink: #0a0a0a;
+  --accent-coral: #f97316;
+  --accent-coral-deep: #ea580c;
+  --accent-coral-grad: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-editorial: 0 1px 2px rgba(10, 10, 10, 0.03), 0 12px 32px -18px rgba(10, 10, 10, 0.08);
+  --shadow-editorial-hover: 0 8px 24px -10px rgba(10, 10, 10, 0.14), 0 2px 6px rgba(10, 10, 10, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--bg-main);
   background-image:
-    radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.07) 0px, transparent 48%),
-    radial-gradient(at 92% 6%, rgba(14, 165, 233, 0.07) 0px, transparent 44%);
+    linear-gradient(135deg, #ffffff 0%, #fafafa 48%, #f4f4f5 100%);
   background-attachment: fixed;
   color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Frosted Glass Floating Header (2026 Standard) */
+/* ============================================================================
+   1. ULTRA-CLEAN LIGHT TRANSLUCENT HEADER (Adtriox + DD.NYC® Style)
+   ============================================================================ */
 .app-header {
-  background: rgba(11, 15, 28, 0.86);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.9) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.18);
-  padding: 12px 20px;
+  border-bottom: 1px solid #ececef !important;
+  box-shadow: 0 1px 0 rgba(10, 10, 10, 0.02) !important;
+  padding: 12px 24px !important;
+  color: var(--text-main) !important;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-editorial), background 0.22s ease;
+}
+
+.app-title-group:hover .brand-mark {
+  transform: scale(1.05);
+  background: #ea580c;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .app-title-group h1 {
-  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #ffffff;
+  font-size: clamp(1rem, 1.8vw, 1.16rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #0a0a0a !important;
+  line-height: 1.15;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .app-title-group .subtitle {
-  font-size: 0.8rem;
-  color: rgba(203, 213, 225, 0.82);
-  font-weight: 400;
+  font-size: 0.72rem !important;
+  color: #71717a !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Refined Glass Navigation Pills */
+/* Minimal Center Links (Visible on Home like Adtriox & DD.NYC®) */
+.header-home-links {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+body.is-home .header-home-links {
+  display: flex;
+}
+
+.header-home-link {
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #3f3f46;
+  cursor: pointer;
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.header-home-link:hover,
+.header-home-link.active {
+  color: #0a0a0a;
+}
+
+/* Right Header CTA (Home) — DD.NYC® Pill with Black Circle Arrow */
+.header-home-cta {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s var(--ease-editorial);
+}
+
+body.is-home .header-home-cta {
+  display: inline-flex;
+}
+
+.header-home-cta:hover {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(10, 10, 10, 0.32);
+}
+
+.pill-arrow-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-editorial), background 0.22s ease, color 0.22s ease;
+}
+
+.header-home-cta:hover .pill-arrow-circle {
+  background: #f97316;
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* Lesson View Header Sound Control & Back Button (Light Minimalist) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-sound-control {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  background: #f4f4f5 !important;
+  padding: 4px 10px 4px 12px !important;
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid #e4e4e7 !important;
+}
+
+.header-sound-control label {
+  font-size: 0.78rem !important;
+  color: #52525b !important;
+  font-weight: 600 !important;
+}
+
+.header-sound-control select {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border: 1px solid #e4e4e7 !important;
+  padding: 4px 10px !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  cursor: pointer;
+}
+
+.header-back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s var(--ease-editorial);
+}
+
+.header-back-home-btn:hover {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Light Minimalist Top Nav Pills (Inside Lessons) */
 .top-nav-bar {
+  background: transparent !important;
+  border-top: 1px solid #f0f0f2 !important;
   margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 0 0 0 !important;
 }
 
 .top-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
+  flex-wrap: nowrap !important;
   gap: 6px;
   overflow-x: auto;
   padding-bottom: 2px;
@@ -2167,33 +2376,32 @@ body {
 }
 
 .nav-pill {
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  background: #f4f4f5 !important;
+  color: #3f3f46 !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 6px 13px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
-  transition: all 0.2s var(--ease-spring);
+  transition: all 0.18s var(--ease-editorial);
 }
 
 .nav-pill:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  transform: translateY(-1px);
+  background: #e4e4e7 !important;
+  color: #0a0a0a !important;
 }
 
 .nav-pill.active {
-  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-  color: #ffffff;
-  border-color: rgba(165, 180, 252, 0.45);
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.42);
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 4px 12px rgba(10, 10, 10, 0.16) !important;
 }
 
-/* Smooth Entrance Animation for Views */
+/* Smooth Editorial Entrance Animation */
 @keyframes viewFadeUp {
   from {
     opacity: 0;
@@ -2206,127 +2414,258 @@ body {
 }
 
 .view-section.active {
-  animation: viewFadeUp 0.32s var(--ease-spring) both;
+  animation: viewFadeUp 0.34s var(--ease-editorial) both;
 }
 
-/* 2026 Editorial Hero on Home */
+/* ============================================================================
+   2. HOME PAGE — ADTRIOX + DD.NYC® PURE WHITE EDITORIAL HERO & BENTO GRID
+   ============================================================================ */
 .home-container {
-  max-width: 1180px;
-  margin: 26px auto 40px;
-  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto 56px !important;
+  padding: 28px 24px 0 !important;
 }
 
 .home-hero {
   position: relative;
   overflow: hidden;
-  text-align: left;
-  border-radius: 28px;
-  padding: clamp(24px, 4vw, 40px);
-  margin-bottom: 24px;
+  text-align: center !important;
+  border-radius: 32px !important;
+  padding: clamp(38px, 6.2vw, 68px) clamp(20px, 5vw, 56px) !important;
+  margin-bottom: 28px !important;
   background:
-    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.34), transparent 46%),
-    radial-gradient(circle at 12% 95%, rgba(168, 85, 247, 0.28), transparent 48%),
-    linear-gradient(135deg, #0b1120 0%, #1e1b4b 54%, #1d4ed8 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.45);
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(249, 115, 22, 0.065), transparent 72%),
+    linear-gradient(150deg, #ffffff 0%, #ffffff 55%, #f7f7f8 100%) !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.02), 0 24px 60px -36px rgba(10, 10, 10, 0.12) !important;
+  color: #0a0a0a !important;
+}
+
+/* Subtle architectural diagonal sheen like Adtriox Media */
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(115deg, rgba(10, 10, 10, 0.018) 0%, transparent 65%);
+  transform: rotate(14deg);
+  pointer-events: none;
 }
 
 .home-hero-eyebrow {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #e0e7ff;
-  font-size: 0.76rem;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  color: #3f3f46;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.home-hero-eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
 }
 
 .home-hero h2 {
-  font-size: clamp(1.55rem, 3.4vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  color: #ffffff;
-  margin: 0 0 10px 0;
+  position: relative;
+  font-size: clamp(2rem, 4.8vw, 3.35rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.09 !important;
+  color: #0a0a0a !important;
+  max-width: 820px;
+  margin: 0 auto 14px auto !important;
+}
+
+.home-hero-accent-line {
+  display: block;
+  font-size: clamp(1.15rem, 2.3vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #52525b;
+  margin-top: 8px;
 }
 
 .home-hero-lead {
-  font-size: clamp(0.88rem, 1.4vw, 1rem);
-  color: rgba(226, 232, 240, 0.9);
-  max-width: 640px;
-  line-height: 1.65;
-  margin: 0 0 18px 0;
+  position: relative;
+  font-size: clamp(0.9rem, 1.35vw, 1.02rem) !important;
+  color: #52525b !important;
+  max-width: 600px !important;
+  line-height: 1.68 !important;
+  margin: 0 auto 26px auto !important;
 }
 
-.home-hero-stats {
+/* Paired Signature Pill CTAs (Adtriox Jet Black + DD.NYC® Warm Coral & White) */
+.home-hero-actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-btn-coral {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 22px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--accent-coral-grad);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(234, 88, 12, 0.52);
+  transition: transform 0.22s var(--ease-editorial), box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.hero-btn-coral:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(234, 88, 12, 0.62);
+  filter: brightness(1.03);
+}
+
+.hero-btn-coral .pill-arrow-circle {
+  width: 32px;
+  height: 32px;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.hero-btn-coral:hover .pill-arrow-circle {
+  transform: translateX(2px);
+}
+
+.hero-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 6px 5px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-editorial);
+}
+
+.hero-btn-outline:hover {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgba(10, 10, 10, 0.35);
+}
+
+.hero-btn-outline .pill-arrow-circle {
+  width: 32px;
+  height: 32px;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.hero-btn-outline:hover .pill-arrow-circle {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+/* Swiss Editorial Numbered Stats Row */
+.home-hero-stats {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ececef;
 }
 
 .hero-stat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #f8fafc;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #3f3f46;
   font-size: 0.82rem;
   font-weight: 600;
 }
 
-/* Home Filter Bar (Semester Tabs + Instant Search) */
+.hero-stat-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #a1a1aa;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating Editorial Filter & Search Toolbar */
 .home-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 28px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-color);
-  border-radius: 18px;
-  box-shadow: var(--shadow-bento);
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  box-shadow: var(--shadow-editorial);
 }
 
 .home-filter-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
+  background: #f4f4f5;
+  padding: 4px;
+  border-radius: var(--radius-pill);
 }
 
 .home-tab-btn {
-  padding: 7px 14px;
-  border-radius: 12px;
-  border: 1px solid transparent;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: none;
   background: transparent;
-  color: #475569;
-  font-size: 0.84rem;
+  color: #52525b;
+  font-family: inherit;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s var(--ease-spring);
+  transition: all 0.18s var(--ease-editorial);
 }
 
 .home-tab-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  color: #0a0a0a;
 }
 
 .home-tab-btn.active {
-  background: #0f172a;
+  background: #0a0a0a;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 3px 10px rgba(10, 10, 10, 0.16);
 }
 
 .home-search-wrap {
@@ -2337,47 +2676,52 @@ body {
 
 .home-search-input {
   width: 100%;
-  padding: 8px 14px 8px 36px !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(15, 23, 42, 0.12) !important;
-  background: #f8fafc !important;
-  font-size: 0.85rem !important;
-  color: #0f172a !important;
+  padding: 9px 16px 9px 38px !important;
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid #e4e4e7 !important;
+  background: #fafafa !important;
+  font-size: 0.84rem !important;
+  color: #0a0a0a !important;
   transition: all 0.2s ease !important;
+}
+
+.home-search-input::placeholder {
+  color: #a1a1aa;
 }
 
 .home-search-input:focus {
   background: #ffffff !important;
-  border-color: #4f46e5 !important;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.06) !important;
+  outline: none !important;
 }
 
 .home-search-icon {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-/* Clean Editorial Semester Headings */
+/* Swiss Editorial Semester Headings */
 .semester-section {
-  margin-bottom: 30px;
+  margin-bottom: 36px;
 }
 
 .semester-heading {
-  background: transparent;
-  border: none;
-  border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
-  border-radius: 0;
-  padding: 0 0 10px 0;
-  margin: 0 0 16px 0;
-  color: #0b1120;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #e4e4e7 !important;
+  border-radius: 0 !important;
+  padding: 0 0 12px 0 !important;
+  margin: 0 0 18px 0 !important;
+  color: #0a0a0a !important;
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2385,119 +2729,149 @@ body {
 }
 
 .semester-heading::after {
-  content: 'FOUNDATION';
-  font-size: 0.7rem;
+  content: '01 · FOUNDATION';
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #2563eb;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  padding: 3px 10px;
-  border-radius: 999px;
+  letter-spacing: 0.09em;
+  color: #52525b;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
 }
 
 .semester-heading.sem2::after {
-  content: 'ADVANCED';
-  color: #7c3aed;
-  background: #f5f3ff;
-  border-color: #ddd6fe;
+  content: '02 · ADVANCED';
+  color: #c2410c;
+  background: #fff7ed;
+  border-color: #fed7aa;
 }
 
-/* 2026 Bento Menu Cards Grid */
+/* Ultra-Modern Monochrome + Single-Accent Bento Menu Cards */
 .menu-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: 14px;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)) !important;
+  gap: 14px !important;
 }
 
 .menu-card {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 20px;
-  padding: 18px 20px;
-  box-shadow: var(--shadow-bento);
-  transition: transform 0.24s var(--ease-spring), box-shadow 0.24s var(--ease-spring), border-color 0.24s ease;
+  background: #ffffff !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 20px !important;
+  padding: 18px 18px 18px 20px !important;
+  box-shadow: var(--shadow-editorial) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  transition: transform 0.24s var(--ease-editorial), box-shadow 0.24s var(--ease-editorial), border-color 0.24s ease !important;
 }
 
 .menu-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, #4f46e5, #06b6d4);
-  opacity: 0;
-  transition: opacity 0.22s ease;
+  display: none !important;
 }
 
 .menu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-bento-hover);
-  border-color: rgba(79, 70, 229, 0.28);
-}
-
-.menu-card:hover::before {
-  opacity: 1;
+  transform: translateY(-3px) !important;
+  box-shadow: var(--shadow-editorial-hover) !important;
+  border-color: #0a0a0a !important;
 }
 
 .menu-card:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: translateY(-1px) scale(0.992) !important;
 }
 
 .menu-card h3 {
-  font-size: 0.98rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #0f172a;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  color: #0a0a0a !important;
+  line-height: 1.38 !important;
 }
 
+/* Signature DD.NYC® Pill CTA inside every Menu Card (overrides old rainbow inline colors) */
 .menu-card-cta {
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 0.8rem;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 4px 5px 4px 13px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.005em !important;
+  box-shadow: none !important;
+  transition: all 0.22s var(--ease-editorial) !important;
+}
+
+.menu-card-cta::after {
+  content: '→';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-  transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+  transition: transform 0.22s var(--ease-editorial), background 0.22s ease;
 }
 
 .menu-card:hover .menu-card-cta {
-  transform: translateX(3px);
-  filter: brightness(1.06);
+  background: #0a0a0a !important;
+  border-color: #0a0a0a !important;
+  color: #ffffff !important;
+  transform: none !important;
+  filter: none !important;
 }
 
-/* Lesson Page Bento Cards */
+.menu-card:hover .menu-card-cta::after {
+  background: #f97316;
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* ============================================================================
+   3. LESSON PAGES — EVERY VIEW UPGRADED TO SWISS-EDITORIAL 2026 AESTHETIC
+   ============================================================================ */
 .lab-container {
   max-width: 1120px;
+  margin: 22px auto 36px;
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: var(--radius-bento);
-  box-shadow: var(--shadow-bento);
-  padding: 22px 24px;
-  margin-bottom: 20px;
-  transition: box-shadow 0.2s ease;
+  background: #ffffff !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-editorial) !important;
+  padding: 24px 26px !important;
+  margin-bottom: 20px !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card-title {
-  font-size: clamp(1.02rem, 1.8vw, 1.18rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #0b1120;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  font-size: clamp(1.06rem, 1.9vw, 1.24rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #0a0a0a !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid #ececef !important;
 }
 
-/* Modern Tactile Buttons */
+/* Pill Buttons Across All Lesson Pages */
 .btn {
-  border-radius: 12px;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease, background 0.18s ease;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  transition: transform 0.18s var(--ease-editorial), box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
 }
 
 .btn:hover {
@@ -2509,45 +2883,73 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.42);
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border: 1px solid #0a0a0a !important;
+  box-shadow: 0 6px 16px -6px rgba(10, 10, 10, 0.35) !important;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
-  box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.5);
+  background: #27272a !important;
+  border-color: #27272a !important;
+  box-shadow: 0 10px 22px -8px rgba(10, 10, 10, 0.42) !important;
 }
 
-.btn-outline {
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: #ffffff;
-  color: #1e293b;
+.btn-outline,
+.btn-secondary {
+  border: 1px solid #d4d4d8 !important;
+  background: #ffffff !important;
+  color: #0a0a0a !important;
 }
 
-.btn-outline:hover {
-  background: #f8fafc;
-  border-color: #6366f1;
-  color: #4338ca;
+.btn-outline:hover,
+.btn-secondary:hover {
+  background: #f4f4f5 !important;
+  border-color: #0a0a0a !important;
+  color: #0a0a0a !important;
 }
 
-/* Conversion-Focused Exercise CTA Banner */
+/* Exercise CTA Banner Underneath Every Lesson (Signature DD.NYC® Coral Accent) */
 .question-banner {
-  border-radius: 18px;
-  padding: 18px 20px;
-  gap: 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%) !important;
+  border: 1px solid #fed7aa !important;
+  border-radius: 22px !important;
+  padding: 20px 24px !important;
+  gap: 16px !important;
+  box-shadow: 0 10px 30px -20px rgba(234, 88, 12, 0.25) !important;
 }
 
 .question-banner-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: #0b1120;
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #0a0a0a !important;
 }
 
-/* Editorial Tables */
+.question-banner-subtitle {
+  color: #52525b !important;
+  font-size: 0.88rem !important;
+  line-height: 1.55 !important;
+}
+
+.question-banner .btn-primary {
+  background: var(--accent-coral-grad) !important;
+  border: none !important;
+  color: #ffffff !important;
+  padding: 9px 18px !important;
+  box-shadow: 0 10px 22px -8px rgba(234, 88, 12, 0.55) !important;
+}
+
+.question-banner .btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 14px 26px -8px rgba(234, 88, 12, 0.65) !important;
+}
+
+/* Clean Monochrome Editorial Tables */
 .theory-table-wrap {
-  border-radius: 16px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px !important;
+  border: 1px solid #e4e4e7 !important;
+  background: #ffffff;
   overflow-x: auto;
 }
 
@@ -2557,64 +2959,199 @@ body {
 }
 
 .theory-table th {
-  background: #f1f5f9;
-  color: #334155;
-  font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.01em;
-  padding: 11px 14px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: #fafafa !important;
+  color: #3f3f46 !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.015em !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid #e4e4e7 !important;
 }
 
 .theory-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  padding: 12px 14px !important;
+  border-bottom: 1px solid #f4f4f5 !important;
+  color: #18181b;
   transition: background 0.14s ease;
 }
 
 .theory-table tbody tr:hover td {
-  background: #f8fafc;
+  background: #fafafa !important;
 }
 
-/* Elevated Bottom Navigation Card */
+/* Mode Row Cards & Inner Boxes */
+.mode-row-card {
+  background: #fafafa !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+}
+
+.mode-row-staff {
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 12px !important;
+}
+
+/* Clean Bottom Navigation Card on Lesson Views */
 .topic-bottom-card {
-  border-radius: 22px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: var(--shadow-bento);
-  padding: 18px 20px;
+  background: #ffffff !important;
+  border-radius: 24px !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: var(--shadow-editorial) !important;
+  padding: 18px 20px !important;
+}
+
+.tbn-pill {
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid #e4e4e7 !important;
+  background: #fafafa !important;
+  color: #3f3f46 !important;
+}
+
+.tbn-pill:hover {
+  border-color: #0a0a0a !important;
+  color: #0a0a0a !important;
+  background: #ffffff !important;
 }
 
 .tbn-pill.active {
-  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-  border-color: transparent;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.32);
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 4px 12px rgba(10, 10, 10, 0.2) !important;
 }
 
-/* Mobile Polish (360px Zero-Overflow Guaranteed) */
+/* ============================================================================
+   4. MOBILE RESPONSIVE POLISH (360px ZERO-OVERFLOW GUARANTEED)
+   ============================================================================ */
+@media (max-width: 860px) {
+  .header-home-links {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
+  .app-header {
+    padding: 10px 14px !important;
+  }
+
+  .header-container {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .app-title-group h1 {
+    font-size: 0.96rem !important;
+  }
+
+  .app-title-group .subtitle {
+    display: none !important;
+  }
+
+  .header-home-cta {
+    padding: 4px 4px 4px 11px;
+    font-size: 0.74rem;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .header-sound-control {
+    padding: 2px 6px 2px 8px !important;
+  }
+
+  .header-sound-control label {
+    display: none !important;
+  }
+
+  .header-sound-control select {
+    font-size: 0.74rem !important;
+    padding: 3px 6px !important;
+  }
+
+  .header-back-home-btn {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
+
+  .header-home-cta .pill-arrow-circle {
+    width: 22px;
+    height: 22px;
+    font-size: 0.74rem;
+  }
+
   .home-container {
-    margin: 14px auto 28px;
-    padding: 0 12px;
+    padding: 14px 12px 0 !important;
+    margin-bottom: 36px !important;
   }
 
   .home-hero {
-    border-radius: 22px;
-    padding: 20px 18px;
+    border-radius: 24px !important;
+    padding: 28px 18px 24px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .home-hero h2 {
+    font-size: 1.85rem !important;
+  }
+
+  .home-hero-accent-line {
+    font-size: 1.05rem;
+  }
+
+  .home-hero-actions {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .hero-btn-coral,
+  .hero-btn-outline {
+    font-size: 0.82rem;
+    padding: 5px 5px 5px 16px;
+    gap: 9px;
+  }
+
+  .hero-btn-coral .pill-arrow-circle,
+  .hero-btn-outline .pill-arrow-circle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .home-hero-stats {
+    gap: 8px 16px;
+    padding-top: 16px;
+  }
+
+  .hero-stat-pill {
+    font-size: 0.76rem;
   }
 
   .home-toolbar {
     padding: 10px;
-    border-radius: 16px;
+    border-radius: 18px;
     gap: 8px;
+    margin-bottom: 20px;
   }
 
   .home-filter-tabs {
     width: 100%;
     flex-wrap: nowrap;
     gap: 4px;
-    background: #f1f5f9;
     padding: 4px;
-    border-radius: 12px;
+    border-radius: var(--radius-pill);
   }
 
   .home-tab-btn {
@@ -2623,7 +3160,6 @@ body {
     font-size: 0.74rem;
     text-align: center;
     white-space: nowrap;
-    border-radius: 9px;
   }
 
   .home-search-wrap {
@@ -2631,8 +3167,18 @@ body {
     flex-basis: 100%;
   }
 
+  .menu-card {
+    padding: 15px 14px 15px 16px !important;
+    border-radius: 18px !important;
+  }
+
   .card {
-    border-radius: 18px;
-    padding: 16px;
+    border-radius: 20px !important;
+    padding: 16px !important;
+  }
+
+  .question-banner {
+    padding: 16px !important;
+    border-radius: 18px !important;
   }
 }

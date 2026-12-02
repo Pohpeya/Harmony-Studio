@@ -2702,7 +2702,7 @@
 
   // ==================== INIT ====================
   window.addEventListener('DOMContentLoaded', () => {
-    document.title = `แบบฝึกหัด: ${topicMeta.title} • Harmony Studio`;
+    document.title = `แบบฝึกหัด: ${topicMeta.title} • Harmony Principle 101`;
     document.getElementById('header-topic-title').textContent = topicMeta.title;
     document.getElementById('btn-back-lesson').href = `index.html#${topicId}`;
     document.getElementById('btn-summary-back').href = `index.html#${topicId}`;
