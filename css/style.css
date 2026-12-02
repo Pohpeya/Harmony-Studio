@@ -2951,6 +2951,13 @@ body.is-home .header-home-cta {
   overflow-x: auto;
 }
 
+.theory-table-wrap > h3,
+.theory-table-wrap > h4 {
+  padding: 14px 16px 8px !important;
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
 .theory-table {
   border-collapse: separate;
   border-spacing: 0;
@@ -3037,8 +3044,18 @@ body.is-home .header-home-cta {
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 8px !important;
+  }
+
+  .app-title-group {
+    justify-content: flex-start !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  body:not(.is-home) .app-title-group {
+    flex: 1 1 100% !important;
   }
 
   .brand-mark {
@@ -3063,26 +3080,33 @@ body.is-home .header-home-cta {
   }
 
   .header-actions {
-    gap: 6px;
-    flex-shrink: 0;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding-top: 6px;
+    border-top: 1px solid #f0f0f2;
   }
 
   .header-sound-control {
-    padding: 2px 6px 2px 8px !important;
+    padding: 3px 8px 3px 10px !important;
   }
 
   .header-sound-control label {
-    display: none !important;
+    display: inline !important;
+    font-size: 0.74rem !important;
   }
 
   .header-sound-control select {
-    font-size: 0.74rem !important;
-    padding: 3px 6px !important;
+    font-size: 0.76rem !important;
+    padding: 3px 8px !important;
   }
 
   .header-back-home-btn {
-    padding: 5px 10px;
-    font-size: 0.74rem;
+    padding: 5px 12px;
+    font-size: 0.76rem;
+    flex-shrink: 0;
   }
 
   .header-home-cta .pill-arrow-circle {
