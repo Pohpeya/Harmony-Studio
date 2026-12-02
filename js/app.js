@@ -774,6 +774,49 @@ window.renderTopicBottomNav = function(viewName) {
   `;
 };
 
+window.LESSON_HERO_META = {
+  modes:        { eyebrow: 'Semester 1 · Lesson 01', title: 'Major Mode', sub: 'โหมดทั้ง 7 ในบันไดเสียง Major (Ionian – Locrian) พร้อมโครงสร้างขั้นคู่และเสียงตัวอย่าง' },
+  chords:       { eyebrow: 'Semester 1 · Lesson 02', title: 'Chordtone โน้ตในคอร์ด', sub: 'การสะกดคอร์ด Triad และ 7th Chord ทั้ง 12 คีย์ พร้อมฝึกเขียนโน้ตบนบรรทัด 5 เส้น' },
+  inversions:   { eyebrow: 'Semester 1 · Lesson 03', title: 'Inversion การพลิกกลับของคอร์ด', sub: 'การพลิกกลับคอร์ด Triad (6, 6/4) และ 7th Chord (6/5, 4/3, 4/2) พร้อมเลขโรมันกำกับ' },
+  diatonicsub:  { eyebrow: 'Semester 1 · Lesson 04', title: 'Diatonic Substitution', sub: 'คอร์ดที่ทำหน้าที่แทนกันได้ในคีย์ (Tonic / Subdominant / Dominant) และคู่คอร์ดเสียงคล้าย' },
+  figuredbass:  { eyebrow: 'Semester 1 · Lesson 05', title: 'Figured Bass', sub: 'การอ่านและเขียนโน้ตประสานเสียงจากเลขกำกับใต้แนวเบสบน Grand Staff' },
+  cadence:      { eyebrow: 'Semester 1 · Lesson 06', title: 'Cadence', sub: 'รูปแบบการจบวลีดนตรีทั้ง 4 ชนิด (Authentic, Plagal, Half, Deceptive) ในระบบอเมริกันและอังกฤษ' },
+  dom7:         { eyebrow: 'Semester 1 · Lesson 07', title: 'Dominant 7th (V⁷) & vii°', sub: 'โครงสร้างคอร์ดส่งความตึงเครียดและการคลี่คลายเสียง Leading Tone & 7th เข้าหาคอร์ด I' },
+  basic4part:   { eyebrow: 'Semester 1 · Lesson 08', title: 'Basic Four-Part Writing', sub: 'ช่วงเสียง SATB การเว้นระยะห่าง (Open / Close Spacing) และทิศทางการเคลื่อนที่ของแนวเสียง' },
+  partwriting:  { eyebrow: 'Semester 1 · Lesson 09', title: 'Root-Position Part Writing', sub: 'หลักการเขียนประสานเสียง 4 แนวสำหรับคอร์ดพื้นต้น (Root Position) และกฎหลีกเลี่ยงคู่ต้องห้าม' },
+  minorscale:   { eyebrow: 'Semester 2 · Lesson 01', title: 'Minor Scale', sub: 'บันไดเสียง Natural, Harmonic และ Melodic Minor พร้อมคอร์ดประจำขั้นในทางไมเนอร์' },
+  melodicmodes: { eyebrow: 'Semester 2 · Lesson 02', title: 'Mode in Melodic Minor', sub: 'โหมดทั้ง 7 ที่เกิดจากบันไดเสียง Jazz / Ascending Melodic Minor และการนำไปใช้' },
+  secdom:       { eyebrow: 'Semester 2 · Lesson 03', title: 'Secondary Dominant', sub: 'คอร์ด V/x และ V⁷/x สำหรับเน้นคอร์ดเป้าหมายชั่วคราวโดยยังไม่เปลี่ยนคีย์ถาวร' },
+  modulation:   { eyebrow: 'Semester 2 · Lesson 04', title: 'Modulation', sub: 'ความสัมพันธ์ของคีย์และการเปลี่ยนคีย์แบบ Pivot Chord, Direct และ Sequential' },
+  tension:      { eyebrow: 'Semester 2 · Lesson 05', title: 'Tension Chords', sub: 'การเติมโน้ตส่วนขยาย 9, 11, 13 และหลักการละโน้ต (Omission) ในคอร์ดเทนชัน' },
+  scalemove:    { eyebrow: 'Semester 2 · Lesson 06', title: 'Scale Movement & Chords', sub: 'การเลือกคอร์ดรองรับแนวทำนองและแนวเบสที่เคลื่อนที่เรียงขั้นบันไดเสียง' },
+  nct:          { eyebrow: 'Semester 2 · Lesson 07', title: 'Non-Chord Tones (N.C.T.)', sub: 'โน้ตนอกคอร์ดทั้ง Passing, Neighbor, Suspension, Appoggiatura และ Anticipation' },
+  predom:       { eyebrow: 'Semester 2 · Lesson 08', title: 'Pre-dominant', sub: 'กลุ่มคอร์ดปูทางก่อนเข้าสู่ Dominant (ii, ii⁶, IV, V/V) เพื่อสร้างแรงส่งที่ชัดเจน' },
+  aug6:         { eyebrow: 'Semester 2 · Lesson 09', title: 'Augmented 6th Chords', sub: 'คอร์ด Italian, French และ German 6th กับขั้นคู่ Augmented 6th ที่คลี่คลายเข้าหาคอร์ด V' },
+  neap:         { eyebrow: 'Semester 2 · Lesson 10', title: 'Neapolitan 6th (N⁶)', sub: 'คอร์ด ♭II⁶ สีสันเฉพาะตัวและการเชื่อมต่อไปยังคอร์ด V หรือ I⁶/₄ – V' }
+};
+
+window.ensureLessonHero = function(viewName) {
+  if (!viewName || viewName === 'home') return;
+  const meta = window.LESSON_HERO_META[viewName];
+  const sec = document.getElementById(`view-${viewName}`);
+  if (!meta || !sec) return;
+  const container = sec.querySelector('.lab-container') || sec;
+  if (container.querySelector('.lesson-hero')) return;
+
+  const hero = document.createElement('div');
+  hero.className = 'lesson-hero';
+  hero.innerHTML = `
+    <div class="lesson-hero-top">
+      <span class="lesson-hero-eyebrow">${meta.eyebrow}</span>
+      <span class="lesson-hero-brand">Harmony Principle 101</span>
+    </div>
+    <h2>${meta.title}</h2>
+    <p class="lesson-hero-sub">${meta.sub}</p>
+  `;
+  container.insertBefore(hero, container.firstChild);
+};
+
 window.switchAppView = function(viewName) {
   document.body.classList.toggle('is-home', viewName === 'home');
 
@@ -784,6 +827,7 @@ window.switchAppView = function(viewName) {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
 
+  window.ensureLessonHero(viewName);
   window.renderTopicBottomNav(viewName);
 
   if (viewName === 'partwriting' && window.harmonyApp) {
