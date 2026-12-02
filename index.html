@@ -2454,49 +2454,87 @@
   <!-- ===================================================================== -->
   <section id="view-predom" class="view-section">
     <div class="lab-container">
+      <!-- 08.1 นิยามและคอร์ดหลัก -->
       <div class="card" style="margin-bottom: 20px;">
         <div class="card-title">
-          <span>🌉 หมวดที่ 1: Pre-dominant (คอร์ดก่อนโดมินันท์)</span>
+          <span>🌉 08.1 • Pre-dominant คืออะไร? (คอร์ดก่อนโดมินันท์)</span>
         </div>
 
-        <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:12px; padding:14px; margin-bottom:14px; font-size:0.86rem; color:#1e293b; line-height:1.65;">
-          <strong style="color:#312e81; font-size:0.95rem;">📌 นิยาม: Pre-dominant คือ "คอร์ดที่อยู่ก่อนคอร์ด V (Dominant)"</strong><br>
-          ทำหน้าที่เป็นสะพานเชื่อมจากคอร์ดกลุ่ม Tonic (I) ไปสู่คอร์ด Dominant (V หรือ V⁷) เพื่อสร้างความรู้สึกเคลื่อนไปข้างหน้าก่อนจบประโยคเพลง (Cadence)
+        <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:16px; padding:16px 18px; margin-bottom:16px; font-size:0.88rem; color:#27272a; line-height:1.68;">
+          <strong style="color:#0a0a0a; font-size:0.98rem;">นิยาม: Pre-dominant คือ "คอร์ดที่อยู่ก่อนคอร์ด V (Dominant)"</strong><br>
+          ทำหน้าที่เป็นสะพานเชื่อมจากคอร์ดกลุ่ม Tonic (I) ไปสู่คอร์ด Dominant (V หรือ V⁷) เพื่อสร้างแรงส่งทางเสียงประสานไปข้างหน้าก่อนจบประโยคเพลง (Cadence)
         </div>
 
-        <div class="theory-table-wrap" style="margin-bottom: 14px;">
-          <table class="theory-table">
-            <thead>
-              <tr><th>บทบาท</th><th>คอร์ด Diatonic หลัก</th><th>คำอธิบายและเหตุผล</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>คอร์ดหลัก</strong></td><td><strong>ii (และ ii⁷)</strong></td><td>นิยมใช้มากที่สุดทั้งคลาสสิกและ Pop (เช่น <code>Dm / Dm7</code> ใน C Major) เคลื่อนแบบวงล้อคู่ 5 ลงสู่ <code>V</code> อย่างมีพลัง</td></tr>
-              <tr><td><strong>คอร์ดใช้แทน</strong></td><td><strong>IV (และ IVmaj7)</strong></td><td>แทน <code>ii</code> ได้เพราะมีโน้ตร่วมกันถึง 2–3 ตัว (เช่น <code>Dm7: D-F-A-C</code> กับ <code>Fmaj7: F-A-C-E</code>)</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:14px;">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-              <strong style="color:#3730a3; font-size:0.9rem;">ตัวอย่าง 1: Dm7 (ii⁷) ➔ G7 (V⁴₃)</strong>
-              <button type="button" class="btn btn-primary btn-sm" onclick="window.chromPredomPage.playDemo('predom_ii')">🔊 ฟังเสียง</button>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:14px;">
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span style="padding:3px 10px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-size:0.72rem; font-weight:700;">คอร์ดหลัก</span>
+              <strong style="color:#0a0a0a; font-size:0.95rem;">คอร์ด ii (และ ii⁷)</strong>
             </div>
-            <div id="pd-staff-ii" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+            <p style="font-size:0.86rem; color:#52525b; line-height:1.65; margin:0;">
+              คอร์ด Pre-dominant ที่นิยมใช้มากที่สุดทั้งในบทเพลงคลาสสิกและเพลงสมัยใหม่ คือ <strong style="color:#0a0a0a;">คอร์ด ii</strong> (ในคีย์ C Major คือ <code>Dm</code> หรือ <code>Dm7</code>) ซึ่งเคลื่อนที่แบบวงล้อคู่ 5 ลงสู่คอร์ด <strong style="color:#0a0a0a;">V</strong> (<code>G7</code>) ได้อย่างมีพลัง
+            </p>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-              <strong style="color:#0284c7; font-size:0.9rem;">ตัวอย่าง 2: Fmaj7 (IV⁴₂) ➔ G7 (V⁴₃)</strong>
-              <button type="button" class="btn btn-primary btn-sm" onclick="window.chromPredomPage.playDemo('predom_iv')">🔊 ฟังเสียง</button>
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span style="padding:3px 10px; border-radius:999px; background:#ea580c; color:#ffffff; font-size:0.72rem; font-weight:700;">คอร์ดใช้แทน</span>
+              <strong style="color:#0a0a0a; font-size:0.95rem;">คอร์ด IV (และ IVmaj7)</strong>
             </div>
-            <div id="pd-staff-iv" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+            <p style="font-size:0.86rem; color:#52525b; line-height:1.65; margin:0;">
+              เนื่องจาก <strong style="color:#0a0a0a;">คอร์ด ii สามารถแทนด้วยคอร์ด IV ได้</strong> (เพราะมีโน้ตร่วมกันถึง 2–3 ตัว เช่น <code>Dm7: D-F-A-C</code> กับ <code>Fmaj7: F-A-C-E</code>) จึงสามารถนำคอร์ด <strong style="color:#0a0a0a;">IV</strong> มาวางในตำแหน่ง Pre-dominant ก่อนเข้าคอร์ด V ได้เช่นเดียวกัน
+            </p>
           </div>
         </div>
       </div>
 
+      <!-- 08.2 เปรียบเทียบตัวอย่างบนบรรทัด 5 เส้น + คำอธิบาย -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>🎼 08.2 • เปรียบเทียบการใช้คอร์ด ii⁷ และ IV⁴₂ ก่อนเข้าคอร์ด V⁴₃ (ในคีย์ C Major)</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:14px; margin-bottom:14px;">
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                <div>
+                  <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase; letter-spacing:0.05em;">ตัวอย่างที่ 1</span>
+                  <h4 style="margin:2px 0 0; color:#0a0a0a; font-size:0.96rem; font-weight:800;">Dm7 (ii⁷) ➔ G7 (V⁴₃)</h4>
+                </div>
+                <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('predom_ii')">🔊 ฟังเสียง</button>
+              </div>
+              <p style="font-size:0.83rem; color:#52525b; line-height:1.6; margin:0;">
+                ใช้คอร์ด <strong style="color:#0a0a0a;">ii⁷</strong> (<code>D–F–A–C</code>) เป็น Pre-dominant ส่งเข้าสู่คอร์ด <strong style="color:#0a0a0a;">V⁴₃</strong> (G7 ที่มีโน้ต D เป็นเบส) โดยแนวเบสค้างอยู่ที่ D ส่วนแนวอื่นเคลื่อนลงหาตัวคอร์ด G7
+              </p>
+            </div>
+            <div id="pd-staff-ii" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:8px;"></div>
+          </div>
+
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                <div>
+                  <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase; letter-spacing:0.05em;">ตัวอย่างที่ 2</span>
+                  <h4 style="margin:2px 0 0; color:#0a0a0a; font-size:0.96rem; font-weight:800;">Fmaj7 (IV⁴₂) ➔ G7 (V⁴₃)</h4>
+                </div>
+                <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('predom_iv')">🔊 ฟังเสียง</button>
+              </div>
+              <p style="font-size:0.83rem; color:#52525b; line-height:1.6; margin:0;">
+                ใช้คอร์ด <strong style="color:#0a0a0a;">IV⁴₂</strong> (Fmaj7 พลิกกลับครั้งที่ 3 เบส E ซึ่งเป็นตัวที่ 7 ของคอร์ด) แทนคอร์ด ii โดยแนวเบสก้าวลงเป็นขั้นจาก <strong style="color:#0a0a0a;">E ➔ D</strong> สู่ <strong style="color:#0a0a0a;">V⁴₃</strong> อย่างลื่นไหล
+              </p>
+            </div>
+            <div id="pd-staff-iv" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:8px;"></div>
+          </div>
+        </div>
+
+        <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:14px; padding:14px 16px; font-size:0.85rem; color:#52525b; line-height:1.65;">
+          <strong style="color:#0a0a0a;">ต่อยอดสู่บทถัดไป:</strong> นอกจากคอร์ด <code>ii</code> และ <code>IV</code> ที่เป็นคอร์ดในคีย์ (Diatonic) แล้ว เรายังสามารถนำ <strong style="color:#0a0a0a;">คอร์ดนอกคีย์ (Chromatic Pre-dominant)</strong> มาเพิ่มแรงดึงดูดก่อนเข้าคอร์ด V ได้อีก 2 กลุ่มใหญ่ คือ <strong style="color:#0a0a0a;">Augmented 6th Chords</strong> (บทที่ 9) และ <strong style="color:#0a0a0a;">Neapolitan 6th Chord</strong> (บทที่ 10)
+        </div>
+      </div>
+
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
+        <div class="question-banner" style="margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
               <span>🎯 แบบฝึกหัด Pre-dominant (10 ข้อ • สุ่ม 12 คีย์)</span>
@@ -2522,41 +2560,89 @@
       <!-- 1. 3 ขั้นตอนการสร้าง -->
       <div class="card" style="margin-bottom: 20px;">
         <div class="card-title">
-          <span>💎 หมวดที่ 1: แนวคิดการสร้างคอร์ด Augmented 6th (3 ขั้นตอน)</span>
+          <span>💎 09.1 • 3 ขั้นตอนสร้างโครงสร้างหลักของ Augmented 6th</span>
         </div>
 
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+        <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px; margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <strong style="color:#6b21a8; font-size:0.92rem;">ขั้นที่ 1 &amp; 2: นำโน้ต ♭6 (สูงกว่า V ครึ่งเสียง) และ ♯4 (ต่ำกว่า V ครึ่งเสียง) มาพลิกกลับ</strong>
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.chromPredomPage.playDemo('aug6_origin')">🔊 ฟังการบีบเข้าหา V</button>
+            <div>
+              <span style="padding:3px 10px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-size:0.72rem; font-weight:700;">ขั้นที่ 1 &amp; 2</span>
+              <strong style="color:#0a0a0a; font-size:0.95rem; display:block; margin-top:6px;">นำโน้ตที่สูงกว่า V ครึ่งเสียง (♭6) และต่ำกว่า V ครึ่งเสียง (♯4) มาพลิกกลับ</strong>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('aug6_origin')">🔊 ฟังการบีบเข้าหา V (C / D / E)</button>
           </div>
-          <p style="font-size:0.84rem; color:#475569; margin:0 0 10px; line-height:1.6;">
-            เมื่อวาง <strong>♭6</strong> อยู่ล่าง และ <strong>♯4</strong> อยู่บน จะเกิดระยะห่างเป็นขั้นคู่ <strong>Augmented 6th</strong> ที่บีบเข้าสู่โน้ต V (คู่ 8) จากทั้งด้านบนและด้านล่างครึ่งเสียง
+          <p style="font-size:0.85rem; color:#52525b; margin:0 0 12px; line-height:1.65;">
+            แนวคิดหลักคือ การนำโน้ตที่อยู่ <strong style="color:#0a0a0a;">สูงกว่า V ครึ่งเสียง (<span style="color:#ea580c;">♭6</span>)</strong> และโน้ตที่อยู่ <strong style="color:#0a0a0a;">ต่ำกว่า V ครึ่งเสียง (<span style="color:#15803d;">♯4</span>)</strong> มาสร้างคอร์ดใหม่เพื่อบีบเข้าสู่คอร์ด V จากนั้นนำ 2 โน้ตนี้มา <strong style="color:#0a0a0a;">พลิกกลับ 1 ครั้ง</strong> (ให้ <code>♭6</code> อยู่ล่าง และ <code>♯4</code> อยู่บน) จะเกิดระยะห่างเป็นขั้นคู่ <strong style="color:#0a0a0a;">Augmented 6th</strong> ขึ้นทันที:
           </p>
-          <div id="aug6-staff-origin" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px;"></div>
+          <div id="aug6-staff-origin" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:8px;"></div>
         </div>
 
-        <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:12px; padding:14px;">
+        <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:16px; padding:16px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <strong style="color:#4c1d95; font-size:0.92rem;">ขั้นที่ 3: เพิ่ม Tonic (1) = "3 โน้ตหลักของ Augmented 6th" (♭6 – 1 – ♯4)</strong>
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.chromPredomPage.playDemo('aug6_step3')">🔊 ฟัง A♭ + F♯ + C</button>
+            <div>
+              <span style="padding:3px 10px; border-radius:999px; background:#ea580c; color:#ffffff; font-size:0.72rem; font-weight:700;">ขั้นที่ 3</span>
+              <strong style="color:#0a0a0a; font-size:0.95rem; display:block; margin-top:6px;">เพิ่มโน้ต Tonic (1) อีก 1 ตัว = "3 โน้ตหลักของ Augmented 6th"</strong>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('aug6_step3')">🔊 ฟังเสียง (A♭ + F♯) + C = A♭–C–F♯</button>
           </div>
-          <div id="aug6-staff-step3" style="background:#ffffff; border:1px solid #e9d5ff; border-radius:10px; padding:8px;"></div>
+          <p style="font-size:0.85rem; color:#52525b; margin:0 0 12px; line-height:1.65;">
+            เมื่อนำโน้ต <strong style="color:#ea580c;">♭6 (สูงกว่า V ครึ่งเสียง)</strong> + <strong style="color:#0a0a0a;">Tonic (1)</strong> + <strong style="color:#15803d;">♯4 (ต่ำกว่า V ครึ่งเสียง)</strong> มารวมกัน จะได้ <strong style="color:#0a0a0a;">3 โน้ตหลัก</strong> ที่ทุกชนิดของ Augmented 6th ต้องมี (ในคีย์ C Major คือ <code>A♭ – C – F♯</code>):
+          </p>
+          <div id="aug6-staff-step3" style="background:#ffffff; border:1px solid #fed7aa; border-radius:12px; padding:8px;"></div>
         </div>
       </div>
 
       <!-- 2. ชนิดทั้ง 3 ประเภท -->
       <div class="card" style="margin-bottom: 20px;">
         <div class="card-title">
-          <span>🎼 หมวดที่ 2: ชนิดของ Augmented 6th ทั้ง 3 ประเภท (It⁶, Fr⁶, Ger⁶)</span>
+          <span>🎼 09.2 • Italian 6th (It⁶), French 6th (Fr⁶) และ German 6th (Ger⁶)</span>
         </div>
 
-        <div id="aug6-staff-types" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px;"></div>
+        <div id="aug6-staff-types" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:10px; margin-bottom:14px;"></div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('aug6_it')">🔊 Italian 6th (It⁶ ➔ V)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('aug6_fr')">🔊 French 6th (Fr⁶ ➔ V)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('aug6_ger')">🔊 German 6th (Ger⁶ ➔ V)</button>
+        <!-- 3 Cards คำอธิบายละเอียดสำหรับ It6, Fr6, Ger6 -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:12px; margin-bottom:16px;">
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">01 • Italian 6th (It⁶)</span>
+              <h4 style="margin:4px 0 6px; font-size:0.95rem; font-weight:800; color:#0a0a0a;">เพิ่ม Tonic (Double Tonic)</h4>
+              <p style="font-size:0.82rem; color:#52525b; line-height:1.58; margin:0 0 8px;">
+                เพิ่มโน้ต <strong style="color:#0a0a0a;">Tonic (1)</strong> เข้าไปอีก 1 ตัวจาก 3 โน้ตหลัก (จำง่ายๆ ว่า <strong style="color:#0a0a0a;">Double Tonic</strong>)
+              </p>
+              <div style="font-size:0.8rem; font-weight:700; color:#0a0a0a; background:#ffffff; border:1px solid #e4e4e7; border-radius:10px; padding:6px 10px;">
+                ใน C Major: A♭ – C – C – F♯
+              </div>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" style="align-self:flex-start;" onclick="window.chromPredomPage.playDemo('aug6_it')">🔊 ฟัง It⁶ ➔ V</button>
+          </div>
+
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">02 • French 6th (Fr⁶)</span>
+              <h4 style="margin:4px 0 6px; font-size:0.95rem; font-weight:800; color:#0a0a0a;">เพิ่ม Supertonic (2)</h4>
+              <p style="font-size:0.82rem; color:#52525b; line-height:1.58; margin:0 0 8px;">
+                เพิ่มโน้ต <strong style="color:#0a0a0a;">Supertonic (ตัวที่ 2 ของคีย์)</strong> เข้าไปจาก 3 โน้ตหลัก ได้สีสันเสียงแนว Whole-Tone
+              </p>
+              <div style="font-size:0.8rem; font-weight:700; color:#0a0a0a; background:#ffffff; border:1px solid #e4e4e7; border-radius:10px; padding:6px 10px;">
+                ใน C Major: A♭ – C – D – F♯
+              </div>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" style="align-self:flex-start;" onclick="window.chromPredomPage.playDemo('aug6_fr')">🔊 ฟัง Fr⁶ ➔ V</button>
+          </div>
+
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">03 • German 6th (Ger⁶)</span>
+              <h4 style="margin:4px 0 6px; font-size:0.95rem; font-weight:800; color:#0a0a0a;">เพิ่มโน้ต ♭3</h4>
+              <p style="font-size:0.82rem; color:#52525b; line-height:1.58; margin:0 0 8px;">
+                เพิ่มโน้ต <strong style="color:#0a0a0a;">♭3 (จากคีย์นั้นๆ)</strong> เข้าไปจาก 3 โน้ตหลัก ให้เสียงคล้าย Dominant 7th ที่เข้มข้น
+              </p>
+              <div style="font-size:0.8rem; font-weight:700; color:#0a0a0a; background:#ffffff; border:1px solid #e4e4e7; border-radius:10px; padding:6px 10px;">
+                ใน C Major: A♭ – C – E♭ – F♯
+              </div>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" style="align-self:flex-start;" onclick="window.chromPredomPage.playDemo('aug6_ger')">🔊 ฟัง Ger⁶ ➔ V</button>
+          </div>
         </div>
 
         <div class="theory-table-wrap">
@@ -2575,24 +2661,78 @@
 
       <!-- 3. เปรียบเทียบกับ ii4/3 และจำนวนครึ่งเสียงเข้าสู่ V7 -->
       <div class="card" style="margin-bottom: 20px;">
-        <div class="card-title" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-          <span>🔀 หมวดที่ 3: เปรียบเทียบกับ ii⁴₃ และจำนวนครึ่งเสียงที่เคลื่อนเข้าสู่ V⁷</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('aug6_cmp_ii43')">🔊 ฟังเทียบ ii⁴₃ ➔ Fr⁶ ➔ Ger⁶</button>
+        <div class="card-title">
+          <span>🔀 09.3 • เปรียบเทียบโครงสร้างกับ ii⁴₃ และระยะครึ่งเสียงเข้าสู่ V⁷</span>
         </div>
 
-        <div id="aug6-staff-cmp-ii43" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:14px;"></div>
-        <div id="aug6-staff-halfsteps" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px;"></div>
+        <!-- ส่วน A: เปรียบเทียบ ii4/3 -->
+        <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div>
+              <span style="padding:3px 10px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-size:0.72rem; font-weight:700;">ตัวอย่างที่ 1 • เปรียบเทียบโครงสร้าง</span>
+              <strong style="color:#0a0a0a; font-size:0.95rem; display:block; margin-top:6px;">เปรียบเทียบคอร์ด ii⁴₃ (Dm7 พลิกกลับ) กับ It⁶, Fr⁶ และ Ger⁶</strong>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('aug6_cmp_ii43')">🔊 ฟังเทียบ ii⁴₃ ➔ Fr⁶ ➔ Ger⁶</button>
+          </div>
+          <p style="font-size:0.84rem; color:#52525b; margin:0 0 12px; line-height:1.65;">
+            เมื่อพลิกคอร์ด <code>ii⁷</code> (<code>Dm7</code>: D–F–A–C) ให้อยู่ในรูป <strong style="color:#0a0a0a;"><code>ii⁴₃</code></strong> (<code>A♮–C–D–F</code> มีโน้ต <code>A♮</code> เป็นเบส) จะเห็นความต่างเมื่อเทียบกับ Augmented 6th (เบส <code>A♭</code>): <strong style="color:#0a0a0a;">It⁶</strong> ปรับ <code>A♮➔A♭</code> และ <code>F➔F♯</code> (ตัด D ออก), <strong style="color:#0a0a0a;">Fr⁶</strong> ปรับ <code>A♮➔A♭</code> และ <code>F➔F♯</code> ส่วน <strong style="color:#0a0a0a;">Ger⁶</strong> ปรับ <code>A♮➔A♭</code>, <code>D➔E♭</code> และ <code>F➔F♯</code>:
+          </p>
+          <div id="aug6-staff-cmp-ii43" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:10px;"></div>
+        </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('hs_ii7_v7')">🔊 ii⁷ ➔ V⁷ (1 ตำแหน่ง)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('hs_it6_v7')">🔊 It⁶ ➔ V⁷ (3 ตำแหน่ง)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('hs_fr6_v7')">🔊 Fr⁶ ➔ V⁷ (3 ตำแหน่ง)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('hs_ger6_v7')">🔊 Ger⁶ ➔ V⁷ (4 ตำแหน่ง)</button>
+        <!-- ส่วน B: จำนวนครึ่งเสียงเข้าสู่ V7 -->
+        <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px;">
+          <div style="margin-bottom:8px;">
+            <span style="padding:3px 10px; border-radius:999px; background:#059669; color:#ffffff; font-size:0.72rem; font-weight:700;">ตัวอย่างที่ 2 • การเคลื่อนที่เข้าสู่ V⁷</span>
+            <strong style="color:#0a0a0a; font-size:0.95rem; display:block; margin-top:6px;">จำนวนโน้ตที่เคลื่อนที่ด้วยระยะครึ่งเสียง (Half-step) เข้าสู่คอร์ด V⁷</strong>
+          </div>
+          <p style="font-size:0.84rem; color:#52525b; margin:0 0 12px; line-height:1.65;">
+            การใช้ Augmented 6th ก่อนหน้าคอร์ด <strong style="color:#0a0a0a;"><code>V⁷</code></strong> ทำให้เกิดการเคลื่อนที่ด้วยระยะครึ่งเสียง (<strong style="color:#16a34a;">ลูกศรสีเขียว</strong>) มากกว่าการใช้ <code>ii⁷</code> ปกติ ส่งผลให้ทางเดินคอร์ดลื่นไหลและกลมกลืนยิ่งขึ้น:
+          </p>
+          <div id="aug6-staff-halfsteps" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:10px; margin-bottom:14px;"></div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap:10px; text-align:center;">
+            <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:14px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:#0a0a0a;">ii⁷ ➔ V⁷</div>
+                <div style="font-size:1.1rem; font-weight:800; color:#52525b; margin:2px 0;">1 ตำแหน่ง</div>
+                <div style="font-size:0.76rem; color:#71717a;">โน้ต C ➔ B (1 จุด)</div>
+              </div>
+              <button type="button" class="btn btn-audio btn-xs" style="margin:0 auto;" onclick="window.chromPredomPage.playDemo('hs_ii7_v7')">🔊 ฟังเสียง</button>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:14px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:#0a0a0a;">It⁶ ➔ V⁷</div>
+                <div style="font-size:1.1rem; font-weight:800; color:#ea580c; margin:2px 0;">3 ตำแหน่ง</div>
+                <div style="font-size:0.76rem; color:#71717a;">A♭➔G, C➔B, F♯➔G</div>
+              </div>
+              <button type="button" class="btn btn-audio btn-xs" style="margin:0 auto;" onclick="window.chromPredomPage.playDemo('hs_it6_v7')">🔊 ฟังเสียง</button>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:14px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:#0a0a0a;">Fr⁶ ➔ V⁷</div>
+                <div style="font-size:1.1rem; font-weight:800; color:#ea580c; margin:2px 0;">3 ตำแหน่ง</div>
+                <div style="font-size:0.76rem; color:#71717a;">A♭➔G, C➔B, F♯➔G (D ค้าง)</div>
+              </div>
+              <button type="button" class="btn btn-audio btn-xs" style="margin:0 auto;" onclick="window.chromPredomPage.playDemo('hs_fr6_v7')">🔊 ฟังเสียง</button>
+            </div>
+
+            <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:14px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:#0a0a0a;">Ger⁶ ➔ V⁷</div>
+                <div style="font-size:1.1rem; font-weight:800; color:#ea580c; margin:2px 0;">4 ตำแหน่ง</div>
+                <div style="font-size:0.76rem; color:#71717a;">A♭➔G, C➔B, E♭➔D, F♯➔G</div>
+              </div>
+              <button type="button" class="btn btn-audio btn-xs" style="margin:0 auto;" onclick="window.chromPredomPage.playDemo('hs_ger6_v7')">🔊 ฟังเสียง</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
+        <div class="question-banner" style="margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
               <span>🎯 แบบฝึกหัด Augmented 6th Chords (10 ข้อ • สุ่ม 12 คีย์)</span>
@@ -2615,54 +2755,96 @@
   <!-- ===================================================================== -->
   <section id="view-neap" class="view-section">
     <div class="lab-container">
+      <!-- 10.1 ลักษณะเด่นและกฎการเขียน 4 แนว -->
       <div class="card" style="margin-bottom: 20px;">
         <div class="card-title">
-          <span>🎭 หมวดที่ 1: โครงสร้าง ที่มา และกฎการเขียน 4 แนวของ Neapolitan 6th (♭IIb / N⁶)</span>
+          <span>🎭 10.1 • ลักษณะเด่นของ Neapolitan 6th (♭IIb / N⁶)</span>
         </div>
 
-        <div class="theory-table-wrap" style="margin-bottom: 14px;">
-          <table class="theory-table">
-            <thead>
-              <tr><th>หัวข้อ</th><th>รายละเอียดสำคัญ</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>โครงสร้างและที่มา</strong></td><td>คอร์ด <strong>♭II Major Triad พลิกกลับขั้นที่ 1 (First Inversion)</strong> เขียนเป็น <code>♭IIb</code> หรือ <code>N⁶</code> • ตั้งชื่อตามเมือง Naples (Alessandro Scarlatti)</td></tr>
-              <tr><td><strong>ทำไมนิยมใน Minor Key?</strong></td><td>ในคีย์ Minor ลดเสียงเพียง <strong>Root ตัวเดียว (♭2)</strong> ก็ได้ Major Triad ทันที (เช่น ใน g minor ลด A เป็น A♭ ได้ <code>A♭–C–E♭</code>) ส่วนคีย์ Major ต้องปรับถึง 2 ตัว</td></tr>
-              <tr><td><strong>กฎ 4-Part Writing</strong></td><td>① <strong>Double ตัวที่ 3 ของคอร์ด</strong> (โน้ตเบส / ขั้นที่ 4 ของสเกล) &nbsp; ② <strong>โน้ต ♭2 เคลื่อนที่ลงใกล้ๆ</strong> (มักลงเป็นคู่ Diminished 3rd สู่ Leading Note ของ V)</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 3 ตัวอย่างบทเพลง -->
-        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:14px; margin-bottom:14px;">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <strong style="color:#9f1239; font-size:0.92rem;">รูปแบบที่ 1 • Bach ‘Agnus Dei’ (<code>g: i – ♭IIb – V – i</code>)</strong>
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.chromPredomPage.playDemo('neap_bach')">🔊 ฟังเสียง g: i – ♭IIb – V</button>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:14px; margin-bottom:16px;">
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px;">
+            <h4 style="margin:0 0 8px; font-size:0.96rem; font-weight:800; color:#0a0a0a;">1. โครงสร้างและประวัติความเป็นมา</h4>
+            <ul style="font-size:0.84rem; color:#52525b; line-height:1.65; margin:0; padding-left:18px;">
+              <li style="margin-bottom:6px;">เป็นคอร์ด <strong style="color:#0a0a0a;">♭II Major Triad พลิกกลับขั้นที่ 1 (First Inversion)</strong> เขียนสัญลักษณ์ได้ว่า <code>♭IIb</code> หรือ <code>N⁶</code></li>
+              <li>ตั้งชื่อตามเมือง <strong style="color:#0a0a0a;">Naples</strong> ประเทศอิตาลี โดยนักประพันธ์อุปรากรชาวอิตาลี <strong style="color:#0a0a0a;">Alessandro Scarlatti (1660–1725)</strong> และนิยมอย่างสูงในช่วงยุค 1800–1900</li>
+            </ul>
           </div>
-          <div id="neap-staff-bach" style="background:#ffffff; border:1px solid #fecdd3; border-radius:10px; padding:8px;"></div>
+
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px;">
+            <h4 style="margin:0 0 8px; font-size:0.96rem; font-weight:800; color:#0a0a0a;">2. ทำไมจึงนิยมใช้ใน Minor Key?</h4>
+            <ul style="font-size:0.84rem; color:#52525b; line-height:1.65; margin:0; padding-left:18px;">
+              <li style="margin-bottom:6px;">ในคีย์ <strong style="color:#0a0a0a;">Minor</strong> ลดเสียงเพียง <strong style="color:#0a0a0a;">Root ตัวเดียว (♭2)</strong> ก็ได้คอร์ด Major Triad ทันที (เช่น ในคีย์ g minor: ลด A เป็น <code>A♭</code> ได้ <code>A♭–C–E♭</code>) หากเป็นคีย์ Major ต้องปรับถึง 2 ตัว</li>
+              <li>หากวางโน้ต <code>♭2</code> ไว้ในแนว Melody จะขับเน้นอารมณ์และความน่าสนใจได้โดดเด่นมาก</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background:#0a0a0a; color:#ffffff; border-radius:18px; padding:18px; margin-bottom:4px;">
+          <div style="font-weight:800; color:#fb923c; font-size:0.96rem; margin-bottom:10px;">กฎการเขียนประสานเสียง 4 แนว (4-Part Writing Rules)</div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:12px; font-size:0.84rem; line-height:1.6;">
+            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; color:#e4e4e7;">
+              <strong style="color:#ffffff;">1. Double ตัวที่ 3 ของคอร์ด:</strong> เนื่องจากอยู่ในรูปพลิกกลับขั้นที่ 1 (<code>♭IIb</code>) ตัวที่ 3 ของคอร์ดคือโน้ตเบส (ขั้นที่ 4 ของสเกล) จึงนิยมเบิ้ลเสียงนี้
+            </div>
+            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; color:#e4e4e7;">
+              <strong style="color:#ffffff;">2. โน้ต ♭2 เคลื่อนที่ลงใกล้ๆ:</strong> โน้ต <code>♭2</code> จะคลี่คลายลงสู่ Chord Tone ที่ใกล้ที่สุดของคอร์ดถัดไป (มักก้าวลงเป็นคู่ Diminished 3rd สู่ Leading Note ของคอร์ด V)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10.2 ตัวอย่างการใช้งานทั้ง 3 รูปแบบ -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <span>🎼 10.2 • การใช้งาน Neapolitan 6th ทั้ง 3 รูปแบบใน Cadence Area</span>
+        </div>
+
+        <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:16px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+            <div style="flex:1 1 260px;">
+              <span style="padding:3px 10px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-size:0.72rem; font-weight:700;">รูปแบบที่ 1 • เข้าสู่ V โดยตรง</span>
+              <h4 style="margin:6px 0 4px; color:#0a0a0a; font-size:0.96rem; font-weight:800;">Bach: ‘Agnus Dei’ from Mass in B minor (<span style="color:#ea580c;">g: i – ♭IIb – V</span>)</h4>
+              <p style="font-size:0.83rem; color:#52525b; margin:0; line-height:1.6;">
+                ในคีย์ g minor คอร์ด <code>♭IIb</code> คือ <code>A♭ Major</code> พลิกกลับขั้นที่ 1 (เบส <strong style="color:#0a0a0a;">C</strong> ถูก Double, แนวบนเป็น <strong style="color:#0a0a0a;">A♭</strong> เคลื่อนลงสู่ <strong style="color:#0a0a0a;">F♯</strong> ในคอร์ด V) คล้ายกับใน Mozart <em>K466</em> และ Beethoven <em>Moonlight Sonata</em>
+              </p>
+            </div>
+            <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('neap_bach')">🔊 ฟังเสียง g: i – ♭IIb – V</button>
+          </div>
+          <div id="neap-staff-bach" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:8px;"></div>
         </div>
 
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:14px;">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <strong style="color:#3730a3; font-size:0.88rem;">รูปแบบที่ 2 • Mozart K488 (<code>N⁶ – ic – V⁷ – i</code>)</strong>
-              <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('neap_cad64')">🔊 ฟัง</button>
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">รูปแบบที่ 2 • หน้า Cadential 6/4</span>
+                <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('neap_cad64')">🔊 ฟังเสียง</button>
+              </div>
+              <h4 style="margin:0 0 6px; color:#0a0a0a; font-size:0.94rem; font-weight:800;">วางหน้า Cadential 6/4 (<span style="color:#ea580c;">N⁶ – ic – V⁷ – i</span>)</h4>
+              <p style="font-size:0.82rem; color:#52525b; margin:0; line-height:1.6;">
+                ตัวอย่าง <strong style="color:#0a0a0a;">Mozart: Piano Concerto No. 23 in A, K488</strong> (ในคีย์ f♯ minor: <code>VI – N⁶ – ic – V⁷ – i</code>) สามารถวาง <code>N⁶</code> ไว้หน้า Cadential 6/4 (<code>ic</code>) ได้โดยไม่ต้องตามด้วย V ตรงๆ
+              </p>
             </div>
-            <div id="neap-staff-cad64" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:6px;"></div>
+            <div id="neap-staff-cad64" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:6px;"></div>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <strong style="color:#b45309; font-size:0.88rem;">รูปแบบที่ 3 • Chopin Prelude (<code>c: VI – ♭II – V¹³ – i</code>)</strong>
-              <button type="button" class="btn btn-outline btn-sm" onclick="window.chromPredomPage.playDemo('neap_chopin')">🔊 ฟัง</button>
+          <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">รูปแบบที่ 3 • ยุคศตวรรษที่ 19 (Root)</span>
+                <button type="button" class="btn btn-audio btn-sm" onclick="window.chromPredomPage.playDemo('neap_chopin')">🔊 ฟังเสียง</button>
+              </div>
+              <h4 style="margin:0 0 6px; color:#0a0a0a; font-size:0.94rem; font-weight:800;">Chopin: Prelude in C minor (<span style="color:#ea580c;">c: VI – ♭II – V¹³ – i</span>)</h4>
+              <p style="font-size:0.82rem; color:#52525b; margin:0; line-height:1.6;">
+                ในยุค 1800–1900 บางครั้งพบการใช้ Neapolitan แบบ <strong style="color:#0a0a0a;">ไม่พลิกกลับ (Root Position <code>♭II</code>)</strong> เช่น ในเพลงของ Chopin คีย์ c minor ที่ใช้คอร์ด <code>D♭ Major</code> ในรูปพื้นต้น
+              </p>
             </div>
-            <div id="neap-staff-chopin" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:6px;"></div>
+            <div id="neap-staff-chopin" style="background:#ffffff; border:1px solid #e4e4e7; border-radius:12px; padding:6px;"></div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="question-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; margin-bottom: 0;">
+        <div class="question-banner" style="margin-bottom: 0;">
           <div>
             <div class="question-banner-title">
               <span>🎯 แบบฝึกหัด Neapolitan 6th Chord (10 ข้อ • สุ่ม 12 คีย์)</span>
