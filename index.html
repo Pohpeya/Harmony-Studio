@@ -11,14 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261202d">
+  <link rel="stylesheet" href="css/style.css?v=20261202e">
 </head>
 <body class="is-home">
 
   <!-- Top Navigation / App Header -->
   <header class="app-header">
     <div class="header-container">
-      <div class="app-title-group">
+      <div class="app-title-group" onclick="window.switchAppView('home')" style="cursor:pointer;" title="กลับหน้าเมนูหลัก">
         <h1>🎼 Harmony Studio</h1>
         <div class="subtitle">ระบบฝึกปฏิบัติทฤษฎีดนตรีสากล คอร์ด 12 คีย์ และการประสานเสียง 4 แนว (SATB Voice Leading)</div>
       </div>
@@ -67,10 +67,30 @@
   <section id="view-home" class="view-section active">
     <div class="home-container">
       <div class="home-hero">
-        <h2>🎼 เลือกหัวข้อบทเรียน</h2>
+        <div class="home-hero-eyebrow">✦ Music Theory &amp; Four-Part Harmony</div>
+        <h2>เรียนรู้ทฤษฎีดนตรีสากลอย่างเป็นระบบ</h2>
+        <p class="home-hero-lead">รวมบทเรียนทฤษฎีดนตรีและประสานเสียงครบทั้ง 2 ภาคเรียน พร้อมบรรทัด 5 เส้นมาตรฐาน เสียงเปียโนโต้ตอบ และแบบฝึกหัดสุ่ม 12 คีย์แยกเฉพาะทุกบทเรียน</p>
+        <div class="home-hero-stats">
+          <span class="hero-stat-pill">📚 19 บทเรียนครบหลักสูตร</span>
+          <span class="hero-stat-pill">🎹 ฟังเสียงตัวอย่างทุกหัวข้อ</span>
+          <span class="hero-stat-pill">🎯 แบบฝึกหัด 10 ข้อ • สุ่ม 12 คีย์</span>
+        </div>
       </div>
 
-      <div class="semester-section">
+      <!-- 2026 Quick Filter & Search Toolbar -->
+      <div class="home-toolbar">
+        <div class="home-filter-tabs" role="tablist" aria-label="เลือกภาคเรียน">
+          <button type="button" class="home-tab-btn active" data-sem="all" onclick="window.filterHomeCurriculum('all')">ทั้งหมด (19)</button>
+          <button type="button" class="home-tab-btn" data-sem="sem1" onclick="window.filterHomeCurriculum('sem1')">📘 Semester 1 (9)</button>
+          <button type="button" class="home-tab-btn" data-sem="sem2" onclick="window.filterHomeCurriculum('sem2')">📗 Semester 2 (10)</button>
+        </div>
+        <div class="home-search-wrap">
+          <span class="home-search-icon">🔍</span>
+          <input id="home-search-input" type="text" class="home-search-input" placeholder="ค้นหาบทเรียน เช่น Cadence, N⁶..." oninput="window.filterHomeCurriculum()" aria-label="ค้นหาบทเรียน" />
+        </div>
+      </div>
+
+      <div class="semester-section" data-semester="sem1">
         <h3 class="semester-heading">📘 Semester 1</h3>
         <div class="menu-cards-grid">
           <button type="button" class="menu-card" onclick="window.switchAppView('modes')">
@@ -138,7 +158,7 @@
         </div>
       </div>
 
-      <div class="semester-section">
+      <div class="semester-section" data-semester="sem2">
         <h3 class="semester-heading sem2">📗 Semester 2</h3>
         <div class="menu-cards-grid">
           <button type="button" class="menu-card" onclick="window.switchAppView('minorscale')">
@@ -2711,22 +2731,22 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/vexflow.js?v=20261202d"></script>
-  <script src="js/theory.js?v=20261202d"></script>
-  <script src="js/rules.js?v=20261202d"></script>
-  <script src="js/renderer.js?v=20261202d"></script>
-  <script src="js/audio.js?v=20261202d"></script>
-  <script src="js/presets.js?v=20261202d"></script>
-  <script src="js/chords-lab.js?v=20261202d"></script>
-  <script src="js/cadence-lab.js?v=20261202d"></script>
-  <script src="js/theory-pages.js?v=20261202d"></script>
-  <script src="js/theory-pages-advanced.js?v=20261202d"></script>
-  <script src="js/basic4part-page.js?v=20261202d"></script>
-  <script src="js/dom7-page.js?v=20261202d"></script>
-  <script src="js/tension-page.js?v=20261202d"></script>
-  <script src="js/scalemove-page.js?v=20261202d"></script>
-  <script src="js/nct-page.js?v=20261202d"></script>
-  <script src="js/chrompredom-page.js?v=20261202d"></script>
-  <script src="js/app.js?v=20261202d"></script>
+  <script src="js/vexflow.js?v=20261202e"></script>
+  <script src="js/theory.js?v=20261202e"></script>
+  <script src="js/rules.js?v=20261202e"></script>
+  <script src="js/renderer.js?v=20261202e"></script>
+  <script src="js/audio.js?v=20261202e"></script>
+  <script src="js/presets.js?v=20261202e"></script>
+  <script src="js/chords-lab.js?v=20261202e"></script>
+  <script src="js/cadence-lab.js?v=20261202e"></script>
+  <script src="js/theory-pages.js?v=20261202e"></script>
+  <script src="js/theory-pages-advanced.js?v=20261202e"></script>
+  <script src="js/basic4part-page.js?v=20261202e"></script>
+  <script src="js/dom7-page.js?v=20261202e"></script>
+  <script src="js/tension-page.js?v=20261202e"></script>
+  <script src="js/scalemove-page.js?v=20261202e"></script>
+  <script src="js/nct-page.js?v=20261202e"></script>
+  <script src="js/chrompredom-page.js?v=20261202e"></script>
+  <script src="js/app.js?v=20261202e"></script>
 </body>
 </html>

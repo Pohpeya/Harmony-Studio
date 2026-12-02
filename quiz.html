@@ -7,13 +7,13 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- VexFlow 4.2.2 Local Bundle -->
-  <script src="js/vexflow.js?v=20261202d"></script>
+  <script src="js/vexflow.js?v=20261202e"></script>
   <!-- Core Music Theory, Rules & Audio Engine -->
-  <script src="js/theory.js?v=20261202d"></script>
-  <script src="js/rules.js?v=20261202d"></script>
-  <script src="js/audio.js?v=20261202d"></script>
-  <script src="js/renderer.js?v=20261202d"></script>
-  <script src="js/presets.js?v=20261202d"></script>
+  <script src="js/theory.js?v=20261202e"></script>
+  <script src="js/rules.js?v=20261202e"></script>
+  <script src="js/audio.js?v=20261202e"></script>
+  <script src="js/renderer.js?v=20261202e"></script>
+  <script src="js/presets.js?v=20261202e"></script>
   <!-- Google Fonts: Inter & Noto Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,8 +29,12 @@
       overflow: hidden;
       font-family: 'Noto Sans Thai', 'Inter', sans-serif;
       touch-action: manipulation;
-      background: #f1f5f9;
-      color: #1e293b;
+      background-color: #f4f6fb;
+      background-image:
+        radial-gradient(at 12% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
+        radial-gradient(at 92% 10%, rgba(14, 165, 233, 0.08) 0px, transparent 44%);
+      color: #0b1120;
+      -webkit-font-smoothing: antialiased;
     }
     #staff-container {
       width: 100%;
@@ -72,8 +76,8 @@
 </head>
 <body class="bg-slate-100 text-slate-800 h-[100dvh] flex flex-col overflow-hidden select-none">
 
-  <!-- Slim Top Bar (Mobile-First Ultra-Compact Header) -->
-  <header class="bg-white border-b border-slate-200 shrink-0 z-20 px-3 py-2 lg:py-3 shadow-xs">
+  <!-- Slim Frosted Glass Top Bar (2026 Mobile-First Header) -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 shrink-0 z-20 px-3 py-2 lg:py-3 shadow-xs">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <a id="btn-back-lesson" href="index.html" title="กลับหน้าบทเรียน"
@@ -314,6 +318,6 @@
   </div>
 
   <!-- Unified Quiz Engine -->
-  <script src="js/quiz-app.js?v=20261202d"></script>
+  <script src="js/quiz-app.js?v=20261202e"></script>
 </body>
 </html>

@@ -710,6 +710,30 @@ window.TOPIC_PAGES = [
   { id: 'neap', label: '🎭 Neapolitan 6th (N⁶)' }
 ];
 
+window.activeHomeSemester = 'all';
+
+window.filterHomeCurriculum = function(sem) {
+  if (typeof sem === 'string') {
+    window.activeHomeSemester = sem;
+    document.querySelectorAll('.home-tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sem === sem);
+    });
+  }
+  const query = (document.getElementById('home-search-input')?.value || '').trim().toLowerCase();
+  document.querySelectorAll('#view-home .semester-section').forEach(sec => {
+    const secSem = sec.getAttribute('data-semester');
+    const semMatch = window.activeHomeSemester === 'all' || window.activeHomeSemester === secSem;
+    let visibleCards = 0;
+    sec.querySelectorAll('.menu-card').forEach(card => {
+      const text = (card.textContent || '').toLowerCase();
+      const show = semMatch && (!query || text.includes(query));
+      card.style.display = show ? '' : 'none';
+      if (show) visibleCards++;
+    });
+    sec.style.display = visibleCards > 0 ? '' : 'none';
+  });
+};
+
 window.renderTopicBottomNav = function(viewName) {
   const nav = document.getElementById('topic-bottom-nav');
   if (!nav) return;

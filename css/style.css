@@ -2091,3 +2091,548 @@ svg {
     line-height: 1.38;
   }
 }
+
+/* ============================================================================
+   2026 MODERN EDITORIAL & BENTO DESIGN SYSTEM OVERHAUL
+   Inspired by DesignRush Best Modern Website Designs (2026):
+   - Modular Bento Grids & Clean Whitespace
+   - Expressive Fluid Typography & High Contrast Hierarchy
+   - Frosted Glass Navigation & Purposeful Micro-Interactions
+   - Conversion-Focused Contextual Exercise CTAs
+   ============================================================================ */
+
+:root {
+  --bg-main: #f4f6fb;
+  --bg-card: #ffffff;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --text-main: #0b1120;
+  --text-muted: #526075;
+  --radius-bento: 22px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-bento: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -12px rgba(15, 23, 42, 0.08);
+  --shadow-bento-hover: 0 6px 16px -4px rgba(37, 99, 235, 0.14), 0 18px 36px -14px rgba(15, 23, 42, 0.14);
+}
+
+body {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.07) 0px, transparent 48%),
+    radial-gradient(at 92% 6%, rgba(14, 165, 233, 0.07) 0px, transparent 44%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Frosted Glass Floating Header (2026 Standard) */
+.app-header {
+  background: rgba(11, 15, 28, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.18);
+  padding: 12px 20px;
+}
+
+.app-title-group h1 {
+  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.app-title-group .subtitle {
+  font-size: 0.8rem;
+  color: rgba(203, 213, 225, 0.82);
+  font-weight: 400;
+}
+
+/* Refined Glass Navigation Pills */
+.top-nav-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-nav-inner {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.top-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-pill {
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.nav-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-pill.active {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  color: #ffffff;
+  border-color: rgba(165, 180, 252, 0.45);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.42);
+}
+
+/* Smooth Entrance Animation for Views */
+@keyframes viewFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-section.active {
+  animation: viewFadeUp 0.32s var(--ease-spring) both;
+}
+
+/* 2026 Editorial Hero on Home */
+.home-container {
+  max-width: 1180px;
+  margin: 26px auto 40px;
+  padding: 0 20px;
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  margin-bottom: 24px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.34), transparent 46%),
+    radial-gradient(circle at 12% 95%, rgba(168, 85, 247, 0.28), transparent 48%),
+    linear-gradient(135deg, #0b1120 0%, #1e1b4b 54%, #1d4ed8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.45);
+}
+
+.home-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e0e7ff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.home-hero h2 {
+  font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+}
+
+.home-hero-lead {
+  font-size: clamp(0.88rem, 1.4vw, 1rem);
+  color: rgba(226, 232, 240, 0.9);
+  max-width: 640px;
+  line-height: 1.65;
+  margin: 0 0 18px 0;
+}
+
+.home-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Home Filter Bar (Semester Tabs + Instant Search) */
+.home-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: var(--shadow-bento);
+}
+
+.home-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-tab-btn {
+  padding: 7px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s var(--ease-spring);
+}
+
+.home-tab-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.home-tab-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.home-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.home-search-input {
+  width: 100%;
+  padding: 8px 14px 8px 36px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  background: #f8fafc !important;
+  font-size: 0.85rem !important;
+  color: #0f172a !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-search-input:focus {
+  background: #ffffff !important;
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}
+
+.home-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.88rem;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* Clean Editorial Semester Headings */
+.semester-section {
+  margin-bottom: 30px;
+}
+
+.semester-heading {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0;
+  padding: 0 0 10px 0;
+  margin: 0 0 16px 0;
+  color: #0b1120;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.semester-heading::after {
+  content: 'FOUNDATION';
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.semester-heading.sem2::after {
+  content: 'ADVANCED';
+  color: #7c3aed;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+/* 2026 Bento Menu Cards Grid */
+.menu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+}
+
+.menu-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-bento);
+  transition: transform 0.24s var(--ease-spring), box-shadow 0.24s var(--ease-spring), border-color 0.24s ease;
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-bento-hover);
+  border-color: rgba(79, 70, 229, 0.28);
+}
+
+.menu-card:hover::before {
+  opacity: 1;
+}
+
+.menu-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.menu-card h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.menu-card-cta {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+}
+
+.menu-card:hover .menu-card-cta {
+  transform: translateX(3px);
+  filter: brightness(1.06);
+}
+
+/* Lesson Page Bento Cards */
+.lab-container {
+  max-width: 1120px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-bento);
+  box-shadow: var(--shadow-bento);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  transition: box-shadow 0.2s ease;
+}
+
+.card-title {
+  font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0b1120;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+/* Modern Tactile Buttons */
+.btn {
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.42);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
+  box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.5);
+}
+
+.btn-outline {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.btn-outline:hover {
+  background: #f8fafc;
+  border-color: #6366f1;
+  color: #4338ca;
+}
+
+/* Conversion-Focused Exercise CTA Banner */
+.question-banner {
+  border-radius: 18px;
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+.question-banner-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #0b1120;
+}
+
+/* Editorial Tables */
+.theory-table-wrap {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow-x: auto;
+}
+
+.theory-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.theory-table th {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.theory-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  transition: background 0.14s ease;
+}
+
+.theory-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+/* Elevated Bottom Navigation Card */
+.topic-bottom-card {
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-bento);
+  padding: 18px 20px;
+}
+
+.tbn-pill.active {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.32);
+}
+
+/* Mobile Polish (360px Zero-Overflow Guaranteed) */
+@media (max-width: 768px) {
+  .home-container {
+    margin: 14px auto 28px;
+    padding: 0 12px;
+  }
+
+  .home-hero {
+    border-radius: 22px;
+    padding: 20px 18px;
+  }
+
+  .home-toolbar {
+    padding: 10px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  .home-filter-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .home-tab-btn {
+    flex: 1 1 0;
+    padding: 6px 6px;
+    font-size: 0.74rem;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 9px;
+  }
+
+  .home-search-wrap {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .card {
+    border-radius: 18px;
+    padding: 16px;
+  }
+}

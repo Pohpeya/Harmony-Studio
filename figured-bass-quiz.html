@@ -16,6 +16,11 @@
     body {
       font-family: 'Noto Sans Thai', 'Inter', sans-serif;
       touch-action: manipulation; /* ป้องกันการซูมเวลาแตะปุ่มรัวๆ บนมือถือ */
+      background-color: #f4f6fb;
+      background-image:
+        radial-gradient(at 12% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
+        radial-gradient(at 92% 10%, rgba(14, 165, 233, 0.08) 0px, transparent 44%);
+      -webkit-font-smoothing: antialiased;
     }
     /* ปรับแต่ง Canvas/SVG ของ VexFlow ให้ยืดหยุ่นและพอดีกับความสูงหน้าจอมือถือ */
     #staff-container svg {
@@ -43,8 +48,8 @@
 </head>
 <body class="bg-slate-100 text-slate-800 h-[100dvh] lg:min-h-screen lg:h-auto flex flex-col overflow-hidden lg:overflow-auto select-none">
 
-  <!-- Slim Top Bar (Mobile-First Ultra-Compact Header) -->
-  <header class="bg-white border-b border-slate-200 shrink-0 z-20 px-3 py-2 lg:py-3.5 shadow-xs">
+  <!-- Slim Frosted Glass Top Bar (2026 Mobile-First Header) -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 shrink-0 z-20 px-3 py-2 lg:py-3.5 shadow-xs">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <a href="index.html#figuredbass" title="กลับหน้าบทเรียน Figured Bass"
