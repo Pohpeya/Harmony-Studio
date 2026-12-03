@@ -312,11 +312,11 @@ const AdvancedTheoryPages = {
               const name = Theory.formatPitchClass(note);
               const isRaised = name.includes('♯') && !keyBase.name.includes('♯');
               const boxBg = c.highlighted ? 'background:#f0fdf4;' : '';
-              return `<td style="text-align:center; font-weight:700; font-size:0.95rem; ${boxBg} color:${isRaised ? '#dc2626' : '#0f172a'};">${name}</td>`;
+              return `<td style="text-align:center; font-weight:700; font-size:0.84rem; white-space:nowrap; ${boxBg} color:${isRaised ? '#dc2626' : '#0f172a'};">${name}</td>`;
             }).join('') + `</tr>`;
         }
-        const footRow = `<tr><td style="font-size:0.75rem; color:#64748b; text-align:center;">คอร์ด</td>` +
-          cols.map(c => `<td style="text-align:center; font-size:0.82rem; font-weight:700; color:${accent}; ${c.highlighted ? 'background:#dcfce7;' : ''}">↓<br>${c.ch.symbol}</td>`).join('') + `</tr>`;
+        const footRow = `<tr><td style="font-size:0.72rem; color:#64748b; text-align:center; white-space:nowrap;">คอร์ด</td>` +
+          cols.map(c => `<td class="stack-chord-cell" style="text-align:center; font-size:0.72rem; font-weight:700; white-space:nowrap; color:${accent}; ${c.highlighted ? 'background:#dcfce7;' : ''}"><span style="display:block; font-size:0.68rem; line-height:1;">↓</span><span style="display:inline-block; white-space:nowrap; letter-spacing:-0.02em;">${c.ch.symbol}</span></td>`).join('') + `</tr>`;
 
         return `
           <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
@@ -334,9 +334,9 @@ const AdvancedTheoryPages = {
         const cols = [0, 1, 2, 3, 4, 5, 6].map(d => {
           const ch = this.getDiatonicChordFromScale(scale, d, is7th);
           const isRare = rareSet.includes(d);
-          return `<td style="text-align:center; padding:8px 6px;">
-            <strong style="color:#0f172a;">${ch.symbol}</strong>
-            ${isRare ? '<div style="margin-top:3px;"><span style="background:#e2e8f0; color:#475569; font-size:0.7rem; padding:1px 6px; border-radius:4px;">rare</span></div>' : ''}
+          return `<td style="text-align:center; padding:8px 6px; white-space:nowrap;">
+            <strong style="color:#0f172a; font-size:0.82rem; white-space:nowrap;">${ch.symbol}</strong>
+            ${isRare ? '<div style="margin-top:3px;"><span style="background:#e2e8f0; color:#475569; font-size:0.68rem; padding:1px 6px; border-radius:4px;">rare</span></div>' : ''}
           </td>`;
         }).join('');
         return `<tr><td style="font-weight:700; color:${accent}; white-space:nowrap;">${title}</td>${cols}</tr>`;
