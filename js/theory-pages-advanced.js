@@ -303,26 +303,38 @@ const AdvancedTheoryPages = {
           return { ch, highlighted, isOct: d === 7 };
         });
         const rowsCount = is7th ? 4 : 3;
-        const rowLabels = is7th ? ['1', '3', '5', '7'] : ['1', '3', '5'];
+        const rowLabels = is7th ? ['7th', '5th', '3rd', '1st'].reverse() : ['1st', '3rd', '5th'];
         let rowsHtml = '';
         for (let r = 0; r < rowsCount; r++) {
-          rowsHtml += `<tr><td style="font-weight:700; color:#64748b; text-align:center;">${rowLabels[r]}</td>` +
+          rowsHtml += `<tr><td class="ms-rail-cell">${rowLabels[r]}</td>` +
             cols.map(c => {
               const note = c.ch.notes[r];
               const name = Theory.formatPitchClass(note);
               const isRaised = name.includes('♯') && !keyBase.name.includes('♯');
-              const boxBg = c.highlighted ? 'background:#f0fdf4;' : '';
-              return `<td style="text-align:center; font-weight:700; font-size:0.84rem; white-space:nowrap; ${boxBg} color:${isRaised ? '#dc2626' : '#0f172a'};">${name}</td>`;
+              const cls = ['ms-note-cell', c.highlighted ? 'is-alt' : '', isRaised ? 'is-raised' : ''].filter(Boolean).join(' ');
+              return `<td class="${cls}">${name}</td>`;
             }).join('') + `</tr>`;
         }
-        const footRow = `<tr><td style="font-size:0.72rem; color:#64748b; text-align:center; white-space:nowrap;">คอร์ด</td>` +
-          cols.map(c => `<td class="stack-chord-cell" style="text-align:center; font-size:0.72rem; font-weight:700; white-space:nowrap; color:${accent}; ${c.highlighted ? 'background:#dcfce7;' : ''}"><span style="display:block; font-size:0.68rem; line-height:1;">↓</span><span style="display:inline-block; white-space:nowrap; letter-spacing:-0.02em;">${c.ch.symbol}</span></td>`).join('') + `</tr>`;
+        const footRow = `<tr><td class="ms-rail-cell">คอร์ด</td>` +
+          cols.map(c => `<td class="stack-chord-cell"><span class="ms-chord-pill ${c.highlighted ? 'is-alt' : ''}">${c.ch.symbol}</span></td>`).join('') + `</tr>`;
+
+        const badgeCls = is7th ? 'is-7th' : 'is-triad';
+        const badgeText = is7th ? '7th · 4 เสียง' : 'Triad · 3 เสียง';
 
         return `
-          <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
-            <strong style="color:${accent}; font-size:0.9rem;">📐 ตารางซ้อนคู่ 3 (Chord Stacking): ${title} ในคีย์ ${keyBase.name}</strong>
-            <div class="theory-table-wrap" style="margin-top:8px;">
-              <table class="theory-table stack-table">
+          <div class="ms-matrix-card">
+            <div class="ms-matrix-head">
+              <div class="ms-matrix-title-wrap">
+                <span class="ms-matrix-dot" style="background:${accent};"></span>
+                <div>
+                  <div class="ms-matrix-title">${title}</div>
+                  <div class="ms-matrix-key">คีย์ ${keyBase.name}</div>
+                </div>
+              </div>
+              <span class="ms-matrix-badge ${badgeCls}">${badgeText}</span>
+            </div>
+            <div class="ms-matrix-scroll">
+              <table class="ms-matrix-table">
                 <tbody>${rowsHtml}${footRow}</tbody>
               </table>
             </div>
@@ -334,12 +346,12 @@ const AdvancedTheoryPages = {
         const cols = [0, 1, 2, 3, 4, 5, 6].map(d => {
           const ch = this.getDiatonicChordFromScale(scale, d, is7th);
           const isRare = rareSet.includes(d);
-          return `<td style="text-align:center; padding:8px 6px; white-space:nowrap;">
-            <strong style="color:#0f172a; font-size:0.82rem; white-space:nowrap;">${ch.symbol}</strong>
-            ${isRare ? '<div style="margin-top:3px;"><span style="background:#e2e8f0; color:#475569; font-size:0.68rem; padding:1px 6px; border-radius:4px;">rare</span></div>' : ''}
+          return `<td style="text-align:center; padding:10px 6px; white-space:nowrap;">
+            <span style="display:inline-block; padding:3px 9px; border-radius:999px; background:${isRare ? '#f4f4f5' : '#fafafa'}; border:1px solid ${isRare ? '#e4e4e7' : '#d4d4d8'}; color:${isRare ? '#71717a' : '#0a0a0a'}; font-weight:800; font-size:0.8rem; white-space:nowrap;">${ch.symbol}</span>
+            ${isRare ? '<div style="margin-top:4px;"><span style="background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; font-size:0.65rem; font-weight:700; padding:1px 6px; border-radius:999px;">rare</span></div>' : ''}
           </td>`;
         }).join('');
-        return `<tr><td style="font-weight:700; color:${accent}; white-space:nowrap;">${title}</td>${cols}</tr>`;
+        return `<tr><td style="font-weight:800; color:${accent}; white-space:nowrap; font-size:0.84rem;">${title}</td>${cols}</tr>`;
       };
 
       const natSyms = [0,1,2,3,4,5,6].map(d => this.getDiatonicChordFromScale(natScale, d, false).symbol);
@@ -349,54 +361,65 @@ const AdvancedTheoryPages = {
       const romanTriad = ['i', 'ii°', 'III / III+', 'iv', 'v / V', 'VI / vi°', 'VII / vii°'];
       diaWrap.innerHTML = `
         <div class="stack-matrix-grid">
-          ${renderStackMatrix('Natural Minor (Triad)', natScale, false, '#0369a1')}
-          ${renderStackMatrix('Harmonic Minor (Triad)', harScale, false, '#7c3aed')}
-          ${renderStackMatrix('Harmonic Minor (7th Chord)', harScale, true, '#be185d')}
-          ${renderStackMatrix('Melodic Minor (7th Chord)', melScale, true, '#0f766e')}
+          ${renderStackMatrix('Natural Minor', natScale, false, '#0284c7')}
+          ${renderStackMatrix('Natural Minor', natScale, true, '#0369a1')}
+          ${renderStackMatrix('Harmonic Minor', harScale, false, '#7c3aed')}
+          ${renderStackMatrix('Harmonic Minor', harScale, true, '#be185d')}
+          ${renderStackMatrix('Melodic Minor', melScale, false, '#059669')}
+          ${renderStackMatrix('Melodic Minor', melScale, true, '#0f766e')}
         </div>
 
-        <div style="margin-bottom:14px;">
-          <strong style="font-size:0.9rem; color:#1e293b;">เทียบ Diatonic Triad &amp; Rare Chords ใน ${keyBase.name}:</strong>
-          <div class="theory-table-wrap" style="margin-top:6px;">
+        <div class="ms-summary-card">
+          <div class="ms-summary-title">
+            <span>เทียบ Diatonic Triad &amp; Rare Chords ใน ${keyBase.name}</span>
+            <span style="font-size:0.72rem; font-weight:700; color:#71717a; background:#f4f4f5; padding:3px 10px; border-radius:999px;">TRIAD COMPARISON</span>
+          </div>
+          <div class="theory-table-wrap">
             <table class="theory-table">
               <thead><tr><th>Scale</th>${romanTriad.map(r => `<th style="text-align:center;">${r}</th>`).join('')}</tr></thead>
               <tbody>
-                ${buildRow('Natural', natScale, false, [4, 6], '#0369a1')}
+                ${buildRow('Natural', natScale, false, [4, 6], '#0284c7')}
                 ${buildRow('Harmonic', harScale, false, [2], '#7c3aed')}
-                ${buildRow('Melodic', melScale, false, [1, 2, 3, 5], '#0f766e')}
+                ${buildRow('Melodic', melScale, false, [1, 2, 3, 5], '#059669')}
               </tbody>
             </table>
           </div>
         </div>
 
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
-          <strong style="color:#0f172a; font-size:0.92rem;">📌 ตารางคัดคอร์ดที่ใช้งานจริงบ่อยที่สุด (Most Commonly Used Chords in ${keyBase.name}):</strong>
-          <div class="theory-table-wrap" style="margin-top:8px;">
+        <div class="ms-summary-card" style="background:#fafafa;">
+          <div class="ms-summary-title">
+            <span>📌 ตารางคัดคอร์ดที่ใช้งานจริงบ่อยที่สุด (Most Commonly Used Chords in ${keyBase.name})</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#ea580c; background:#fff7ed; border:1px solid #fed7aa; padding:3px 10px; border-radius:999px;">ESSENTIAL</span>
+          </div>
+          <div class="theory-table-wrap">
             <table class="theory-table">
               <thead>
                 <tr><th>ลำดับขั้น</th><th>i</th><th>ii°</th><th>III</th><th>iv</th><th>V / v</th><th>VI</th><th>vii°</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>Natural</strong></td><td>${natSyms[0]}</td><td>${natSyms[1]}</td><td><strong>${natSyms[2]}</strong></td><td>${natSyms[3]}</td><td style="color:#94a3b8;">${natSyms[4]} (rare)</td><td><strong>${natSyms[5]}</strong></td><td style="color:#94a3b8;">${natSyms[6]} (rare)</td></tr>
-                <tr><td><strong>Harmonic</strong></td><td>${harSyms[0]}</td><td>${harSyms[1]}</td><td style="color:#94a3b8;">${harSyms[2]} (rare)</td><td>${harSyms[3]}</td><td><strong>${harSyms[4]}</strong></td><td>${harSyms[5]}</td><td><strong>${harSyms[6]}</strong></td></tr>
-                <tr style="background:#dcfce7;"><td><strong style="color:#15803d;">นิยมใช้จริง ⟹</strong></td>${commonSyms.map(s => `<td style="text-align:center; font-weight:800; color:#14532d;">${s}</td>`).join('')}</tr>
+                <tr><td><strong>Natural</strong></td><td>${natSyms[0]}</td><td>${natSyms[1]}</td><td><strong>${natSyms[2]}</strong></td><td>${natSyms[3]}</td><td style="color:#a1a1aa;">${natSyms[4]} (rare)</td><td><strong>${natSyms[5]}</strong></td><td style="color:#a1a1aa;">${natSyms[6]} (rare)</td></tr>
+                <tr><td><strong>Harmonic</strong></td><td>${harSyms[0]}</td><td>${harSyms[1]}</td><td style="color:#a1a1aa;">${harSyms[2]} (rare)</td><td>${harSyms[3]}</td><td><strong>${harSyms[4]}</strong></td><td>${harSyms[5]}</td><td><strong>${harSyms[6]}</strong></td></tr>
+                <tr style="background:#fff7ed;"><td><strong style="color:#ea580c; white-space:nowrap;">นิยมใช้จริง ⟹</strong></td>${commonSyms.map(s => `<td style="text-align:center; white-space:nowrap;"><span style="display:inline-block; padding:3px 9px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-weight:800; font-size:0.78rem;">${s}</span></td>`).join('')}</tr>
               </tbody>
             </table>
           </div>
-          <div style="font-size:0.82rem; color:#475569; margin-top:8px;">
+          <div style="font-size:0.82rem; color:#52525b; margin-top:10px;">
             💡 <strong>rare</strong> = พบน้อย (ไม่ผิดกฎ แค่ต้องรู้อ้างอิง เช่น ใช้ <strong>${natSyms[4]}</strong> ใน ${keyBase.name} = ยืมจาก Natural minor)
           </div>
         </div>
 
-        <div>
-          <strong style="font-size:0.9rem; color:#1e293b;">ตาราง Diatonic 7th Chord ในคีย์ ${keyBase.name}:</strong>
-          <div class="theory-table-wrap" style="margin-top:6px;">
+        <div class="ms-summary-card">
+          <div class="ms-summary-title">
+            <span>ตาราง Diatonic 7th Chord ในคีย์ ${keyBase.name}</span>
+            <span style="font-size:0.72rem; font-weight:700; color:#71717a; background:#f4f4f5; padding:3px 10px; border-radius:999px;">7TH CHORDS</span>
+          </div>
+          <div class="theory-table-wrap">
             <table class="theory-table">
               <thead><tr><th>Scale</th>${['1', '2', '3', '4', '5', '6', '7'].map(r => `<th style="text-align:center;">ขั้นที่ ${r}</th>`).join('')}</tr></thead>
               <tbody>
-                ${buildRow('Natural (7th)', natScale, true, [], '#0369a1')}
+                ${buildRow('Natural (7th)', natScale, true, [], '#0284c7')}
                 ${buildRow('Harmonic (7th)', harScale, true, [], '#7c3aed')}
-                ${buildRow('Melodic (7th)', melScale, true, [], '#0f766e')}
+                ${buildRow('Melodic (7th)', melScale, true, [], '#05966e')}
               </tbody>
             </table>
           </div>

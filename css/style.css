@@ -3410,3 +3410,169 @@ button[onclick*="Play"].btn-success:hover,
     font-size: 1.5rem;
   }
 }
+
+/* ============================================================================
+   7. MINOR SCALE MODERN EDITORIAL MATRIX CARDS (ALL 6 CHORD STACKING TABLES)
+   ============================================================================ */
+.ms-matrix-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-editorial);
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #ececef;
+}
+
+.ms-matrix-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ms-matrix-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ms-matrix-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0a0a0a;
+  letter-spacing: -0.015em;
+}
+
+.ms-matrix-key {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.ms-matrix-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ms-matrix-badge.is-triad {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.ms-matrix-badge.is-7th {
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+}
+
+.ms-matrix-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 8px 12px;
+}
+
+.ms-matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px 0;
+  table-layout: auto;
+}
+
+.ms-matrix-table td {
+  padding: 6px 2px;
+  text-align: center;
+  border: none !important;
+  border-bottom: 1px solid #f4f4f5 !important;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ms-matrix-table tr:last-child td {
+  border-bottom: none !important;
+  padding-top: 9px;
+  padding-bottom: 2px;
+}
+
+.ms-rail-cell {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #a1a1aa;
+  text-align: center;
+  padding-right: 6px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-note-cell {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #18181b;
+  border-radius: 6px;
+}
+
+.ms-note-cell.is-alt {
+  background: #f8fafc;
+}
+
+.ms-note-cell.is-raised {
+  color: #ea580c;
+  font-weight: 800;
+}
+
+.ms-chord-pill {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  background: #f4f4f5;
+  color: #0a0a0a;
+  border: 1px solid #e4e4e7;
+}
+
+.ms-chord-pill.is-alt {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+
+.ms-summary-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-editorial);
+}
+
+.ms-summary-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0a0a0a;
+}
