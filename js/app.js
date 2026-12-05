@@ -1137,7 +1137,7 @@ window.partWritingLesson = {
       const mCount = demo.measures.length;
       const mW = mCount === 3 ? 210 : 265;
       const W = 45 + mCount * mW + 15;
-      const H = 225;
+      const H = 260;
 
       const renderer = new VF.Renderer(el, VF.Renderer.Backends.SVG);
       renderer.resize(W, H);
@@ -1147,7 +1147,7 @@ window.partWritingLesson = {
         const x = 28 + idx * mW;
         const w = mW;
         const tStave = new VF.Stave(x, 26, w);
-        const bStave = new VF.Stave(x, 114, w);
+        const bStave = new VF.Stave(x, 148, w);
         if (idx === 0) {
           tStave.addClef('treble');
           bStave.addClef('bass');
@@ -1196,7 +1196,7 @@ window.partWritingLesson = {
           }
           ctx.font = 'bold 14px Georgia, "Times New Roman", serif';
           ctx.fillStyle = '#0a0a0a';
-          ctx.fillText(p.roman, nx, 210);
+          ctx.fillText(p.roman, nx, 244);
           ctx.restore();
         });
       });
