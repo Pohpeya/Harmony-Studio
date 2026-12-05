@@ -1167,17 +1167,26 @@ window.partWritingLesson = {
           new VF.StaveConnector(tStave, bStave).setType(VF.StaveConnector.type.BOLD_DOUBLE_RIGHT).setContext(ctx).draw();
         }
 
-        const tNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'treble', keys: p.t, duration: 'h' }));
-        const bNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'bass', keys: p.b, duration: 'h' }));
+        const sNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'treble', keys: [p.t[1]], duration: 'h', stem_direction: 1 }));
+        const aNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'treble', keys: [p.t[0]], duration: 'h', stem_direction: -1 }));
+        const tNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'bass', keys: [p.b[1]], duration: 'h', stem_direction: 1 }));
+        const bNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'bass', keys: [p.b[0]], duration: 'h', stem_direction: -1 }));
 
+        const vS = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(sNotes);
+        const vA = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(aNotes);
         const vT = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(tNotes);
         const vB = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(bNotes);
-        new VF.Formatter().joinVoices([vT]).joinVoices([vB]).format([vT, vB], w - (idx === 0 ? 55 : 28));
-        vT.draw(ctx, tStave);
+        new VF.Formatter()
+          .joinVoices([vS, vA])
+          .joinVoices([vT, vB])
+          .format([vS, vA, vT, vB], w - (idx === 0 ? 58 : 30));
+        vS.draw(ctx, tStave);
+        vA.draw(ctx, tStave);
+        vT.draw(ctx, bStave);
         vB.draw(ctx, bStave);
 
         m.pairs.forEach((p, pi) => {
-          const nx = tNotes[pi].getAbsoluteX() + 7;
+          const nx = sNotes[pi].getAbsoluteX() + 7;
           ctx.save();
           ctx.textAlign = 'center';
           if (p.top) {
@@ -1207,17 +1216,23 @@ window.partWritingLesson = {
   playDemo(key) {
     const demo = this.demos[key];
     if (!demo || !demo.midiSeq) return;
-    if (window.harmonyApp && window.harmonyApp.audio) {
+    const audio = window.harmonyApp && window.harmonyApp.audio;
+    if (audio && typeof audio.initContext === 'function' && typeof audio.synthVoice === 'function') {
+      audio.initContext();
+      const baseTime = audio.ctx.currentTime + 0.04;
       let t = 0;
       demo.midiSeq.forEach(step => {
-        window.harmonyApp.audio.playNotes(step.notes, t, step.dur);
-        t += step.dur + 0.05;
+        step.notes.forEach((m, idx) => {
+          const gain = idx === 3 ? 0.24 : idx === 0 ? 0.24 : 0.18;
+          audio.synthVoice(audio.midiToFreq(m), baseTime + t + idx * 0.004, step.dur, gain);
+        });
+        t += step.dur + 0.06;
       });
     } else if (window.chromPredomPage) {
       let t = 0;
       demo.midiSeq.forEach(step => {
         step.notes.forEach(m => window.chromPredomPage.playSingleTone(m, t, step.dur));
-        t += step.dur + 0.05;
+        t += step.dur + 0.06;
       });
     }
   }
