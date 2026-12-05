@@ -295,7 +295,7 @@ const AdvancedTheoryPages = {
       const harScale = this.getMinorScaleDegrees(keyBase, 'harmonic');
       const melScale = this.getMinorScaleDegrees(keyBase, 'melodic');
 
-      const renderStackMatrix = (title, scale, is7th, accent) => {
+      const renderStackMatrix = (title, scale, is7th, accent, themeCls) => {
         const heads = [0, 1, 2, 3, 4, 5, 6, 7];
         const cols = heads.map(d => {
           const ch = this.getDiatonicChordFromScale(scale, d, is7th);
@@ -322,7 +322,7 @@ const AdvancedTheoryPages = {
         const badgeText = is7th ? '7th · 4 เสียง' : 'Triad · 3 เสียง';
 
         return `
-          <div class="ms-matrix-card">
+          <div class="ms-matrix-card ${themeCls || ''}">
             <div class="ms-matrix-head">
               <div class="ms-matrix-title-wrap">
                 <span class="ms-matrix-dot" style="background:${accent};"></span>
@@ -342,16 +342,16 @@ const AdvancedTheoryPages = {
         `;
       };
 
-      const buildRow = (title, scale, is7th, rareSet, accent) => {
+      const buildRow = (title, scale, is7th, rareSet, accent, rowCls) => {
         const cols = [0, 1, 2, 3, 4, 5, 6].map(d => {
           const ch = this.getDiatonicChordFromScale(scale, d, is7th);
           const isRare = rareSet.includes(d);
           return `<td style="text-align:center; padding:10px 6px; white-space:nowrap;">
-            <span style="display:inline-block; padding:3px 9px; border-radius:999px; background:${isRare ? '#f4f4f5' : '#fafafa'}; border:1px solid ${isRare ? '#e4e4e7' : '#d4d4d8'}; color:${isRare ? '#71717a' : '#0a0a0a'}; font-weight:800; font-size:0.8rem; white-space:nowrap;">${ch.symbol}</span>
+            <span style="display:inline-block; padding:3px 9px; border-radius:999px; background:${isRare ? '#f4f4f5' : '#ffffff'}; border:1px solid ${isRare ? '#e4e4e7' : '#d4d4d8'}; color:${isRare ? '#71717a' : '#0a0a0a'}; font-weight:800; font-size:0.8rem; white-space:nowrap;">${ch.symbol}</span>
             ${isRare ? '<div style="margin-top:4px;"><span style="background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; font-size:0.65rem; font-weight:700; padding:1px 6px; border-radius:999px;">rare</span></div>' : ''}
           </td>`;
         }).join('');
-        return `<tr><td style="font-weight:800; color:${accent}; white-space:nowrap; font-size:0.84rem;">${title}</td>${cols}</tr>`;
+        return `<tr class="${rowCls || ''}"><td style="font-weight:800; color:${accent}; white-space:nowrap; font-size:0.84rem;">${title}</td>${cols}</tr>`;
       };
 
       const natSyms = [0,1,2,3,4,5,6].map(d => this.getDiatonicChordFromScale(natScale, d, false).symbol);
@@ -361,12 +361,12 @@ const AdvancedTheoryPages = {
       const romanTriad = ['i', 'ii°', 'III / III+', 'iv', 'v / V', 'VI / vi°', 'VII / vii°'];
       diaWrap.innerHTML = `
         <div class="stack-matrix-grid">
-          ${renderStackMatrix('Natural Minor', natScale, false, '#0284c7')}
-          ${renderStackMatrix('Natural Minor', natScale, true, '#0369a1')}
-          ${renderStackMatrix('Harmonic Minor', harScale, false, '#7c3aed')}
-          ${renderStackMatrix('Harmonic Minor', harScale, true, '#be185d')}
-          ${renderStackMatrix('Melodic Minor', melScale, false, '#059669')}
-          ${renderStackMatrix('Melodic Minor', melScale, true, '#0f766e')}
+          ${renderStackMatrix('Natural Minor', natScale, false, '#1d4ed8', 'ms-theme-natural')}
+          ${renderStackMatrix('Natural Minor', natScale, true, '#1d4ed8', 'ms-theme-natural')}
+          ${renderStackMatrix('Harmonic Minor', harScale, false, '#ea580c', 'ms-theme-harmonic')}
+          ${renderStackMatrix('Harmonic Minor', harScale, true, '#ea580c', 'ms-theme-harmonic')}
+          ${renderStackMatrix('Melodic Minor', melScale, false, '#059669', 'ms-theme-melodic')}
+          ${renderStackMatrix('Melodic Minor', melScale, true, '#059669', 'ms-theme-melodic')}
         </div>
 
         <div class="ms-summary-card">
@@ -378,9 +378,9 @@ const AdvancedTheoryPages = {
             <table class="theory-table">
               <thead><tr><th>Scale</th>${romanTriad.map(r => `<th style="text-align:center;">${r}</th>`).join('')}</tr></thead>
               <tbody>
-                ${buildRow('Natural', natScale, false, [4, 6], '#0284c7')}
-                ${buildRow('Harmonic', harScale, false, [2], '#7c3aed')}
-                ${buildRow('Melodic', melScale, false, [1, 2, 3, 5], '#059669')}
+                ${buildRow('Natural', natScale, false, [4, 6], '#1d4ed8', 'ms-row-natural')}
+                ${buildRow('Harmonic', harScale, false, [2], '#ea580c', 'ms-row-harmonic')}
+                ${buildRow('Melodic', melScale, false, [1, 2, 3, 5], '#059669', 'ms-row-melodic')}
               </tbody>
             </table>
           </div>
@@ -397,9 +397,9 @@ const AdvancedTheoryPages = {
                 <tr><th>ลำดับขั้น</th><th>i</th><th>ii°</th><th>III</th><th>iv</th><th>V / v</th><th>VI</th><th>vii°</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>Natural</strong></td><td>${natSyms[0]}</td><td>${natSyms[1]}</td><td><strong>${natSyms[2]}</strong></td><td>${natSyms[3]}</td><td style="color:#a1a1aa;">${natSyms[4]} (rare)</td><td><strong>${natSyms[5]}</strong></td><td style="color:#a1a1aa;">${natSyms[6]} (rare)</td></tr>
-                <tr><td><strong>Harmonic</strong></td><td>${harSyms[0]}</td><td>${harSyms[1]}</td><td style="color:#a1a1aa;">${harSyms[2]} (rare)</td><td>${harSyms[3]}</td><td><strong>${harSyms[4]}</strong></td><td>${harSyms[5]}</td><td><strong>${harSyms[6]}</strong></td></tr>
-                <tr style="background:#fff7ed;"><td><strong style="color:#ea580c; white-space:nowrap;">นิยมใช้จริง ⟹</strong></td>${commonSyms.map(s => `<td style="text-align:center; white-space:nowrap;"><span style="display:inline-block; padding:3px 9px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-weight:800; font-size:0.78rem;">${s}</span></td>`).join('')}</tr>
+                <tr class="ms-row-natural"><td><strong style="color:#1d4ed8;">Natural</strong></td><td>${natSyms[0]}</td><td>${natSyms[1]}</td><td><strong>${natSyms[2]}</strong></td><td>${natSyms[3]}</td><td style="color:#94a3b8;">${natSyms[4]} (rare)</td><td><strong>${natSyms[5]}</strong></td><td style="color:#94a3b8;">${natSyms[6]} (rare)</td></tr>
+                <tr class="ms-row-harmonic"><td><strong style="color:#ea580c;">Harmonic</strong></td><td>${harSyms[0]}</td><td>${harSyms[1]}</td><td style="color:#94a3b8;">${harSyms[2]} (rare)</td><td>${harSyms[3]}</td><td><strong>${harSyms[4]}</strong></td><td>${harSyms[5]}</td><td><strong>${harSyms[6]}</strong></td></tr>
+                <tr style="background:#ffffff;"><td><strong style="color:#0a0a0a; white-space:nowrap;">นิยมใช้จริง ⟹</strong></td>${commonSyms.map(s => `<td style="text-align:center; white-space:nowrap;"><span style="display:inline-block; padding:3px 9px; border-radius:999px; background:#0a0a0a; color:#ffffff; font-weight:800; font-size:0.78rem;">${s}</span></td>`).join('')}</tr>
               </tbody>
             </table>
           </div>
@@ -417,9 +417,9 @@ const AdvancedTheoryPages = {
             <table class="theory-table">
               <thead><tr><th>Scale</th>${['1', '2', '3', '4', '5', '6', '7'].map(r => `<th style="text-align:center;">ขั้นที่ ${r}</th>`).join('')}</tr></thead>
               <tbody>
-                ${buildRow('Natural (7th)', natScale, true, [], '#0284c7')}
-                ${buildRow('Harmonic (7th)', harScale, true, [], '#7c3aed')}
-                ${buildRow('Melodic (7th)', melScale, true, [], '#05966e')}
+                ${buildRow('Natural (7th)', natScale, true, [], '#1d4ed8', 'ms-row-natural')}
+                ${buildRow('Harmonic (7th)', harScale, true, [], '#ea580c', 'ms-row-harmonic')}
+                ${buildRow('Melodic (7th)', melScale, true, [], '#059669', 'ms-row-melodic')}
               </tbody>
             </table>
           </div>

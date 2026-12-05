@@ -3576,3 +3576,81 @@ button[onclick*="Play"].btn-success:hover,
   font-weight: 800;
   color: #0a0a0a;
 }
+
+/* 3 Distinct Editorial Color Themes for Natural / Harmonic / Melodic Minor */
+.ms-matrix-card.ms-theme-natural {
+  background: #f4f8ff;
+  border-color: #bfdbfe;
+}
+.ms-matrix-card.ms-theme-natural .ms-matrix-head {
+  background: #e8f1ff;
+  border-bottom-color: #cfe0ff;
+}
+.ms-matrix-card.ms-theme-natural .ms-note-cell.is-alt {
+  background: #e6effe;
+}
+.ms-matrix-card.ms-theme-natural .ms-chord-pill {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+.ms-matrix-card.ms-theme-natural .ms-chord-pill.is-alt {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.ms-matrix-card.ms-theme-harmonic {
+  background: #fff8f3;
+  border-color: #fed7aa;
+}
+.ms-matrix-card.ms-theme-harmonic .ms-matrix-head {
+  background: #ffefe3;
+  border-bottom-color: #fed7aa;
+}
+.ms-matrix-card.ms-theme-harmonic .ms-note-cell.is-alt {
+  background: #ffedd5;
+}
+.ms-matrix-card.ms-theme-harmonic .ms-chord-pill {
+  background: #ffffff;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+.ms-matrix-card.ms-theme-harmonic .ms-chord-pill.is-alt {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.ms-matrix-card.ms-theme-melodic {
+  background: #f2fbf7;
+  border-color: #a7f3d0;
+}
+.ms-matrix-card.ms-theme-melodic .ms-matrix-head {
+  background: #e4f8ee;
+  border-bottom-color: #a7f3d0;
+}
+.ms-matrix-card.ms-theme-melodic .ms-note-cell.is-alt {
+  background: #dcfce7;
+}
+.ms-matrix-card.ms-theme-melodic .ms-chord-pill {
+  background: #ffffff;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+.ms-matrix-card.ms-theme-melodic .ms-chord-pill.is-alt {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+/* Row Tints in Summary Comparison Tables */
+.theory-table tr.ms-row-natural td {
+  background: #f4f8ff !important;
+}
+.theory-table tr.ms-row-harmonic td {
+  background: #fff8f3 !important;
+}
+.theory-table tr.ms-row-melodic td {
+  background: #f2fbf7 !important;
+}
