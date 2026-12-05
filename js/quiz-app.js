@@ -766,11 +766,15 @@
   // 8. ROOT POSITION PART WRITING (12 คีย์, 10 ข้อ, โหมดเขียน 4 แนวบน VexFlow Grand Staff)
   function genPartWritingQuiz(count) {
     const progs = [
-      { d1: 0, r1: 'I',  d2: 3, r2: 'IV', badge: 'Bass 4th/5th (1 Common Tone)', hint: 'เก็บ Common Tone 1 ตัวไว้แนวเดิม อีก 2 แนวเดินขั้นคู่ 2' },
-      { d1: 0, r1: 'I',  d2: 4, r2: 'V',  badge: 'Bass 4th/5th (1 Common Tone)', hint: 'เก็บ Common Tone 1 ตัวไว้แนวเดิม อีก 2 แนวเดินขั้นคู่ 2' },
-      { d1: 0, r1: 'I',  d2: 5, r2: 'vi', badge: 'Bass 3rd/6th (2 Common Tones)', hint: 'เก็บ Common Tones ทั้ง 2 ตัวไว้แนวเดิม แนวที่เหลือขยับ 1 ขั้น' },
-      { d1: 3, r1: 'IV', d2: 4, r2: 'V',  badge: 'Bass 2nd (Contrary Motion)', hint: 'ไม่มี Common Tone ให้ทั้ง 3 แนวบนเคลื่อนสวนทางกับเบส' },
-      { d1: 4, r1: 'V',  d2: 0, r2: 'I',  badge: 'Authentic Cadence (V → I)', hint: 'คลี่คลาย Leading Tone ขึ้นหา Tonic และเก็บ Common Tone' }
+      { pwCase: 'repeat', d1: 0, r1: 'I',  d2: 0, r2: 'I',  badge: '1. Repeated Root (Triad)', hint: 'ซ้ำคอร์ดเดิม: ปรับเสียงบนเป็น Double Root หรือ (สำหรับคอร์ด I) 3rd + Triple Root (no 5)' },
+      { pwCase: '4th5th', d1: 0, r1: 'I',  d2: 3, r2: 'IV', badge: '2. Bass 4th/5th Apart (3 วิธี)', hint: 'ทำได้ 3 แบบ: ① Common Tone+Stepwise ② Similar Motion ≤3rd ③ Tertian Leap+Common+Step' },
+      { pwCase: '4th5th', d1: 0, r1: 'I',  d2: 4, r2: 'V',  badge: '2. Bass 4th/5th Apart (3 วิธี)', hint: 'ทำได้ 3 แบบ: ① Common Tone+Stepwise ② Similar Motion ≤3rd ③ Tertian Leap+Common+Step' },
+      { pwCase: '4th5th', d1: 4, r1: 'V',  d2: 0, r2: 'I',  badge: '2. Bass 4th/5th Apart (3 วิธี)', hint: 'ทำได้ 3 แบบ: ① Common Tone+Stepwise ② Similar Motion ≤3rd ③ Tertian Leap+Common+Step' },
+      { pwCase: '4th5th', d1: 1, r1: 'ii', d2: 4, r2: 'V',  badge: '2. Bass 4th/5th Apart (3 วิธี)', hint: 'ทำได้ 3 แบบ: ① Common Tone+Stepwise ② Similar Motion ≤3rd ③ Tertian Leap+Common+Step' },
+      { pwCase: '3rd6th', d1: 0, r1: 'I',  d2: 5, r2: 'vi', badge: '3. Bass 3rd/6th Apart (2 Common)', hint: 'เก็บ Common Tones ทั้ง 2 ตัวไว้แนวเดิม แนวที่เหลือเดิน Stepwise (ขั้นคู่ 2)' },
+      { pwCase: '3rd6th', d1: 0, r1: 'I',  d2: 2, r2: 'iii',badge: '3. Bass 3rd/6th Apart (2 Common)', hint: 'เก็บ Common Tones ทั้ง 2 ตัวไว้แนวเดิม แนวที่เหลือเดิน Stepwise (ขั้นคู่ 2)' },
+      { pwCase: '2nd7th', d1: 3, r1: 'IV', d2: 4, r2: 'V',  badge: '4. Bass 2nd/7th Apart (Contrary)', hint: 'เบสขึ้น → ทั้ง 3 แนวบนเคลื่อนลงสวนทางเบสสู่ Chord Tone ที่ใกล้ที่สุด' },
+      { pwCase: '2nd7th', d1: 5, r1: 'vi', d2: 4, r2: 'V',  badge: '4. Bass 2nd/7th Apart (Contrary)', hint: 'เบสลง → ทั้ง 3 แนวบนเคลื่อนขึ้นสวนทางเบสสู่ Chord Tone ที่ใกล้ที่สุด' }
     ];
     const keys = shuffle(ALL_12_MAJOR_KEYS);
     const out = [];
@@ -779,7 +783,29 @@
       const p = progs[i % progs.length];
       const scale = buildMajorScale(k, 4);
       const c1 = buildSATBChord(scale, p.d1, { roman: p.r1, bassTarget: 46 });
-      const c2Sol = buildSATBChord(scale, p.d2, { roman: p.r2, bassTarget: 45, tenorTarget: noteToMidi(c1.tenor), altoTarget: noteToMidi(c1.alto), sopranoTarget: noteToMidi(c1.soprano) });
+
+      let c2Sol;
+      if (p.pwCase === 'repeat') {
+        // ตัวอย่างเฉลยแบบ Re-voicing / Double Root
+        c2Sol = buildSATBChord(scale, p.d2, {
+          roman: p.r2,
+          bassTarget: noteToMidi(c1.bass),
+          tenorTarget: noteToMidi(c1.tenor) + 2,
+          altoTarget: noteToMidi(c1.alto) + 3,
+          sopranoTarget: noteToMidi(c1.soprano) + 4
+        });
+      } else {
+        c2Sol = buildSATBChord(scale, p.d2, {
+          roman: p.r2,
+          bassTarget: p.pwCase === '2nd7th'
+            ? (p.d2 > p.d1 ? noteToMidi(c1.bass) + 2 : noteToMidi(c1.bass) - 2)
+            : 45,
+          tenorTarget: noteToMidi(c1.tenor),
+          altoTarget: noteToMidi(c1.alto),
+          sopranoTarget: noteToMidi(c1.soprano)
+        });
+      }
+
       const c2Init = {
         roman: p.r2,
         bass: { ...c2Sol.bass },
@@ -790,12 +816,13 @@
       out.push({
         kind: 'write',
         writeMode: 'partwriting',
+        pwCase: p.pwCase,
         keyKey: k.keyKey,
         keyLabel: k.label,
         badge: p.badge,
         title: `ข้อที่ ${i + 1}: เชื่อมคอร์ด ${p.r1} → ${p.r2} ในคีย์ ${k.label}`,
-        subMobile: `คีย์ ${k.label} | ปรับ S, A, T ในคอร์ดที่ 2 (${p.r2})`,
-        desc: `${p.hint} (คีย์ ${k.label})`,
+        subMobile: `คีย์ ${k.label} | ปรับ S, A, T ในคอร์ด ${p.r2}`,
+        desc: `${p.hint} (Triad ล้วน • คีย์ ${k.label})`,
         c1,
         c2Sol,
         c2Init,
@@ -2336,10 +2363,12 @@
       const r = new StaffRenderer(container, { chordWidth: 135, colorCoded: true, showErrors: isSubmitted && !isViewingSolution });
       r.selectedChordIndex = isSubmitted ? -1 : 1;
       r.selectedVoice = voiceNames[selectedVoiceIdx] || 'soprano';
-      const analysis = (isSubmitted && !isViewingSolution && typeof HarmonyRules !== 'undefined')
-        ? HarmonyRules.analyze([q.c1, c2], q.keyKey)
+      const c1A = { ...q.c1, romanNumeral: q.c1.roman };
+      const c2A = { ...c2, romanNumeral: c2.roman };
+      const analysis = (isSubmitted && !isViewingSolution && typeof HarmonyRules !== 'undefined' && HarmonyRules.checkProgression)
+        ? HarmonyRules.checkProgression([c1A, c2A], q.keyKey)
         : null;
-      r.render([q.c1, c2], q.keyKey, analysis);
+      r.render([c1A, c2A], q.keyKey, analysis);
     }
   }
 
@@ -2624,23 +2653,94 @@
         ? `วิเคราะห์และเขียนโน้ตถูกต้อง! ${q.solutionNames}`
         : `เฉลยที่ถูกต้อง: ${q.solutionNames}`;
     } else if (q.writeMode === 'partwriting') {
-      const c2 = {
+      const c1Full = { ...q.c1, romanNumeral: q.c1.roman };
+      const c2Full = {
         roman: q.c2Sol.roman,
+        romanNumeral: q.c2Sol.roman,
         bass: q.c2Sol.bass,
         soprano: editableNotes[0],
         alto: editableNotes[1],
         tenor: editableNotes[2]
       };
-      if (typeof HarmonyRules !== 'undefined' && HarmonyRules.analyze) {
-        const res = HarmonyRules.analyze([q.c1, c2], q.keyKey);
-        const errs = (res && res.errors) ? res.errors : [];
-        isCorrect = errs.length === 0;
-        detail = isCorrect
-          ? 'ผ่านกฎการประสานเสียง 4 แนวครบทุกข้อ (ไม่เกิด Parallel 5th/8ve, Spacing และ Chord Tones ถูกต้อง)'
-          : `พบข้อควรแก้ไข: ${errs.slice(0, 2).map(e => e.title || e.message).join(' • ')}`;
+
+      const ruleErrs = [];
+      if (typeof HarmonyRules !== 'undefined' && HarmonyRules.checkProgression) {
+        const res = HarmonyRules.checkProgression([c1Full, c2Full], q.keyKey);
+        if (res && res.errors) {
+          res.errors.forEach(e => ruleErrs.push(e.title || e.message));
+        }
+      }
+
+      // ตรวจกฎ Root Position Part Writing ตามประเภทการเคลื่อนที่ของเบส (อ้างอิงสไลด์ 9 หน้า)
+      const dS = noteToMidi(c2Full.soprano) - noteToMidi(c1Full.soprano);
+      const dA = noteToMidi(c2Full.alto) - noteToMidi(c1Full.alto);
+      const dT = noteToMidi(c2Full.tenor) - noteToMidi(c1Full.tenor);
+      const dB = noteToMidi(c2Full.bass) - noteToMidi(c1Full.bass);
+      const upperMoves = [dS, dA, dT];
+      const absMoves = upperMoves.map(Math.abs);
+
+      let vlOk = true;
+      let vlMethodText = '';
+      let vlError = '';
+
+      if (q.pwCase === 'repeat') {
+        if (absMoves.some(d => d > 12)) {
+          vlOk = false;
+          vlError = 'แนวบนกระโดดเกิน 1 คู่แปดในการซ้ำคอร์ดเดิม';
+        } else {
+          vlMethodText = 'Repeated Root: จัดวางเสียง Triad (Double Root หรือ 3rd + Triple Root) ถูกต้อง';
+        }
+      } else if (q.pwCase === '4th5th') {
+        const stays = absMoves.filter(d => d === 0).length;
+        const steps = absMoves.filter(d => d >= 1 && d <= 2).length;
+        const tertianLeaps = absMoves.filter(d => d >= 3 && d <= 4).length;
+
+        const isMethod1 = (stays === 1 && steps === 2);
+        const allSameDir = (dS > 0 && dA > 0 && dT > 0) || (dS < 0 && dA < 0 && dT < 0);
+        const isMethod2 = allSameDir && absMoves.every(d => d <= 4);
+        const isMethod3 = (stays === 1 && steps === 1 && tertianLeaps === 1);
+
+        if (isMethod1) {
+          vlMethodText = 'ผ่านด้วยวิธีที่ 1: Common Tone (1 แนวค้าง) + Stepwise (2 แนวเดินขั้นคู่ 2)';
+        } else if (isMethod2) {
+          vlMethodText = 'ผ่านด้วยวิธีที่ 2: Similar Motion (3 แนวบนไปทางเดียวกัน กระโดดไม่เกินคู่ 3)';
+        } else if (isMethod3) {
+          vlMethodText = 'ผ่านด้วยวิธีที่ 3: Tertian Leap (กระโดดคู่ 3) + Common Tone + Stepwise';
+        } else {
+          vlOk = false;
+          vlError = 'เบสกระโดดคู่ 4/5 ต้องใช้ 1 ใน 3 วิธี: ① 1 Common Tone + 2 Stepwise ② ทั้ง 3 แนวบนไปทางเดียวกันไม่เกินคู่ 3 หรือ ③ Tertian Leap (คู่ 3) + Common Tone + Stepwise';
+        }
+      } else if (q.pwCase === '3rd6th') {
+        const stays = absMoves.filter(d => d === 0).length;
+        const steps = absMoves.filter(d => d >= 1 && d <= 2).length;
+        if (stays === 2 && steps === 1) {
+          vlMethodText = 'ผ่านกฎ Bass 3rd/6th Apart: เก็บ Common Tones 2 ตัว + อีก 1 แนวเดิน Stepwise';
+        } else {
+          vlOk = false;
+          vlError = 'เบสกระโดดคู่ 3/6 ต้องเก็บ Common Tones ทั้ง 2 ตัวไว้ในแนวเดิม และขยับแนวที่เหลือเพียง 1 ขั้น (Stepwise)';
+        }
+      } else if (q.pwCase === '2nd7th') {
+        const contrary = dB > 0
+          ? (dS < 0 && dA < 0 && dT < 0)
+          : (dS > 0 && dA > 0 && dT > 0);
+        const nearest = absMoves.every(d => d >= 1 && d <= 4);
+        if (contrary && nearest) {
+          vlMethodText = 'ผ่านกฎ Bass 2nd/7th Apart: ทั้ง 3 แนวบนเคลื่อนสวนทางเบสสู่ Chord Tone ที่ใกล้ที่สุด';
+        } else {
+          vlOk = false;
+          vlError = dB > 0
+            ? 'เบสขึ้นคู่ 2 ต้องให้ทั้ง 3 แนวบนเคลื่อนลงสวนทางเบสสู่ Chord Tone ที่ใกล้ที่สุด (ไม่กระโดดไกล)'
+            : 'เบสลงคู่ 2 ต้องให้ทั้ง 3 แนวบนเคลื่อนขึ้นสวนทางเบสสู่ Chord Tone ที่ใกล้ที่สุด (ไม่กระโดดไกล)';
+        }
+      }
+
+      isCorrect = ruleErrs.length === 0 && vlOk;
+      if (isCorrect) {
+        detail = `${vlMethodText} • ไม่มี Parallel 5th/8ve และ Spacing ถูกต้อง`;
       } else {
-        isCorrect = true;
-        detail = 'บันทึกคำตอบเรียบร้อยแล้ว';
+        const allErrs = [...ruleErrs];
+        if (!vlOk && vlError) allErrs.push(`❌ ${vlError}`);
+        detail = allErrs.slice(0, 2).join(' • ');
       }
     }
 

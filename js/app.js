@@ -830,8 +830,9 @@ window.switchAppView = function(viewName) {
   window.ensureLessonHero(viewName);
   window.renderTopicBottomNav(viewName);
 
-  if (viewName === 'partwriting' && window.harmonyApp) {
-    window.harmonyApp.checkHarmony(false);
+  if (viewName === 'partwriting') {
+    if (window.partWritingLesson) window.partWritingLesson.renderAll();
+    if (window.harmonyApp) window.harmonyApp.checkHarmony(false);
   } else if (viewName === 'chords' && window.chordLabChords) {
     window.chordLabChords.renderAll();
   } else if (viewName === 'inversions' && window.chordLabInversions) {
@@ -963,3 +964,261 @@ window.addEventListener('DOMContentLoaded', () => {
   const initialView = (hashView && document.getElementById(`view-${hashView}`)) ? hashView : 'home';
   window.switchAppView(initialView);
 });
+
+/* ============================================================================
+ * Root Position Part Writing — VexFlow Grand Staff Examples & Audio Demos
+ * ============================================================================ */
+window.partWritingLesson = {
+  demos: {
+    repeat: {
+      containerId: 'pw-ex-repeat',
+      measures: [
+        {
+          pairs: [
+            { t: ['e/4', 'c/5'], b: ['c/3', 'g/3'], roman: 'I', top: 'Double Root' },
+            { t: ['g/4', 'e/5'], b: ['c/3', 'c/4'], roman: 'I', top: 'Re-voiced' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['e/4', 'c/5'], b: ['c/3', 'g/3'], roman: 'I', top: 'Complete' },
+            { t: ['e/4', 'c/5'], b: ['c/3', 'c/4'], roman: 'I', top: 'Triple Root (no 5)' }
+          ]
+        }
+      ],
+      midiSeq: [
+        { notes: [48, 55, 64, 72], dur: 0.7 },
+        { notes: [48, 60, 67, 76], dur: 0.85 },
+        { notes: [48, 55, 64, 72], dur: 0.7 },
+        { notes: [48, 60, 64, 72], dur: 0.95 }
+      ]
+    },
+    m1: {
+      containerId: 'pw-ex-45-m1',
+      measures: [
+        {
+          pairs: [
+            { t: ['c/5', 'e/5'], b: ['c/3', 'g/3'], roman: 'I', top: '5th up' },
+            { t: ['b/4', 'd/5'], b: ['g/3', 'g/3'], roman: 'V', top: 'Common G' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['g/4', 'd/5'], b: ['g/3', 'b/3'], roman: 'V', top: '5th down' },
+            { t: ['g/4', 'e/5'], b: ['c/3', 'c/4'], roman: 'I', top: 'Common G' }
+          ]
+        }
+      ],
+      midiSeq: [
+        { notes: [48, 55, 72, 76], dur: 0.75 },
+        { notes: [55, 55, 71, 74], dur: 0.9 },
+        { notes: [55, 59, 67, 74], dur: 0.75 },
+        { notes: [48, 60, 67, 76], dur: 0.95 }
+      ]
+    },
+    m2: {
+      containerId: 'pw-ex-45-m2',
+      measures: [
+        {
+          pairs: [
+            { t: ['e/4', 'g/4'], b: ['c/3', 'c/4'], roman: 'I', top: '4 up' },
+            { t: ['c/4', 'f/4'], b: ['f/3', 'a/3'], roman: 'IV', top: 'All down ≤3rd' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['e/4', 'g/4'], b: ['c/3', 'c/4'], roman: 'I', top: '4 down' },
+            { t: ['g/4', 'b/4'], b: ['g/2', 'd/4'], roman: 'V', top: 'All up ≤3rd' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['d/4', 'g/4'], b: ['g/2', 'b/3'], roman: 'V', top: '4 up' },
+            { t: ['c/4', 'e/4'], b: ['c/3', 'g/3'], roman: 'I', top: 'B→G (inner)' }
+          ]
+        }
+      ],
+      midiSeq: [
+        { notes: [48, 60, 64, 67], dur: 0.65 },
+        { notes: [53, 57, 60, 65], dur: 0.75 },
+        { notes: [48, 60, 64, 67], dur: 0.65 },
+        { notes: [43, 62, 67, 71], dur: 0.75 },
+        { notes: [43, 59, 62, 67], dur: 0.65 },
+        { notes: [48, 55, 60, 64], dur: 0.9 }
+      ]
+    },
+    m3: {
+      containerId: 'pw-ex-45-m3',
+      measures: [
+        {
+          pairs: [
+            { t: ['e/4', 'g/4'], b: ['c/3', 'c/4'], roman: 'I', top: 'Close' },
+            { t: ['f/4', 'a/4'], b: ['f/3', 'c/4'], roman: 'IV (no 5)', top: 'Open • Leap' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['e/4', 'c/5'], b: ['c/3', 'g/3'], roman: 'I', top: 'Close' },
+            { t: ['d/4', 'b/4'], b: ['g/3', 'g/3'], roman: 'V', top: 'Open • Leap' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['d/4', 'b/4'], b: ['g/2', 'g/3'], roman: 'V', top: 'Close' },
+            { t: ['e/4', 'c/5'], b: ['c/3', 'g/3'], roman: 'I', top: 'Open • Leap' }
+          ]
+        }
+      ],
+      midiSeq: [
+        { notes: [48, 60, 64, 67], dur: 0.65 },
+        { notes: [53, 60, 65, 69], dur: 0.75 },
+        { notes: [48, 55, 64, 72], dur: 0.65 },
+        { notes: [55, 55, 62, 71], dur: 0.75 },
+        { notes: [43, 55, 62, 71], dur: 0.65 },
+        { notes: [48, 55, 64, 72], dur: 0.9 }
+      ]
+    },
+    '3rd6th': {
+      containerId: 'pw-ex-36',
+      measures: [
+        {
+          pairs: [
+            { t: ['e/4', 'c/5'], b: ['c/3', 'g/3'], roman: 'I', top: '2 Common' },
+            { t: ['e/4', 'c/5'], b: ['a/2', 'a/3'], roman: 'vi', top: 'G→A (step)' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['e/4', 'g/4'], b: ['c/3', 'c/4'], roman: 'I', top: '2 Common' },
+            { t: ['e/4', 'g/4'], b: ['e/3', 'b/3'], roman: 'iii', top: 'C→B (step)' }
+          ]
+        }
+      ],
+      midiSeq: [
+        { notes: [48, 55, 64, 72], dur: 0.75 },
+        { notes: [45, 57, 64, 72], dur: 0.9 },
+        { notes: [48, 60, 64, 67], dur: 0.75 },
+        { notes: [52, 59, 64, 67], dur: 0.95 }
+      ]
+    },
+    '2nd7th': {
+      containerId: 'pw-ex-27',
+      measures: [
+        {
+          pairs: [
+            { t: ['f/4', 'a/4'], b: ['f/3', 'c/4'], roman: 'IV', top: '2 up' },
+            { t: ['d/4', 'g/4'], b: ['g/3', 'b/3'], roman: 'V', top: 'Upper down' }
+          ]
+        },
+        {
+          pairs: [
+            { t: ['e/4', 'a/4'], b: ['a/2', 'c/4'], roman: 'vi', top: '2 down' },
+            { t: ['g/4', 'b/4'], b: ['g/2', 'd/4'], roman: 'V', top: 'Upper up' }
+          ]
+        }
+      ],
+      midiSeq: [
+        { notes: [53, 60, 65, 69], dur: 0.75 },
+        { notes: [55, 59, 62, 67], dur: 0.9 },
+        { notes: [45, 60, 64, 69], dur: 0.75 },
+        { notes: [43, 62, 67, 71], dur: 0.95 }
+      ]
+    }
+  },
+
+  renderAll() {
+    if (typeof Vex === 'undefined') return;
+    const VF = Vex.Flow;
+    Object.values(this.demos).forEach(demo => {
+      const el = document.getElementById(demo.containerId);
+      if (!el) return;
+      el.innerHTML = '';
+
+      const mCount = demo.measures.length;
+      const mW = mCount === 3 ? 210 : 265;
+      const W = 45 + mCount * mW + 15;
+      const H = 225;
+
+      const renderer = new VF.Renderer(el, VF.Renderer.Backends.SVG);
+      renderer.resize(W, H);
+      const ctx = renderer.getContext();
+
+      demo.measures.forEach((m, idx) => {
+        const x = 28 + idx * mW;
+        const w = mW;
+        const tStave = new VF.Stave(x, 26, w);
+        const bStave = new VF.Stave(x, 114, w);
+        if (idx === 0) {
+          tStave.addClef('treble');
+          bStave.addClef('bass');
+        }
+        if (idx === mCount - 1) {
+          tStave.setEndBarType(VF.Barline.type.END);
+          bStave.setEndBarType(VF.Barline.type.END);
+        }
+        tStave.setContext(ctx).draw();
+        bStave.setContext(ctx).draw();
+
+        if (idx === 0) {
+          new VF.StaveConnector(tStave, bStave).setType(VF.StaveConnector.type.BRACE).setContext(ctx).draw();
+          new VF.StaveConnector(tStave, bStave).setType(VF.StaveConnector.type.SINGLE_LEFT).setContext(ctx).draw();
+        }
+        if (idx === mCount - 1) {
+          new VF.StaveConnector(tStave, bStave).setType(VF.StaveConnector.type.BOLD_DOUBLE_RIGHT).setContext(ctx).draw();
+        }
+
+        const tNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'treble', keys: p.t, duration: 'h' }));
+        const bNotes = m.pairs.map(p => new VF.StaveNote({ clef: 'bass', keys: p.b, duration: 'h' }));
+
+        const vT = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(tNotes);
+        const vB = new VF.Voice({ num_beats: 4, beat_value: 4 }).addTickables(bNotes);
+        new VF.Formatter().joinVoices([vT]).joinVoices([vB]).format([vT, vB], w - (idx === 0 ? 55 : 28));
+        vT.draw(ctx, tStave);
+        vB.draw(ctx, bStave);
+
+        m.pairs.forEach((p, pi) => {
+          const nx = tNotes[pi].getAbsoluteX() + 7;
+          ctx.save();
+          ctx.textAlign = 'center';
+          if (p.top) {
+            ctx.font = 'bold 11px "Plus Jakarta Sans", "Prompt", sans-serif';
+            ctx.fillStyle = '#ea580c';
+            ctx.fillText(p.top, nx, 16);
+          }
+          ctx.font = 'bold 14px Georgia, "Times New Roman", serif';
+          ctx.fillStyle = '#0a0a0a';
+          ctx.fillText(p.roman, nx, 210);
+          ctx.restore();
+        });
+      });
+
+      const svg = el.querySelector('svg');
+      if (svg) {
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.style.width = '100%';
+        svg.style.height = 'auto';
+        svg.style.maxWidth = `${W}px`;
+        svg.style.display = 'block';
+        svg.style.margin = '0 auto';
+      }
+    });
+  },
+
+  playDemo(key) {
+    const demo = this.demos[key];
+    if (!demo || !demo.midiSeq) return;
+    if (window.harmonyApp && window.harmonyApp.audio) {
+      let t = 0;
+      demo.midiSeq.forEach(step => {
+        window.harmonyApp.audio.playNotes(step.notes, t, step.dur);
+        t += step.dur + 0.05;
+      });
+    } else if (window.chromPredomPage) {
+      let t = 0;
+      demo.midiSeq.forEach(step => {
+        step.notes.forEach(m => window.chromPredomPage.playSingleTone(m, t, step.dur));
+        t += step.dur + 0.05;
+      });
+    }
+  }
+};
