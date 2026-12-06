@@ -860,14 +860,15 @@
     const i5 = (noteToMidi(notes[2]) - noteToMidi(notes[0]) + 12) % 12;
     const i7 = (noteToMidi(notes[3]) - noteToMidi(notes[0]) + 12) % 12;
     let suffix = '7';
-    if (i3 === 3 && i5 === 6 && i7 === 9) suffix = 'dim7 (full dim)';
-    else if (i3 === 3 && i5 === 6 && i7 === 10) suffix = 'm7♭5 (half-dim)';
-    else if (i3 === 3 && i5 === 7 && i7 === 10) suffix = 'm7';
-    else if (i3 === 3 && i5 === 7 && i7 === 11) suffix = 'm(maj7)';
-    else if (i3 === 4 && i5 === 7 && i7 === 11) suffix = 'maj7';
-    else if (i3 === 4 && i5 === 8 && i7 === 11) suffix = 'maj7♯5';
-    else if (i3 === 4 && i5 === 7 && i7 === 10) suffix = '7';
-    return { notes, symbol: `${rName}${suffix}`, rootName: rName };
+    let shortSuffix = '7';
+    if (i3 === 3 && i5 === 6 && i7 === 9) { suffix = 'dim7 (full dim)'; shortSuffix = 'dim7'; }
+    else if (i3 === 3 && i5 === 6 && i7 === 10) { suffix = 'm7♭5 (half-dim)'; shortSuffix = 'm7♭5'; }
+    else if (i3 === 3 && i5 === 7 && i7 === 10) { suffix = 'm7'; shortSuffix = 'm7'; }
+    else if (i3 === 3 && i5 === 7 && i7 === 11) { suffix = 'm(maj7)'; shortSuffix = 'm(maj7)'; }
+    else if (i3 === 4 && i5 === 7 && i7 === 11) { suffix = 'maj7'; shortSuffix = 'maj7'; }
+    else if (i3 === 4 && i5 === 8 && i7 === 11) { suffix = 'maj7♯5'; shortSuffix = 'maj7♯5'; }
+    else if (i3 === 4 && i5 === 7 && i7 === 10) { suffix = '7'; shortSuffix = '7'; }
+    return { notes, symbol: `${rName}${suffix}`, shortSymbol: `${rName}${shortSuffix}`, rootName: rName };
   }
 
   function genMinorScaleQuiz(count) {
@@ -923,23 +924,30 @@
     const keys2 = shuffle(ALL_12_MINOR_KEYS);
     const defs2 = shuffle(stage2Defs);
     const stage2 = [];
+    const allChordSuffixes = ['m7', 'm7♭5', 'maj7', 'dim7', 'm(maj7)', 'maj7♯5', '7'];
     for (let i = 0; i < 10; i++) {
       const k = keys2[i % keys2.length];
       const d = defs2[i % defs2.length];
       const ch = buildMinorChord7th(k, d.scale, d.deg);
       const degNum = d.deg + 1;
       const allChoices = ['Natural Minor', 'Harmonic Minor', 'Melodic Minor', 'Natural & Harmonic Minor'];
+      const chordDistractors = shuffle(
+        allChordSuffixes.map(s => `${ch.rootName}${s}`).filter(sym => sym !== ch.shortSymbol)
+      ).slice(0, 3);
+      const chordChoices = shuffle([ch.shortSymbol, ...chordDistractors]);
       stage2.push({
         stage: 2, stageIndex: i + 1, stageTotal: 10,
-        kind: 'mcq', renderType: 'chord',
+        kind: 'mcq', mcqStyle: 'dual-chord-scale', renderType: 'chord',
         keyLabel: k.label,
-        badge: 'แบบที่ 2/3 • คอร์ดและลำดับขั้น',
-        title: `ข้อที่ ${i + 1}: โน้ตบนบรรทัด 5 เส้นนี้ เป็นคอร์ดขั้นที่ ${degNum} ของสเกล ${k.label} ชนิดใด?`,
-        subMobile: `แบบที่ 2 • คอร์ดขั้นที่ ${degNum} ในคีย์ ${k.label}`,
-        desc: `อ่านโน้ตบนบรรทัด 5 เส้น แล้ววิเคราะห์ว่าเป็นคอร์ดขั้นที่ ${degNum} ของสเกลไมเนอร์ชนิดใด`,
+        badge: 'แบบที่ 2/3 • คอร์ดและลำดับขั้น (ข้อละ 2 คะแนน)',
+        title: `ข้อที่ ${i + 1}: ระบุชื่อคอร์ดและสเกลของโน้ตขั้นที่ ${degNum} ในคีย์ ${k.label}`,
+        subMobile: `แบบที่ 2 • คอร์ดขั้นที่ ${degNum} ในคีย์ ${k.label} (2 คะแนน)`,
+        desc: `ส่วนที่ 1: เลือกชื่อคอร์ด (1 คะแนน) • ส่วนที่ 2: เลือกว่าเป็นคอร์ดขั้นที่ ${degNum} ของสเกลใด (1 คะแนน)`,
         notes: ch.notes,
-        answer: d.ans,
-        options: shuffle(allChoices.map(c => ({ key: c, label: c }))),
+        answerChord: ch.shortSymbol,
+        answerScale: d.ans,
+        chordOptions: chordChoices.map(c => ({ key: c, label: c })),
+        scaleOptions: shuffle(allChoices.map(c => ({ key: c, label: c }))),
         explain: `ในคีย์ ${k.label} โน้ตคอร์ดนี้คือ ${ch.symbol} (ขั้นที่ ${degNum}) เกิดจาก ${d.ans} — ${d.note}`
       });
     }
@@ -2680,32 +2688,141 @@
       const optGrid = document.getElementById('mcq-options-grid');
       optGrid.innerHTML = '';
 
-      q.options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.val = opt.key;
+      if (q.mcqStyle === 'dual-chord-scale') {
+        optGrid.className = 'flex flex-col gap-2';
+        let dualSel = { chord: null, scale: null };
+        document.getElementById('mcq-status-hint').textContent = 'เลือกให้ครบทั้ง 2 ส่วน';
 
-        if (q.mcqStyle === 'vex-chord-cards' && opt.notes) {
-          // ปุ่มตัวเลือก Diatonic Sub: ชื่อคอร์ด + บรรทัด 5 เส้นของคอร์ดนั้น!
-          btn.className = 'choice-btn p-1.5 lg:p-2 rounded-xl border border-zinc-200 bg-white hover:bg-orange-50 hover:border-orange-300 text-zinc-900 flex flex-col items-center justify-center gap-0.5 shadow-xs';
-          const titleSpan = document.createElement('span');
-          titleSpan.className = 'text-xs lg:text-sm font-extrabold text-zinc-950';
-          titleSpan.textContent = opt.label;
-          const staffWrap = document.createElement('div');
-          staffWrap.className = 'w-full flex items-center justify-center pointer-events-none';
-          staffWrap.innerHTML = StaffRenderer.renderMiniChordSvg(opt.notes, 'treble');
-          btn.appendChild(titleSpan);
-          btn.appendChild(staffWrap);
-        } else {
-          btn.className = 'choice-btn py-2.5 px-2.5 lg:py-3.5 lg:px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-orange-50 hover:border-orange-300 text-zinc-900 font-bold text-xs lg:text-sm text-center';
-          btn.textContent = opt.label;
-        }
+        const makeSection = (heading, opts, cls, onPick) => {
+          const sec = document.createElement('div');
+          sec.className = 'flex flex-col gap-1';
+          const lbl = document.createElement('div');
+          lbl.className = 'text-[11px] font-bold text-zinc-600 px-0.5';
+          lbl.textContent = heading;
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 gap-1.5';
+          opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.val = opt.key;
+            btn.className = `${cls} py-1.5 px-2 lg:py-2 lg:px-2.5 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-orange-50 hover:border-orange-300 text-zinc-900 font-bold text-xs lg:text-sm text-center leading-tight transition`;
+            btn.textContent = opt.label;
+            btn.addEventListener('click', () => onPick(opt.key, grid));
+            grid.appendChild(btn);
+          });
+          sec.appendChild(lbl);
+          sec.appendChild(grid);
+          return sec;
+        };
 
-        btn.addEventListener('click', () => handleMcqAnswer(opt.key));
-        optGrid.appendChild(btn);
-      });
+        const updateSelectionStyle = (grid, val) => {
+          grid.querySelectorAll('button').forEach(b => {
+            const active = b.dataset.val === val;
+            b.classList.toggle('bg-zinc-950', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-zinc-950', active);
+            b.classList.toggle('bg-zinc-50', !active);
+            b.classList.toggle('text-zinc-900', !active);
+            b.classList.toggle('border-zinc-200', !active);
+          });
+        };
+
+        optGrid.appendChild(makeSection('① ชื่อคอร์ดบนบรรทัด 5 เส้น (1 คะแนน)', q.chordOptions, 'dual-chord-btn', (val, grid) => {
+          if (isSubmitted) return;
+          dualSel.chord = val;
+          updateSelectionStyle(grid, val);
+          if (dualSel.chord && dualSel.scale) {
+            handleDualMcqAnswer(dualSel.chord, dualSel.scale);
+          } else {
+            document.getElementById('mcq-status-hint').textContent = 'เลือกส่วนที่ 2 ต่อ';
+          }
+        }));
+
+        optGrid.appendChild(makeSection('② เกิดจากสเกลไมเนอร์ชนิดใด (1 คะแนน)', q.scaleOptions, 'dual-scale-btn', (val, grid) => {
+          if (isSubmitted) return;
+          dualSel.scale = val;
+          updateSelectionStyle(grid, val);
+          if (dualSel.chord && dualSel.scale) {
+            handleDualMcqAnswer(dualSel.chord, dualSel.scale);
+          } else {
+            document.getElementById('mcq-status-hint').textContent = 'เลือกส่วนที่ 1 ต่อ';
+          }
+        }));
+      } else {
+        optGrid.className = 'grid grid-cols-2 gap-2 lg:gap-2.5';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.val = opt.key;
+
+          if (q.mcqStyle === 'vex-chord-cards' && opt.notes) {
+            // ปุ่มตัวเลือก Diatonic Sub: ชื่อคอร์ด + บรรทัด 5 เส้นของคอร์ดนั้น!
+            btn.className = 'choice-btn p-1.5 lg:p-2 rounded-xl border border-zinc-200 bg-white hover:bg-orange-50 hover:border-orange-300 text-zinc-900 flex flex-col items-center justify-center gap-0.5 shadow-xs';
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'text-xs lg:text-sm font-extrabold text-zinc-950';
+            titleSpan.textContent = opt.label;
+            const staffWrap = document.createElement('div');
+            staffWrap.className = 'w-full flex items-center justify-center pointer-events-none';
+            staffWrap.innerHTML = StaffRenderer.renderMiniChordSvg(opt.notes, 'treble');
+            btn.appendChild(titleSpan);
+            btn.appendChild(staffWrap);
+          } else {
+            btn.className = 'choice-btn py-2.5 px-2.5 lg:py-3.5 lg:px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-orange-50 hover:border-orange-300 text-zinc-900 font-bold text-xs lg:text-sm text-center';
+            btn.textContent = opt.label;
+          }
+
+          btn.addEventListener('click', () => handleMcqAnswer(opt.key));
+          optGrid.appendChild(btn);
+        });
+      }
       renderCurrentStaff();
     }
+  }
+
+  function handleDualMcqAnswer(chordVal, scaleVal) {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    const q = questions[currentIndex];
+    const chordOk = chordVal === q.answerChord;
+    const scaleOk = scaleVal === q.answerScale;
+    const pts = (chordOk ? 1 : 0) + (scaleOk ? 1 : 0);
+
+    score += pts;
+    if (q.stage) stageScores[q.stage] = (stageScores[q.stage] || 0) + pts;
+    document.getElementById('score-display').textContent = String(score);
+
+    const styleGroup = (selector, userVal, correctVal, isOk) => {
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.disabled = true;
+        const v = btn.dataset.val;
+        btn.classList.remove('bg-zinc-50', 'bg-zinc-950', 'text-white', 'text-zinc-900', 'hover:bg-orange-50', 'hover:border-orange-300', 'border-zinc-200', 'border-zinc-950');
+        if (v === correctVal) {
+          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-2', 'ring-emerald-400', 'text-emerald-900');
+        } else if (v === userVal && !isOk) {
+          btn.classList.add('bg-rose-50', 'border-rose-500', 'ring-2', 'ring-rose-400', 'text-rose-900');
+        } else {
+          btn.classList.add('bg-slate-100', 'border-slate-200', 'opacity-55', 'text-zinc-700');
+        }
+      });
+    };
+
+    styleGroup('#mcq-options-grid .dual-chord-btn', chordVal, q.answerChord, chordOk);
+    styleGroup('#mcq-options-grid .dual-scale-btn', scaleVal, q.answerScale, scaleOk);
+
+    document.getElementById('mcq-status-hint').textContent =
+      pts === 2 ? 'ถูกทั้ง 2 ส่วน (+2)' : pts === 1 ? 'ถูก 1/2 ส่วน (+1)' : 'ยังไม่ถูก (0)';
+    document.getElementById('btn-next-mcq').disabled = false;
+
+    const allOk = pts === 2;
+    const title = pts === 2 ? 'ยอดเยี่ยม! ถูกทั้ง 2 ส่วน (+2 คะแนน)'
+      : pts === 1 ? 'ได้ 1/2 คะแนน! ดูเฉลยส่วนที่เหลือนะ'
+      : 'ยังไม่ผ่าน (0/2 คะแนน) ลองดูเฉลยนะ';
+    const detail = `① ชื่อคอร์ด: ${chordOk ? '✓ ถูก' : '✗ ผิด'} (เฉลย ${q.answerChord}) • ② สเกล: ${scaleOk ? '✓ ถูก' : '✗ ผิด'} (เฉลย ${q.answerScale}) — ${q.explain}`;
+
+    showInlineFeedback(allOk, title, detail);
+    showResultPopup(allOk, title, detail);
+    renderCurrentStaff();
+    playCurrentAudio();
   }
 
   function handleMcqAnswer(val) {
@@ -2885,13 +3002,18 @@
       2: 'แบบที่ 2: คอร์ดและลำดับขั้นในสเกล',
       3: 'แบบที่ 3: วิเคราะห์คอร์ดจากสเกลไมเนอร์'
     };
+    const stageMax = stageNum === 2 ? 20 : 10;
+    const stageMaxEl = document.getElementById('stage-max');
+    if (stageMaxEl) stageMaxEl.textContent = String(stageMax);
+
     document.getElementById('stage-badge').textContent = `Part ${stageNum} / 3 Complete`;
     document.getElementById('stage-title').textContent = `สรุปคะแนน ${names[stageNum] || ''}`;
     document.getElementById('stage-subtitle').textContent = `คุณทำครบทั้ง 10 ข้อของแบบที่ ${stageNum} เรียบร้อยแล้ว`;
     document.getElementById('stage-score').textContent = String(sScore);
+    const sRatio = sScore / stageMax;
     document.getElementById('stage-message').textContent =
-      sScore >= 8 ? 'ยอดเยี่ยมมาก! พร้อมลุยด่านถัดไปได้เลย'
-      : sScore >= 5 ? 'ทำได้ดี! ลุยต่อในส่วนถัดไปกันเลย'
+      sRatio >= 0.8 ? 'ยอดเยี่ยมมาก! พร้อมลุยด่านถัดไปได้เลย'
+      : sRatio >= 0.5 ? 'ทำได้ดี! ลุยต่อในส่วนถัดไปกันเลย'
       : 'สู้ๆ! ไปเก็บคะแนนเพิ่มในส่วนถัดไปกันต่อ';
 
     const btn = document.getElementById('btn-stage-continue');
@@ -2899,7 +3021,7 @@
       btn.textContent = `ไปต่อแบบที่ ${stageNum + 1} ➔`;
       pendingStageAction = () => loadQuestion(currentIndex + 1);
     } else {
-      btn.textContent = 'ดูสรุปคะแนนรวมทั้งหมด (30 คะแนน) 🏆';
+      btn.textContent = 'ดูสรุปคะแนนรวมทั้งหมด (40 คะแนน) 🏆';
       pendingStageAction = () => showGrandSummary();
     }
 
@@ -2910,8 +3032,10 @@
 
   function showGrandSummary() {
     hideResultPopup();
-    const total = questions.length;
+    const total = questions.reduce((acc, q) => acc + (q.mcqStyle === 'dual-chord-scale' ? 2 : 1), 0);
     const pct = Math.round((score / total) * 100);
+    const totalMaxEl = document.getElementById('grand-total-max');
+    if (totalMaxEl) totalMaxEl.textContent = String(total);
     document.getElementById('grand-total-score').textContent = String(score);
     document.getElementById('grand-percent-pill').textContent = `${pct}% (${score} จาก ${total} คะแนน)`;
     document.getElementById('grand-p1').textContent = String(stageScores[1] || 0);
@@ -2920,13 +3044,13 @@
 
     let rank = 'ระดับ: ผู้เริ่มต้น (Keep Practicing)';
     let msg = 'ลองทบทวนโครงสร้างสเกลและตารางคอร์ดทั้ง 3 ชนิดในบทเรียน แล้วกลับมาท้าทายใหม่อีกครั้งนะครับ!';
-    if (score >= 27) {
+    if (score >= 36) {
       rank = 'ระดับ: Grandmaster Minor Harmony 👑';
       msg = 'สุดยอด! คุณแม่นยำทั้ง Minor Scale ทั้ง 3 ชนิดและการวิเคราะห์คอร์ดทั้ง 12 คีย์ได้อย่างสมบูรณ์แบบ';
-    } else if (score >= 21) {
+    } else if (score >= 28) {
       rank = 'ระดับ: Harmony Master ⭐';
       msg = 'ยอดเยี่ยมมาก! คุณเข้าใจความเชื่อมโยงระหว่างสเกลไมเนอร์และคอร์ดประจำขั้นได้เป็นอย่างดี';
-    } else if (score >= 15) {
+    } else if (score >= 20) {
       rank = 'ระดับ: Rising Musician 🎵';
       msg = 'ทำได้ดีเลย! ทบทวนคอร์ดเฉพาะตัวของ Harmonic และ Melodic Minor อีกนิดจะทำคะแนนได้เต็มแน่นอน';
     }

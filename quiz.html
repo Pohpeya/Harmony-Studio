@@ -313,7 +313,7 @@
         <div class="bg-orange-50/70 rounded-2xl p-4 border border-orange-200 mb-5">
           <div class="text-xs font-bold text-orange-700 uppercase tracking-wider mb-1">คะแนนในส่วนนี้</div>
           <div class="text-4xl font-extrabold text-zinc-950">
-            <span id="stage-score">0</span> <span class="text-xl text-zinc-400 font-semibold">/ 10</span>
+            <span id="stage-score">0</span> <span class="text-xl text-zinc-400 font-semibold">/ <span id="stage-max">10</span></span>
           </div>
           <p id="stage-message" class="text-xs sm:text-sm font-medium text-zinc-700 mt-2"></p>
         </div>
@@ -355,7 +355,7 @@
           <div class="text-xs uppercase tracking-widest text-zinc-400 font-bold mb-1">คะแนนรวมสุทธิ (Total Score)</div>
           <div class="flex items-baseline justify-center gap-2">
             <span id="grand-total-score" class="text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">0</span>
-            <span class="text-2xl text-zinc-400 font-bold">/ 30</span>
+            <span class="text-2xl text-zinc-400 font-bold">/ <span id="grand-total-max">40</span></span>
           </div>
           <div id="grand-percent-pill" class="inline-block mt-2 px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
             0%
@@ -372,8 +372,8 @@
           </div>
           <div class="bg-orange-500/10 border border-orange-400/25 rounded-2xl p-3">
             <div class="text-[10px] font-bold text-orange-300 uppercase">แบบที่ 2</div>
-            <div class="text-[11px] text-zinc-300 truncate">คอร์ด + ขั้น</div>
-            <div class="text-xl font-extrabold text-white mt-1"><span id="grand-p2">0</span><span class="text-xs text-zinc-400">/10</span></div>
+            <div class="text-[11px] text-zinc-300 truncate">ชื่อคอร์ด + สเกล</div>
+            <div class="text-xl font-extrabold text-white mt-1"><span id="grand-p2">0</span><span class="text-xs text-zinc-400">/20</span></div>
           </div>
           <div class="bg-emerald-500/10 border border-emerald-400/25 rounded-2xl p-3">
             <div class="text-[10px] font-bold text-emerald-300 uppercase">แบบที่ 3</div>
@@ -427,6 +427,6 @@
   </div>
 
   <!-- Unified Quiz Engine -->
-  <script src="js/quiz-app.js?v=20261206b"></script>
+  <script src="js/quiz-app.js?v=20261206c"></script>
 </body>
 </html>
