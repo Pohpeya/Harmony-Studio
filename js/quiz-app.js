@@ -53,7 +53,7 @@
     dom7:         { title: 'Dominant 7th (V⁷) & vii°',    mode: 'mcq',   total: 10 },
     basic4part:   { title: 'Basic Four-Part Writing',     mode: 'mcq',   total: 10 },
     partwriting:  { title: 'Root Position Part Writing',  mode: 'write', total: 10 },
-    minorscale:   { title: 'Minor Scale',                 mode: 'mcq',   total: 10 },
+    minorscale:   { title: 'Minor Scale and Chord',       mode: 'mcq',   total: 30, hasStages: true },
     melodicmodes: { title: 'Mode in Melodic Minor',       mode: 'mcq',   total: 10 },
     secdom:       { title: 'Secondary Dominant',          mode: 'mcq',   total: 10 },
     modulation:   { title: 'Modulation',                  mode: 'mcq',   total: 10 },
@@ -832,27 +832,67 @@
     return out;
   }
 
-  // 9. MINOR SCALE (12 คีย์ Minor, 10 ข้อ)
+  // 9. MINOR SCALE AND CHORD (3 แบบ x 10 ข้อ = 30 ข้อ, สุ่ม 12 คีย์ Minor)
+  function buildMinorChord7th(keyInfo, scaleType, degIdx) {
+    const ivMap = {
+      natural:  [0, 2, 3, 5, 7, 8, 10],
+      harmonic: [0, 2, 3, 5, 7, 8, 11],
+      melodic:  [0, 2, 3, 5, 7, 9, 11]
+    };
+    const scale = spellFromRoot(keyInfo.root, keyInfo.alter, 4, ivMap[scaleType], [0,1,2,3,4,5,6]);
+    const n0 = scale[degIdx % 7];
+    const n2 = scale[(degIdx + 2) % 7];
+    const n4 = scale[(degIdx + 4) % 7];
+    const n6 = scale[(degIdx + 6) % 7];
+    const notes = [0, 2, 4, 6].map((offset, idx) => {
+      const base = scale[(degIdx + offset) % 7];
+      const oct = (idx > 0 && noteToMidi({ ...base, octave: 4 }) <= noteToMidi({ ...n0, octave: 4 })) ? 5 : 4;
+      return { step: base.step, alter: base.alter || 0, octave: oct };
+    });
+    // Ensure strictly ascending order on staff
+    for (let j = 1; j < notes.length; j++) {
+      while (noteToMidi(notes[j]) <= noteToMidi(notes[j - 1])) {
+        notes[j] = { ...notes[j], octave: notes[j].octave + 1 };
+      }
+    }
+    const rName = formatNote(n0, false);
+    const i3 = (noteToMidi(notes[1]) - noteToMidi(notes[0]) + 12) % 12;
+    const i5 = (noteToMidi(notes[2]) - noteToMidi(notes[0]) + 12) % 12;
+    const i7 = (noteToMidi(notes[3]) - noteToMidi(notes[0]) + 12) % 12;
+    let suffix = '7';
+    if (i3 === 3 && i5 === 6 && i7 === 9) suffix = 'dim7 (full dim)';
+    else if (i3 === 3 && i5 === 6 && i7 === 10) suffix = 'm7♭5 (half-dim)';
+    else if (i3 === 3 && i5 === 7 && i7 === 10) suffix = 'm7';
+    else if (i3 === 3 && i5 === 7 && i7 === 11) suffix = 'm(maj7)';
+    else if (i3 === 4 && i5 === 7 && i7 === 11) suffix = 'maj7';
+    else if (i3 === 4 && i5 === 8 && i7 === 11) suffix = 'maj7♯5';
+    else if (i3 === 4 && i5 === 7 && i7 === 10) suffix = '7';
+    return { notes, symbol: `${rName}${suffix}`, rootName: rName };
+  }
+
   function genMinorScaleQuiz(count) {
     const types = [
       { id: 'Natural Minor',  iv: [0,2,3,5,7,8,10,12], half: [1,4], desc: 'ตรงตาม Key Signature ไม่มีโน้ตยกเสียง (ครึ่งเสียง 2–3, 5–6)' },
       { id: 'Harmonic Minor', iv: [0,2,3,5,7,8,11,12], half: [1,4,6], desc: 'ยกขั้นที่ 7 ขึ้นครึ่งเสียงเพื่อสร้าง Leading Tone (มีคู่ 2nd Augmented 6–7)' },
       { id: 'Melodic Minor',  iv: [0,2,3,5,7,9,11,12], half: [1,6], desc: 'ขาขึ้นยกทั้งขั้นที่ 6 และ 7 ขึ้นครึ่งเสียงเพื่อให้ทำนองลื่นไหล' }
     ];
-    const keys = shuffle(ALL_12_MINOR_KEYS);
-    const out = [];
-    for (let i = 0; i < count; i++) {
-      const k = keys[i % keys.length];
+
+    // แบบที่ 1 (10 ข้อ): แยกชนิด Minor Scale
+    const keys1 = shuffle(ALL_12_MINOR_KEYS);
+    const stage1 = [];
+    for (let i = 0; i < 10; i++) {
+      const k = keys1[i % keys1.length];
       const t = types[i % types.length];
       const oct = (k.root === 'A' || k.root === 'B') ? 3 : 4;
       const notes = spellFromRoot(k.root, k.alter, oct, t.iv, [0,1,2,3,4,5,6,7]);
       const rName = formatNote({ step: k.root, alter: k.alter, octave: oct }, false);
-      out.push({
+      stage1.push({
+        stage: 1, stageIndex: i + 1, stageTotal: 10,
         kind: 'mcq', renderType: 'scale',
         keyLabel: k.label,
-        badge: 'Minor Scale (12 คีย์)',
+        badge: 'แบบที่ 1/3 • Minor Scale (12 คีย์)',
         title: `ข้อที่ ${i + 1}: บันไดเสียง ${rName} บนบรรทัดนี้คือ Minor ชนิดใด?`,
-        subMobile: `สังเกตขั้นที่ 6 และ 7 ของสเกล ${rName}`,
+        subMobile: `แบบที่ 1 • สังเกตขั้นที่ 6 และ 7 (${rName})`,
         desc: `ตรวจสอบโน้ตขั้นที่ 6 และ 7 ของบันไดเสียงเริ่มต้นที่ ${rName} บนบรรทัด 5 เส้น`,
         notes,
         halfSteps: t.half,
@@ -866,7 +906,82 @@
         explain: `คำตอบคือ ${rName} ${t.id} — ${t.desc}`
       });
     }
-    return out;
+
+    // แบบที่ 2 (10 ข้อ): คอร์ดเดี่ยว + ระบุลำดับขั้น (เช่น B half-dim เป็นคอร์ดที่ 2 ของสเกลใด)
+    const stage2Defs = [
+      { scale: 'natural',  deg: 1, ans: 'Natural & Harmonic Minor', note: 'ขั้นที่ 2 ของ Natural และ Harmonic Minor เป็น Half-Diminished (m7♭5) เหมือนกัน' },
+      { scale: 'natural',  deg: 0, ans: 'Natural Minor',            note: 'i7 (m7) เกิดเฉพาะใน Natural Minor (Harmonic/Melodic เป็น m(maj7))' },
+      { scale: 'natural',  deg: 2, ans: 'Natural Minor',            note: 'III7 (maj7) เกิดเฉพาะใน Natural Minor (Harmonic/Melodic เป็น maj7♯5)' },
+      { scale: 'natural',  deg: 4, ans: 'Natural Minor',            note: 'v7 (m7) เกิดเฉพาะใน Natural Minor (Harmonic/Melodic เป็น Dominant 7)' },
+      { scale: 'natural',  deg: 6, ans: 'Natural Minor',            note: 'VII7 (Dominant 7) เกิดเฉพาะใน Natural Minor' },
+      { scale: 'harmonic', deg: 6, ans: 'Harmonic Minor',           note: 'vii°7 (Full Diminished 7th) เกิดเฉพาะใน Harmonic Minor เท่านั้น' },
+      { scale: 'melodic',  deg: 1, ans: 'Melodic Minor',            note: 'ii7 (Minor 7th) เกิดเฉพาะใน Melodic Minor (Natural/Harmonic เป็น half-dim)' },
+      { scale: 'melodic',  deg: 3, ans: 'Melodic Minor',            note: 'IV7 (Dominant 7th บนขั้นที่ 4) เกิดเฉพาะใน Melodic Minor' },
+      { scale: 'melodic',  deg: 5, ans: 'Melodic Minor',            note: '♯viø7 (Half-Diminished บนขั้นที่ 6 ยก) เกิดเฉพาะใน Melodic Minor' },
+      { scale: 'melodic',  deg: 6, ans: 'Melodic Minor',            note: 'viiø7 (Half-Diminished บนขั้นที่ 7 ยก) เกิดเฉพาะใน Melodic Minor' }
+    ];
+    const keys2 = shuffle(ALL_12_MINOR_KEYS);
+    const defs2 = shuffle(stage2Defs);
+    const stage2 = [];
+    for (let i = 0; i < 10; i++) {
+      const k = keys2[i % keys2.length];
+      const d = defs2[i % defs2.length];
+      const ch = buildMinorChord7th(k, d.scale, d.deg);
+      const degNum = d.deg + 1;
+      const allChoices = ['Natural Minor', 'Harmonic Minor', 'Melodic Minor', 'Natural & Harmonic Minor'];
+      stage2.push({
+        stage: 2, stageIndex: i + 1, stageTotal: 10,
+        kind: 'mcq', renderType: 'chord',
+        keyLabel: k.label,
+        badge: 'แบบที่ 2/3 • คอร์ดและลำดับขั้น',
+        title: `ข้อที่ ${i + 1}: คอร์ด ${ch.symbol} เป็นคอร์ดขั้นที่ ${degNum} ของสเกลใดในคีย์ ${k.label}?`,
+        subMobile: `แบบที่ 2 • ${ch.symbol} (ขั้นที่ ${degNum} ใน ${k.label})`,
+        desc: `วิเคราะห์โครงสร้างคอร์ด ${ch.symbol} บนบรรทัด 5 เส้นว่าเป็นคอร์ดขั้นที่ ${degNum} ของสเกลไมเนอร์ชนิดใด`,
+        notes: ch.notes,
+        answer: d.ans,
+        options: shuffle(allChoices.map(c => ({ key: c, label: c }))),
+        explain: `ในคีย์ ${k.label} คอร์ด ${ch.symbol} (ขั้นที่ ${degNum}) เกิดจาก ${d.ans} — ${d.note}`
+      });
+    }
+
+    // แบบที่ 3 (10 ข้อ): คอร์ดเดี่ยวๆ ล้วน (เช่น AmM7, B half-dim, Cmaj7#5, Dm7, G7, Fmaj7, G#fulldim) เกิดจากสเกลใด
+    const stage3Defs = [
+      { scale: 'harmonic', deg: 0, ans: 'Harmonic & Melodic Minor', note: 'คอร์ด i(maj7) เช่น AmM7 เกิดได้ทั้งใน Harmonic Minor และ Melodic Minor' },
+      { scale: 'natural',  deg: 1, ans: 'Natural & Harmonic Minor', note: 'คอร์ด iiø7 (half-dim) เช่น Bm7♭5 เกิดได้ทั้งใน Natural Minor และ Harmonic Minor' },
+      { scale: 'harmonic', deg: 2, ans: 'Harmonic & Melodic Minor', note: 'คอร์ด III+7 (maj7♯5) เช่น Cmaj7♯5 เกิดได้ทั้งใน Harmonic Minor และ Melodic Minor' },
+      { scale: 'natural',  deg: 3, ans: 'Natural & Harmonic Minor', note: 'คอร์ด iv7 (m7 บนขั้นที่ 4) เช่น Dm7 เกิดได้ทั้งใน Natural Minor และ Harmonic Minor' },
+      { scale: 'natural',  deg: 6, ans: 'Natural Minor',            note: 'คอร์ด VII7 (Dominant 7 บนขั้นที่ ♭7 เช่น G7 ใน Am) เกิดเฉพาะใน Natural Minor' },
+      { scale: 'natural',  deg: 5, ans: 'Natural & Harmonic Minor', note: 'คอร์ด VImaj7 (เช่น Fmaj7 ใน Am) เกิดได้ทั้งใน Natural Minor และ Harmonic Minor' },
+      { scale: 'harmonic', deg: 6, ans: 'Harmonic Minor',           note: 'คอร์ด vii°7 (Full Diminished เช่น G♯dim7 ใน Am) เกิดเฉพาะใน Harmonic Minor เท่านั้น' },
+      { scale: 'melodic',  deg: 3, ans: 'Melodic Minor',            note: 'คอร์ด IV7 (Dominant 7 บนขั้นที่ 4 เช่น D7 ใน Am) เกิดเฉพาะใน Melodic Minor เท่านั้น' },
+      { scale: 'natural',  deg: 2, ans: 'Natural Minor',            note: 'คอร์ด IIImaj7 (เช่น Cmaj7 ใน Am) เกิดเฉพาะใน Natural Minor เท่านั้น' },
+      { scale: 'melodic',  deg: 1, ans: 'Melodic Minor',            note: 'คอร์ด ii7 (m7 บนขั้นที่ 2 เช่น Bm7 ใน Am) เกิดเฉพาะใน Melodic Minor เท่านั้น' }
+    ];
+    const keys3 = shuffle(ALL_12_MINOR_KEYS);
+    const defs3 = shuffle(stage3Defs);
+    const stage3 = [];
+    for (let i = 0; i < 10; i++) {
+      const k = keys3[i % keys3.length];
+      const d = defs3[i % defs3.length];
+      const ch = buildMinorChord7th(k, d.scale, d.deg);
+      const pool = ['Natural Minor', 'Harmonic Minor', 'Melodic Minor', 'Harmonic & Melodic Minor', 'Natural & Harmonic Minor'];
+      const distractors = shuffle(pool.filter(x => x !== d.ans)).slice(0, 3);
+      stage3.push({
+        stage: 3, stageIndex: i + 1, stageTotal: 10,
+        kind: 'mcq', renderType: 'chord',
+        keyLabel: k.label,
+        badge: 'แบบที่ 3/3 • วิเคราะห์คอร์ดจากสเกลไมเนอร์',
+        title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด ${ch.symbol} เกิดจากสเกลไมเนอร์ชนิดใด?`,
+        subMobile: `แบบที่ 3 • วิเคราะห์คอร์ด ${ch.symbol} ใน ${k.label}`,
+        desc: `ฟังเสียงและอ่านโน้ตคอร์ด ${ch.symbol} บนบรรทัด 5 เส้น แล้วระบุว่าเกิดจากสเกลไมเนอร์ชนิดใดในคีย์ ${k.label}`,
+        notes: ch.notes,
+        answer: d.ans,
+        options: shuffle([d.ans, ...distractors].map(c => ({ key: c, label: c }))),
+        explain: `ในคีย์ ${k.label} คอร์ด ${ch.symbol} เกิดจาก ${d.ans} — ${d.note}`
+      });
+    }
+
+    return [...stage1, ...stage2, ...stage3];
   }
 
   // 10. MODE IN MELODIC MINOR (12 คีย์, 10 ข้อ)
@@ -2185,6 +2300,8 @@
   let questions = [];
   let currentIndex = 0;
   let score = 0;
+  let stageScores = { 1: 0, 2: 0, 3: 0 };
+  let pendingStageAction = null;
   let isSubmitted = false;
   let isViewingSolution = false;
 
@@ -2518,8 +2635,8 @@
     hideInlineFeedback();
 
     const q = questions[currentIndex];
-    document.getElementById('q-current').textContent = String(currentIndex + 1);
-    document.getElementById('q-total').textContent = String(questions.length);
+    document.getElementById('q-current').textContent = String(q.stageIndex || (currentIndex + 1));
+    document.getElementById('q-total').textContent = String(q.stageTotal || questions.length);
     document.getElementById('q-key-pill').textContent = q.keyLabel;
     document.getElementById('q-badge').textContent = q.badge;
     document.getElementById('q-title').textContent = q.title;
@@ -2598,6 +2715,7 @@
     const isCorrect = val === q.answer;
     if (isCorrect) {
       score++;
+      if (q.stage) stageScores[q.stage] = (stageScores[q.stage] || 0) + 1;
       document.getElementById('score-display').textContent = String(score);
     }
 
@@ -2746,6 +2864,7 @@
 
     if (isCorrect) {
       score++;
+      if (q.stage) stageScores[q.stage] = (stageScores[q.stage] || 0) + 1;
       document.getElementById('score-display').textContent = String(score);
     }
 
@@ -2758,7 +2877,72 @@
     playCurrentAudio();
   }
 
+  function showStageSummary(stageNum) {
+    hideResultPopup();
+    const sScore = stageScores[stageNum] || 0;
+    const names = {
+      1: 'แบบที่ 1: แยกชนิด Minor Scale',
+      2: 'แบบที่ 2: คอร์ดและลำดับขั้นในสเกล',
+      3: 'แบบที่ 3: วิเคราะห์คอร์ดจากสเกลไมเนอร์'
+    };
+    document.getElementById('stage-badge').textContent = `Part ${stageNum} / 3 Complete`;
+    document.getElementById('stage-title').textContent = `สรุปคะแนน ${names[stageNum] || ''}`;
+    document.getElementById('stage-subtitle').textContent = `คุณทำครบทั้ง 10 ข้อของแบบที่ ${stageNum} เรียบร้อยแล้ว`;
+    document.getElementById('stage-score').textContent = String(sScore);
+    document.getElementById('stage-message').textContent =
+      sScore >= 8 ? 'ยอดเยี่ยมมาก! พร้อมลุยด่านถัดไปได้เลย'
+      : sScore >= 5 ? 'ทำได้ดี! ลุยต่อในส่วนถัดไปกันเลย'
+      : 'สู้ๆ! ไปเก็บคะแนนเพิ่มในส่วนถัดไปกันต่อ';
+
+    const btn = document.getElementById('btn-stage-continue');
+    if (stageNum < 3) {
+      btn.textContent = `ไปต่อแบบที่ ${stageNum + 1} ➔`;
+      pendingStageAction = () => loadQuestion(currentIndex + 1);
+    } else {
+      btn.textContent = 'ดูสรุปคะแนนรวมทั้งหมด (30 คะแนน) 🏆';
+      pendingStageAction = () => showGrandSummary();
+    }
+
+    const modal = document.getElementById('stage-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function showGrandSummary() {
+    hideResultPopup();
+    const total = questions.length;
+    const pct = Math.round((score / total) * 100);
+    document.getElementById('grand-total-score').textContent = String(score);
+    document.getElementById('grand-percent-pill').textContent = `${pct}% (${score} จาก ${total} คะแนน)`;
+    document.getElementById('grand-p1').textContent = String(stageScores[1] || 0);
+    document.getElementById('grand-p2').textContent = String(stageScores[2] || 0);
+    document.getElementById('grand-p3').textContent = String(stageScores[3] || 0);
+
+    let rank = 'ระดับ: ผู้เริ่มต้น (Keep Practicing)';
+    let msg = 'ลองทบทวนโครงสร้างสเกลและตารางคอร์ดทั้ง 3 ชนิดในบทเรียน แล้วกลับมาท้าทายใหม่อีกครั้งนะครับ!';
+    if (score >= 27) {
+      rank = 'ระดับ: Grandmaster Minor Harmony 👑';
+      msg = 'สุดยอด! คุณแม่นยำทั้ง Minor Scale ทั้ง 3 ชนิดและการวิเคราะห์คอร์ดทั้ง 12 คีย์ได้อย่างสมบูรณ์แบบ';
+    } else if (score >= 21) {
+      rank = 'ระดับ: Harmony Master ⭐';
+      msg = 'ยอดเยี่ยมมาก! คุณเข้าใจความเชื่อมโยงระหว่างสเกลไมเนอร์และคอร์ดประจำขั้นได้เป็นอย่างดี';
+    } else if (score >= 15) {
+      rank = 'ระดับ: Rising Musician 🎵';
+      msg = 'ทำได้ดีเลย! ทบทวนคอร์ดเฉพาะตัวของ Harmonic และ Melodic Minor อีกนิดจะทำคะแนนได้เต็มแน่นอน';
+    }
+    document.getElementById('grand-rank-label').textContent = rank;
+    document.getElementById('grand-message').textContent = msg;
+
+    const modal = document.getElementById('grand-summary-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
   function showFinalSummary() {
+    if (topicMeta.hasStages) {
+      showGrandSummary();
+      return;
+    }
     hideResultPopup();
     const total = questions.length;
     document.getElementById('final-score').textContent = String(score);
@@ -2793,6 +2977,11 @@
 
   function goNext() {
     hideResultPopup();
+    const q = questions[currentIndex];
+    if (topicMeta.hasStages && q && q.stageIndex === q.stageTotal) {
+      showStageSummary(q.stage);
+      return;
+    }
     if (currentIndex < questions.length - 1) {
       loadQuestion(currentIndex + 1);
     } else {
@@ -2835,6 +3024,7 @@
 
     document.getElementById('btn-restart').addEventListener('click', () => {
       score = 0;
+      stageScores = { 1: 0, 2: 0, 3: 0 };
       document.getElementById('score-display').textContent = '0';
       questions = generateQuestionsForTopic(topicId, topicMeta.total);
       const modal = document.getElementById('summary-modal');
@@ -2842,6 +3032,34 @@
       modal.classList.remove('flex');
       loadQuestion(0);
     });
+
+    const stageBtn = document.getElementById('btn-stage-continue');
+    if (stageBtn) {
+      stageBtn.addEventListener('click', () => {
+        const sm = document.getElementById('stage-modal');
+        sm.classList.add('hidden');
+        sm.classList.remove('flex');
+        if (typeof pendingStageAction === 'function') {
+          const fn = pendingStageAction;
+          pendingStageAction = null;
+          fn();
+        }
+      });
+    }
+
+    const grandRestartBtn = document.getElementById('btn-grand-restart');
+    if (grandRestartBtn) {
+      grandRestartBtn.addEventListener('click', () => {
+        score = 0;
+        stageScores = { 1: 0, 2: 0, 3: 0 };
+        document.getElementById('score-display').textContent = '0';
+        questions = generateQuestionsForTopic(topicId, topicMeta.total);
+        const gm = document.getElementById('grand-summary-modal');
+        gm.classList.add('hidden');
+        gm.classList.remove('flex');
+        loadQuestion(0);
+      });
+    }
 
     window.addEventListener('keydown', (e) => {
       if (isSubmitted || !questions[currentIndex] || questions[currentIndex].kind !== 'write') return;

@@ -698,7 +698,7 @@ window.TOPIC_PAGES = [
   { id: 'basic4part', label: '📝 Basic four part writing' },
   { id: 'partwriting', label: '🎼 Rootposition Part Writing' },
   // Semester 2
-  { id: 'minorscale', label: '🌙 Minor Scale' },
+  { id: 'minorscale', label: '🌙 Minor Scale and Chord' },
   { id: 'melodicmodes', label: '🎼 Mode in Melodic minor' },
   { id: 'secdom', label: '⚡ Secondary Dominant' },
   { id: 'modulation', label: '🔀 Modulation' },
@@ -784,7 +784,7 @@ window.LESSON_HERO_META = {
   dom7:         { eyebrow: 'Semester 1 · Lesson 07', title: 'Dominant 7th (V⁷) & vii°', sub: 'โครงสร้างคอร์ดส่งความตึงเครียดและการคลี่คลายเสียง Leading Tone & 7th เข้าหาคอร์ด I' },
   basic4part:   { eyebrow: 'Semester 1 · Lesson 08', title: 'Basic Four-Part Writing', sub: 'ช่วงเสียง SATB การเว้นระยะห่าง (Open / Close Spacing) และทิศทางการเคลื่อนที่ของแนวเสียง' },
   partwriting:  { eyebrow: 'Semester 1 · Lesson 09', title: 'Root-Position Part Writing', sub: 'หลักการเขียนประสานเสียง 4 แนวสำหรับคอร์ดพื้นต้น (Root Position) และกฎหลีกเลี่ยงคู่ต้องห้าม' },
-  minorscale:   { eyebrow: 'Semester 2 · Lesson 01', title: 'Minor Scale', sub: 'บันไดเสียง Natural, Harmonic และ Melodic Minor พร้อมคอร์ดประจำขั้นในทางไมเนอร์' },
+  minorscale:   { eyebrow: 'Semester 2 · Lesson 01', title: 'Minor Scale and Chord', sub: 'บันไดเสียง Natural, Harmonic และ Melodic Minor พร้อมคอร์ดประจำขั้นในทางไมเนอร์' },
   melodicmodes: { eyebrow: 'Semester 2 · Lesson 02', title: 'Mode in Melodic Minor', sub: 'โหมดทั้ง 7 ที่เกิดจากบันไดเสียง Jazz / Ascending Melodic Minor และการนำไปใช้' },
   secdom:       { eyebrow: 'Semester 2 · Lesson 03', title: 'Secondary Dominant', sub: 'คอร์ด V/x และ V⁷/x สำหรับเน้นคอร์ดเป้าหมายชั่วคราวโดยยังไม่เปลี่ยนคีย์ถาวร' },
   modulation:   { eyebrow: 'Semester 2 · Lesson 04', title: 'Modulation', sub: 'ความสัมพันธ์ของคีย์และการเปลี่ยนคีย์แบบ Pivot Chord, Direct และ Sequential' },
