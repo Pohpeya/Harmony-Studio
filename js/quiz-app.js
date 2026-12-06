@@ -2367,16 +2367,20 @@
     if (!q || !container) return;
 
     if (q.kind === 'mcq') {
+      if (container.parentElement) {
+        container.parentElement.classList.toggle('hidden', q.renderType === 'chord-reveal' && !isSubmitted);
+      }
       if (q.renderType === 'scale') {
         const halfs = isSubmitted ? (q.halfSteps || []) : [];
         container.innerHTML = StaffRenderer.renderScaleSvg(q.notes, halfs);
       } else if (q.renderType === 'chord') {
         StaffRenderer.renderLessonExamples(container, [{ notes: q.notes, label: '', sublabel: '' }], '', 'treble');
       } else if (q.renderType === 'chord-reveal') {
-        const notesToShow = isSubmitted ? q.notes : [q.notes[0]];
-        const lbl = isSubmitted ? q.chordSymbol : `Root: ${q.rootName}`;
-        const sub = isSubmitted ? 'เฉลยบนบรรทัด 5 เส้น' : `เลือกโน้ตคอร์ด ${q.chordSymbol}`;
-        StaffRenderer.renderLessonExamples(container, [{ notes: notesToShow, label: lbl, sublabel: sub }], '', 'treble');
+        if (isSubmitted) {
+          StaffRenderer.renderLessonExamples(container, [{ notes: q.notes, label: q.chordSymbol, sublabel: 'เฉลยบนบรรทัด 5 เส้น' }], '', 'treble');
+        } else {
+          container.innerHTML = '';
+        }
       } else if (q.renderType === 'grand') {
         const r = new StaffRenderer(container, { chordWidth: q.chords.length > 2 ? 92 : 120, colorCoded: true, showErrors: false });
         r.render(q.chords, q.keyKey || 'C_maj', null);
