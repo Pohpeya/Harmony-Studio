@@ -952,18 +952,42 @@
       });
     }
 
-    // แบบที่ 3 (10 ข้อ): คอร์ดเดี่ยวๆ ล้วน (เช่น AmM7, B half-dim, Cmaj7#5, Dm7, G7, Fmaj7, G#fulldim) เกิดจากสเกลใด
+    // แบบที่ 3 (10 ข้อ): เลือกโน้ตบนบรรทัด 5 เส้นให้ตรงกับคอร์ดที่โจทย์กำหนด (12 คีย์, 4 ตัวเลือกการ์ดโน้ต)
+    const qualitySpecs = {
+      'm7':      [0, 3, 7, 10],
+      'm7♭5':    [0, 3, 6, 10],
+      'dim7':    [0, 3, 6, 9],
+      'm(maj7)': [0, 3, 7, 11],
+      'maj7':    [0, 4, 7, 11],
+      'maj7♯5':  [0, 4, 8, 11],
+      '7':       [0, 4, 7, 10]
+    };
+    const buildQualityChord = (rootNote, qual) => {
+      const ivs = qualitySpecs[qual] || [0, 3, 7, 10];
+      const notes = spellFromRoot(rootNote.step, rootNote.alter || 0, rootNote.octave, ivs, [0, 2, 4, 6]);
+      for (let j = 1; j < notes.length; j++) {
+        while (noteToMidi(notes[j]) <= noteToMidi(notes[j - 1])) {
+          notes[j] = { ...notes[j], octave: notes[j].octave + 1 };
+        }
+      }
+      return notes;
+    };
+    const scaleNamesTh = {
+      natural: 'Natural Minor',
+      harmonic: 'Harmonic Minor',
+      melodic: 'Melodic Minor'
+    };
     const stage3Defs = [
-      { scale: 'harmonic', deg: 0, ans: 'Harmonic & Melodic Minor', note: 'คอร์ด i(maj7) เช่น AmM7 เกิดได้ทั้งใน Harmonic Minor และ Melodic Minor' },
-      { scale: 'natural',  deg: 1, ans: 'Natural & Harmonic Minor', note: 'คอร์ด iiø7 (half-dim) เช่น Bm7♭5 เกิดได้ทั้งใน Natural Minor และ Harmonic Minor' },
-      { scale: 'harmonic', deg: 2, ans: 'Harmonic & Melodic Minor', note: 'คอร์ด III+7 (maj7♯5) เช่น Cmaj7♯5 เกิดได้ทั้งใน Harmonic Minor และ Melodic Minor' },
-      { scale: 'natural',  deg: 3, ans: 'Natural & Harmonic Minor', note: 'คอร์ด iv7 (m7 บนขั้นที่ 4) เช่น Dm7 เกิดได้ทั้งใน Natural Minor และ Harmonic Minor' },
-      { scale: 'natural',  deg: 6, ans: 'Natural Minor',            note: 'คอร์ด VII7 (Dominant 7 บนขั้นที่ ♭7 เช่น G7 ใน Am) เกิดเฉพาะใน Natural Minor' },
-      { scale: 'natural',  deg: 5, ans: 'Natural & Harmonic Minor', note: 'คอร์ด VImaj7 (เช่น Fmaj7 ใน Am) เกิดได้ทั้งใน Natural Minor และ Harmonic Minor' },
-      { scale: 'harmonic', deg: 6, ans: 'Harmonic Minor',           note: 'คอร์ด vii°7 (Full Diminished เช่น G♯dim7 ใน Am) เกิดเฉพาะใน Harmonic Minor เท่านั้น' },
-      { scale: 'melodic',  deg: 3, ans: 'Melodic Minor',            note: 'คอร์ด IV7 (Dominant 7 บนขั้นที่ 4 เช่น D7 ใน Am) เกิดเฉพาะใน Melodic Minor เท่านั้น' },
-      { scale: 'natural',  deg: 2, ans: 'Natural Minor',            note: 'คอร์ด IIImaj7 (เช่น Cmaj7 ใน Am) เกิดเฉพาะใน Natural Minor เท่านั้น' },
-      { scale: 'melodic',  deg: 1, ans: 'Melodic Minor',            note: 'คอร์ด ii7 (m7 บนขั้นที่ 2 เช่น Bm7 ใน Am) เกิดเฉพาะใน Melodic Minor เท่านั้น' }
+      { scale: 'harmonic', deg: 0, note: 'คอร์ด i(maj7) เกิดใน Harmonic & Melodic Minor (3rd ต่ำ, 7th สูง)' },
+      { scale: 'natural',  deg: 1, note: 'คอร์ด iiø7 (m7♭5) เกิดใน Natural & Harmonic Minor' },
+      { scale: 'harmonic', deg: 2, note: 'คอร์ด III+7 (maj7♯5) มีคู่ 5 สูง (♯5) และคู่ 7 สูง' },
+      { scale: 'natural',  deg: 3, note: 'คอร์ด iv7 (m7 บนขั้นที่ 4) เกิดใน Natural & Harmonic Minor' },
+      { scale: 'natural',  deg: 6, note: 'คอร์ด VII7 (Dominant 7 บนขั้นที่ ♭7) เกิดเฉพาะ Natural Minor' },
+      { scale: 'natural',  deg: 5, note: 'คอร์ด VImaj7 เกิดใน Natural & Harmonic Minor' },
+      { scale: 'harmonic', deg: 6, note: 'คอร์ด vii°7 (dim7) มีคู่ 3, ♭5, 𝄫7 (9 ครึ่งเสียง) เกิดเฉพาะ Harmonic Minor' },
+      { scale: 'melodic',  deg: 3, note: 'คอร์ด IV7 (Dominant 7 บนขั้นที่ 4) เกิดเฉพาะ Melodic Minor' },
+      { scale: 'natural',  deg: 2, note: 'คอร์ด IIImaj7 เกิดเฉพาะ Natural Minor' },
+      { scale: 'melodic',  deg: 1, note: 'คอร์ด ii7 (m7 บนขั้นที่ 2) เกิดเฉพาะ Melodic Minor' }
     ];
     const keys3 = shuffle(ALL_12_MINOR_KEYS);
     const defs3 = shuffle(stage3Defs);
@@ -972,20 +996,40 @@
       const k = keys3[i % keys3.length];
       const d = defs3[i % defs3.length];
       const ch = buildMinorChord7th(k, d.scale, d.deg);
-      const pool = ['Natural Minor', 'Harmonic Minor', 'Melodic Minor', 'Harmonic & Melodic Minor', 'Natural & Harmonic Minor'];
-      const distractors = shuffle(pool.filter(x => x !== d.ans)).slice(0, 3);
+      const degNum = d.deg + 1;
+      const scaleName = scaleNamesTh[d.scale];
+      const distractorQuals = shuffle(
+        Object.keys(qualitySpecs).filter(q => `${ch.rootName}${q}` !== ch.shortSymbol)
+      ).slice(0, 3);
+      const rawOpts = shuffle([
+        { key: ch.shortSymbol, notes: ch.notes },
+        ...distractorQuals.map(q => ({
+          key: `${ch.rootName}${q}`,
+          notes: buildQualityChord(ch.notes[0], q)
+        }))
+      ]);
+      const letters = ['A', 'B', 'C', 'D'];
+      const options = rawOpts.map((o, idx) => ({
+        key: o.key,
+        label: `ตัวเลือก ${letters[idx]}`,
+        notes: o.notes
+      }));
+      const ansIdx = options.findIndex(o => o.key === ch.shortSymbol);
+      const ansLetter = letters[ansIdx >= 0 ? ansIdx : 0];
       stage3.push({
         stage: 3, stageIndex: i + 1, stageTotal: 10,
-        kind: 'mcq', renderType: 'chord',
+        kind: 'mcq', mcqStyle: 'vex-chord-cards', renderType: 'chord-reveal',
         keyLabel: k.label,
-        badge: 'แบบที่ 3/3 • วิเคราะห์คอร์ดจากสเกลไมเนอร์',
-        title: `ข้อที่ ${i + 1}: โน้ตคอร์ดบนบรรทัด 5 เส้นนี้ในคีย์ ${k.label} เกิดจากสเกลไมเนอร์ชนิดใด?`,
-        subMobile: `แบบที่ 3 • วิเคราะห์คอร์ดในคีย์ ${k.label}`,
-        desc: `ฟังเสียงและอ่านโน้ตคอร์ดบนบรรทัด 5 เส้น แล้วระบุว่าเกิดจากสเกลไมเนอร์ชนิดใดในคีย์ ${k.label}`,
+        rootName: ch.rootName,
+        chordSymbol: ch.shortSymbol,
+        badge: 'แบบที่ 3/3 • อ่านโน้ตคอร์ดบนบรรทัด 5 เส้น',
+        title: `ข้อที่ ${i + 1}: โน้ตบนบรรทัด 5 เส้นข้อใดคือคอร์ด ${ch.shortSymbol} (ขั้นที่ ${degNum} ของ ${k.label} ${scaleName})?`,
+        subMobile: `แบบที่ 3 • เลือกโน้ตคอร์ด ${ch.shortSymbol} (${k.label})`,
+        desc: `อ่านโน้ตบนบรรทัด 5 เส้นทั้ง 4 ตัวเลือก แล้วเลือกโน้ตที่สะกดเป็นคอร์ด ${ch.shortSymbol} ให้ถูกต้อง`,
         notes: ch.notes,
-        answer: d.ans,
-        options: shuffle([d.ans, ...distractors].map(c => ({ key: c, label: c }))),
-        explain: `ในคีย์ ${k.label} โน้ตคอร์ดนี้คือ ${ch.symbol} เกิดจาก ${d.ans} — ${d.note}`
+        answer: ch.shortSymbol,
+        options,
+        explain: `คำตอบที่ถูกต้องคือ ตัวเลือก ${ansLetter} (${ch.symbol}) — ${d.note}`
       });
     }
 
@@ -2328,6 +2372,11 @@
         container.innerHTML = StaffRenderer.renderScaleSvg(q.notes, halfs);
       } else if (q.renderType === 'chord') {
         StaffRenderer.renderLessonExamples(container, [{ notes: q.notes, label: '', sublabel: '' }], '', 'treble');
+      } else if (q.renderType === 'chord-reveal') {
+        const notesToShow = isSubmitted ? q.notes : [q.notes[0]];
+        const lbl = isSubmitted ? q.chordSymbol : `Root: ${q.rootName}`;
+        const sub = isSubmitted ? 'เฉลยบนบรรทัด 5 เส้น' : `เลือกโน้ตคอร์ด ${q.chordSymbol}`;
+        StaffRenderer.renderLessonExamples(container, [{ notes: notesToShow, label: lbl, sublabel: sub }], '', 'treble');
       } else if (q.renderType === 'grand') {
         const r = new StaffRenderer(container, { chordWidth: q.chords.length > 2 ? 92 : 120, colorCoded: true, showErrors: false });
         r.render(q.chords, q.keyKey || 'C_maj', null);
@@ -2503,7 +2552,7 @@
     if (!q) return;
     if (q.kind === 'mcq') {
       if (q.renderType === 'scale') playScaleSequence(q.notes);
-      else if (q.renderType === 'chord') playNotesSimultaneous(q.notes, 1.4);
+      else if (q.renderType === 'chord' || q.renderType === 'chord-reveal') playNotesSimultaneous(q.notes, 1.4);
       else if (q.renderType === 'grand') playChordProgression(q.chords);
     } else if (q.writeMode === 'single-staff') {
       const upper = isViewingSolution ? q.solutionEditable : editableNotes;
