@@ -934,13 +934,13 @@
         kind: 'mcq', renderType: 'chord',
         keyLabel: k.label,
         badge: 'แบบที่ 2/3 • คอร์ดและลำดับขั้น',
-        title: `ข้อที่ ${i + 1}: คอร์ด ${ch.symbol} เป็นคอร์ดขั้นที่ ${degNum} ของสเกลใดในคีย์ ${k.label}?`,
-        subMobile: `แบบที่ 2 • ${ch.symbol} (ขั้นที่ ${degNum} ใน ${k.label})`,
-        desc: `วิเคราะห์โครงสร้างคอร์ด ${ch.symbol} บนบรรทัด 5 เส้นว่าเป็นคอร์ดขั้นที่ ${degNum} ของสเกลไมเนอร์ชนิดใด`,
+        title: `ข้อที่ ${i + 1}: โน้ตบนบรรทัด 5 เส้นนี้ เป็นคอร์ดขั้นที่ ${degNum} ของสเกล ${k.label} ชนิดใด?`,
+        subMobile: `แบบที่ 2 • คอร์ดขั้นที่ ${degNum} ในคีย์ ${k.label}`,
+        desc: `อ่านโน้ตบนบรรทัด 5 เส้น แล้ววิเคราะห์ว่าเป็นคอร์ดขั้นที่ ${degNum} ของสเกลไมเนอร์ชนิดใด`,
         notes: ch.notes,
         answer: d.ans,
         options: shuffle(allChoices.map(c => ({ key: c, label: c }))),
-        explain: `ในคีย์ ${k.label} คอร์ด ${ch.symbol} (ขั้นที่ ${degNum}) เกิดจาก ${d.ans} — ${d.note}`
+        explain: `ในคีย์ ${k.label} โน้ตคอร์ดนี้คือ ${ch.symbol} (ขั้นที่ ${degNum}) เกิดจาก ${d.ans} — ${d.note}`
       });
     }
 
@@ -971,13 +971,13 @@
         kind: 'mcq', renderType: 'chord',
         keyLabel: k.label,
         badge: 'แบบที่ 3/3 • วิเคราะห์คอร์ดจากสเกลไมเนอร์',
-        title: `ข้อที่ ${i + 1}: ในคีย์ ${k.label} คอร์ด ${ch.symbol} เกิดจากสเกลไมเนอร์ชนิดใด?`,
-        subMobile: `แบบที่ 3 • วิเคราะห์คอร์ด ${ch.symbol} ใน ${k.label}`,
-        desc: `ฟังเสียงและอ่านโน้ตคอร์ด ${ch.symbol} บนบรรทัด 5 เส้น แล้วระบุว่าเกิดจากสเกลไมเนอร์ชนิดใดในคีย์ ${k.label}`,
+        title: `ข้อที่ ${i + 1}: โน้ตคอร์ดบนบรรทัด 5 เส้นนี้ในคีย์ ${k.label} เกิดจากสเกลไมเนอร์ชนิดใด?`,
+        subMobile: `แบบที่ 3 • วิเคราะห์คอร์ดในคีย์ ${k.label}`,
+        desc: `ฟังเสียงและอ่านโน้ตคอร์ดบนบรรทัด 5 เส้น แล้วระบุว่าเกิดจากสเกลไมเนอร์ชนิดใดในคีย์ ${k.label}`,
         notes: ch.notes,
         answer: d.ans,
         options: shuffle([d.ans, ...distractors].map(c => ({ key: c, label: c }))),
-        explain: `ในคีย์ ${k.label} คอร์ด ${ch.symbol} เกิดจาก ${d.ans} — ${d.note}`
+        explain: `ในคีย์ ${k.label} โน้ตคอร์ดนี้คือ ${ch.symbol} เกิดจาก ${d.ans} — ${d.note}`
       });
     }
 
